@@ -1,0 +1,69 @@
+[
+  {
+    "id": "item-real-estate-1788806794345",
+    "page": "real-estate",
+    "type": "Exclusive Property",
+    "title": "best ROI",
+    "subtitle": "less processing fee",
+    "badge": "Prime Pune Locality",
+    "description": "no stamp fee",
+    "specs": "",
+    "imageUrl": "images/real%20estate.jpeg",
+    "visible": true,
+    "updated_at": "2026-09-08 00:16:34",
+    "created_at": "2026-09-08 00:16:34"
+  },
+  {
+    "id": "item-home-1",
+    "page": "home",
+    "type": "Executive Highlight",
+    "title": "Private Wealth & Integrated Estate Advisory 2026",
+    "badge": "Signature Offering",
+    "subtitle": "Direct Partner Desk · Pune & Global NRI Portfolios",
+    "description": "Unified consultation combining high-value property acquisition, bespoke financing, architectural planning, and turnkey living.",
+    "specs": "Portfolio Size: ₹4,300 Cr+ | Clients: 15,000+ | Turnkey Advisory: 22+ Years",
+    "imageUrl": "images/real%20estate.jpeg",
+    "created_at": "2026-09-01 09:00:00",
+    "visible": true
+  },
+  {
+    "id": "item-re-1",
+    "page": "real-estate",
+    "type": "Luxury Property",
+    "title": "The Pavilion Sky Villa",
+    "badge": "Exclusive Pre-Launch",
+    "subtitle": "Koregaon Park North · 4 & 5 BHK Sky Mansions",
+    "location": "Koregaon Park North, Pune",
+    "description": "Private plunge pools, wraparound sky decks, and 360-degree city views. Developed with sustainable biophilic architecture.",
+    "specs": "Price: ₹5.20 Cr onwards | Area: 3,850 - 5,100 sq.ft | Possession: Q4 2027",
+    "imageUrl": "images/real%20estate.jpeg",
+    "created_at": "2026-09-02 11:30:00",
+    "visible": true
+  },
+  {
+    "id": "item-arch-1",
+    "page": "architecture",
+    "type": "Project Showcase",
+    "title": "Verdant Cantilever Residence",
+    "badge": "Award Winning",
+    "subtitle": "Bespoke 6,400 sq.ft Hillside Villa",
+    "description": "Monolithic stone masonry paired with floating glass volumes that maximize cross-ventilation and natural Pune sunlight.",
+    "specs": "Typology: Luxury Residential | Timeline: 14 Months | Style: Contemporary Organic",
+    "imageUrl": "images/architecture.png",
+    "created_at": "2026-09-03 14:15:00",
+    "visible": true
+  },
+  {
+    "id": "item-int-1",
+    "page": "interior-design",
+    "type": "Turnkey Concept",
+    "title": "The Nordic Basalt Living Suite",
+    "badge": "New Collection",
+    "subtitle": "Complete Bespoke Interior Styling",
+    "description": "Natural micro-cement flooring, warm fluted white oak paneling, concealed recessed cove lighting, and tailor-made brass accents.",
+    "specs": "Execution: 40-Day Turnkey | Finishes: European Oak & Italian Quartz | Scope: Full Home",
+    "imageUrl": "images/intd%201.png",
+    "created_at": "2026-09-04 16:45:00",
+    "visible": true
+  }
+]

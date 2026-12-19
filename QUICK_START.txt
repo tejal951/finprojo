@@ -1,0 +1,66 @@
+========================================
+FINPROP WEBSITE - QUICK START GUIDE
+========================================
+
+✅ READY TO RUN: index-final.html
+
+📂 REQUIRED FILES (must be in d:\finprop\):
+   • HS-001.png to HS-026.png (26 frames for animation)
+   • Aryan logo.png (navigation logo)
+   • finance.jpg (finance service card)
+   • real estate.png (real estate service card)
+   • architecture.png (architecture service card)
+   • interior desgin.png (interior design service card)
+
+🚀 TO RUN:
+   1. Double-click: d:\finprop\index-final.html
+   2. OR right-click → Open with → Chrome/Firefox/Edge
+
+🎬 HERO ANIMATION:
+   • Loads HS-001.png immediately
+   • Scroll down to see frames 1-26 animate
+   • 800vh scroll container = smooth cinematic effect
+   • Text boxes fade in/out at: 8%, 30%, 60% scroll
+
+📧 CONTACT FORM:
+   • Click "Get In Touch" button
+   • Fill: Name, Phone, Email, About
+   • Sends to: finprop.support@gmail.com
+
+🎯 SERVICE CARDS:
+   • Finance → finance.jpg
+   • Real Estate → real estate.png
+   • Architecture → architecture.png
+   • Interior Design → interior desgin.png
+
+⚡ FEATURES:
+   ✓ Apple-style scroll animation
+   ✓ 26-frame sequence
+   ✓ Glassmorphism text boxes
+   ✓ Contact form modal
+   ✓ Responsive design
+   ✓ No external libraries
+   ✓ Production-ready
+
+🔥 OPTIMIZATIONS:
+   ✓ Frame 1 loads instantly
+   ✓ Other frames load in background (chunks of 10)
+   ✓ Uses requestIdleCallback (no blocking)
+   ✓ requestAnimationFrame (60fps smooth)
+   ✓ Fallback gradients if images fail
+
+📱 RESPONSIVE:
+   ✓ Desktop: Full experience
+   ✓ Tablet: Optimized layout
+   ✓ Mobile: Simplified navigation
+
+🎨 DESIGN:
+   • Pure black background (#000)
+   • Gold accents (#d4a574)
+   • Brown highlights (#8b5a2b)
+   • Glassmorphism effects
+   • Smooth transitions
+
+========================================
+STATUS: ✅ COMPLETE - READY FOR USE
+========================================

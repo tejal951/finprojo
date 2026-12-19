@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Solutions - FinProp</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: #f5f1ed;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e8e8e8;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #8b5a2b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #d4a574;
+        }
+
+        .nav-links a.active {
+            color: #d4a574;
+            font-weight: 600;
+        }
+
+        .cta-button {
+            background: #6b4423;
+            color: #fff;
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #8b5a2b;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(to right, #f5f1ed 0%, #f5f1ed 50%, rgba(0,0,0,0) 100%), url('finance.jpg') right center/contain no-repeat;
+            padding: 3rem 2rem;
+            min-height: 550px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: #000;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: #d4a574;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-description {
+            font-size: 0.95rem;
+            color: #666;
+            margin-top: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* Services Section */
+        .services-section {
+            background: #f5f1ed;
+            padding: 5rem 2rem;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            color: #8b5a2b;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-top: 0.5rem;
+            color: #000;
+            font-weight: 700;
+        }
+
+        .section-title span {
+            color: #d4a574;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: #d4a574;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            transform: translateY(-4px);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #d4a574, #8b5a2b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+            background-size: 60%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #000;
+            font-weight: 600;
+        }
+
+        .card-description {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .card-link {
+            display: inline-block;
+            color: #d4a574;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .card-link:hover {
+            color: #8b5a2b;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: #fff;
+            padding: 5rem 2rem;
+            border-top: 1px solid #e8e8e8;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #000;
+        }
+
+        .form-title span {
+            color: #d4a574;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            background: #f5f1ed;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            color: #333;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            background: #fff;
+            border-color: #d4a574;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-button {
+            width: 100%;
+            padding: 0.85rem;
+            background: linear-gradient(135deg, #8b5a2b, #6b4423);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(139, 90, 43, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #fff;
+            border-top: 1px solid #e8e8e8;
+            padding: 3rem 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #8b5a2b;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-section p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-section a {
+            display: block;
+            color: #666;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #d4a574;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-wrap: wrap;
+                padding: 0.75rem 1rem;
+            }
+
+            .nav-links {
+                gap: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                background: linear-gradient(to right, #f5f1ed 0%, #f5f1ed 100%);
+                min-height: 400px;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-container {
+                padding: 0 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 1.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <img src="Aryan logo.png" alt="FinProp Logo" style="height: 45px; width: auto;">
+            <div style="display: flex; flex-direction: column; line-height: 1.2;">
+                <div style="font-size: 0.9rem; font-weight: 700; color: #d4a574; letter-spacing: 0.5px;">FinProp</div>
+                <div style="font-size: 0.65rem; color: rgba(212, 165, 116, 0.7); font-weight: 400; letter-spacing: 1px; text-transform: uppercase;">Management Pvt. Ltd.</div>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="finance.html" class="active">Finance</a></li>
+            <li><a href="realestate.html">Real Estate</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="interior.html">Interior Design</a></li>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
+        <button class="cta-button" onclick="openContactModal()">Get In Touch →</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Plan Today, <span>Prosper Tomorrow</span></h1>
+            <p>Smart Financial Solutions for a <span style="color: #d4a574; font-weight: 600;">Secure Future</span></p>
+            <p class="hero-description">We help you make better financial decisions with expert guidance and smart planning.</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-label">Our Services</div>
+                <h2 class="section-title">Financial <span>Solutions</span></h2>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="card-icon" style="background-image: url('finance.jpg'); background-size: cover; background-position: center;">🏦</div>
+                    <h3 class="card-title">Home Loans</h3>
+                    <p class="card-description">Competitive rates with flexible repayment options for your dream home.</p>
+                    <a href="#" class="card-link">Learn More →</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-icon" style="background-image: url('finance.jpg'); background-size: cover; background-position: center;">💼</div>
+                    <h3 class="card-title">Business Loans</h3>
+                    <p class="card-description">Quick approval and favorable terms for business expansion.</p>
+                    <a href="#" class="card-link">Learn More →</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-icon" style="background-image: url('finance.jpg'); background-size: cover; background-position: center;">📈</div>
+                    <h3 class="card-title">Investment Planning</h3>
+                    <p class="card-description">Build wealth through smart investment strategies.</p>
+                    <a href="#" class="card-link">Learn More →</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-icon" style="background-image: url('finance.jpg'); background-size: cover; background-position: center;">🛡️</div>
+                    <h3 class="card-title">Insurance Advisory</h3>
+                    <p class="card-description">Protect your future with comprehensive insurance solutions.</p>
+                    <a href="#" class="card-link">Learn More →</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-icon" style="background-image: url('finance.jpg'); background-size: cover; background-position: center;">📊</div>
+                    <h3 class="card-title">Tax Planning</h3>
+                    <p class="card-description">Optimize your finances with expert tax planning strategies.</p>
+                    <a href="#" class="card-link">Learn More →</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-icon" style="background-image: url('finance.jpg'); background-size: cover; background-position: center;">👨‍💼</div>
+                    <h3 class="card-title">Finance Consultant</h3>
+                    <p class="card-description">Get personalized financial advice from our experienced consultants.</p>
+                    <a href="#" class="card-link">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px);">
+        <div style="background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); border: 1px solid rgba(212, 165, 116, 0.3); border-radius: 16px; padding: 2.5rem; max-width: 500px; width: 95%; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8); margin: auto; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="font-size: 1.8rem; color: #d4a574; margin: 0;">Get In Touch</h2>
+                <button onclick="closeContactModal()" style="background: none; border: none; color: #d4a574; font-size: 1.5rem; cursor: pointer; transition: color 0.3s ease;">×</button>
+            </div>
+            <form onsubmit="handleContactForm(event)">
+                <div style="margin-bottom: 1.2rem;">
+                    <label style="display: block; color: #d4a574; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.9rem;" for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required style="width: 100%; padding: 0.8rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(212, 165, 116, 0.3); border-radius: 6px; color: #fff; font-family: inherit; font-size: 0.95rem;">
+                </div>
+
+                <div style="margin-bottom: 1.2rem;">
+                    <label style="display: block; color: #d4a574; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.9rem;" for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required style="width: 100%; padding: 0.8rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(212, 165, 116, 0.3); border-radius: 6px; color: #fff; font-family: inherit; font-size: 0.95rem;">
+                </div>
+
+                <div style="margin-bottom: 1.2rem;">
+                    <label style="display: block; color: #d4a574; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.9rem;" for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required style="width: 100%; padding: 0.8rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(212, 165, 116, 0.3); border-radius: 6px; color: #fff; font-family: inherit; font-size: 0.95rem;">
+                </div>
+
+                <div style="margin-bottom: 1.2rem;">
+                    <label style="display: block; color: #d4a574; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.9rem;" for="about">About Your Query *</label>
+                    <textarea id="about" name="about" required style="width: 100%; padding: 0.8rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(212, 165, 116, 0.3); border-radius: 6px; color: #fff; font-family: inherit; font-size: 0.95rem; resize: vertical; min-height: 100px;"></textarea>
+                </div>
+
+                <button type="submit" style="width: 100%; padding: 0.8rem; background: linear-gradient(135deg, #d4a574, #8b5a2b); color: #fff; border: none; border-radius: 6px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="form-container">
+            <h2 class="form-title">Book Your Free <span>Consultation</span></h2>
+            <form onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Service Interested In *</label>
+                    <select name="service" id="service" required>
+                        <option value="">Select Service</option>
+                        <option value="Home Loan">Home Loan</option>
+                        <option value="Business Loan">Business Loan</option>
+                        <option value="Investment Planning">Investment Planning</option>
+                        <option value="Insurance">Insurance</option>
+                        <option value="Tax Planning">Tax Planning</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message"></textarea>
+                </div>
+
+                <button type="submit" class="form-button">Book Consultation</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>FinProp Finance</h3>
+                <p>Comprehensive financial solutions for your success.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: finprop.support@gmail.com</p>
+                <p>Address: Pune, Maharashtra</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="realestate.html">Real Estate</a>
+                <a href="architecture.html">Architecture</a>
+                <a href="interior.html">Interior Design</a>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <a href="#">About Us</a>
+                <a href="#">Projects</a>
+                <a href="#">Blog</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Contact Modal Functions
+        function openContactModal() {
+            document.getElementById('contactModal').style.display = 'block';
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').style.display = 'none';
+        }
+
+        function handleContactForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const about = document.getElementById('about').value;
+
+            const subject = `New Contact Request from ${name}`;
+            const body = `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\n\nQuery:\n${about}`;
+
+            const mailtoLink = `mailto:finprop.support@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailtoLink;
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+
+            const subject = `Consultation Request - ${service}`;
+            const body = `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nService: ${service}\nMessage: ${message}`;
+
+            const mailtoLink = `mailto:finprop.support@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailtoLink;
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('contactModal');
+            if (event.target === modal) {
+                closeContactModal();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architectural Solutions | FinProp Management Pvt. Ltd.</title>
+  <meta name="description" content="FinProp Architectural Solutions — designing spaces, building dreams. End-to-end architectural design, 2D/3D plans, consultation, and cost estimation.">
+  <link rel="stylesheet" href="auth-sync.css?v=4.7">
+  <style>
+    :root {
+      --cream: #FDF8F2;
+      --cream-deep: #F5EDE3;
+      --brown: #4A2C1E;
+      --brown-soft: #6B4332;
+      --bronze: #A67C52;
+      --bronze-light: #C4A07A;
+      --bronze-pale: #E8D5C4;
+      --text: #3D2A1F;
+      --muted: #7A6356;
+      --white: #FFFFFF;
+      --neo: #f3eee8;
+      --neo-hi: rgba(255, 255, 255, 0.88);
+      --neo-lo: rgba(74, 44, 30, 0.08);
+      --neo-out: 7px 7px 16px var(--neo-lo), -6px -6px 14px var(--neo-hi);
+      --neo-in: inset 3px 3px 7px var(--neo-lo), inset -2px -2px 6px var(--neo-hi);
+      --shadow: 0 12px 40px rgba(74, 44, 30, 0.12);
+      --radius: 14px;
+      --nav-h: 110px;
+      --font: "Segoe UI", "Georgia", "Times New Roman", serif;
+      --sans: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    ul { list-style: none; }
+
+    /* ——— NAV ——— */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.25rem, 3.5vw, 3.25rem);
+      /* The bar sits inside the hero until you scroll past it, then hardens
+         into dark glass. Same treatment on every section page. */
+      background: linear-gradient(to bottom, rgba(28, 16, 12, 0.6), rgba(28, 16, 12, 0.16) 68%, transparent);
+      border-bottom: 1px solid transparent;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      box-sizing: border-box;
+    }
+
+    .nav.scrolled {
+      background: rgba(28, 16, 12, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: rgba(232, 212, 176, 0.18);
+      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      height: 52px;
+      width: auto;
+      max-width: min(240px, 42vw);
+      display: block;
+      object-fit: contain;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .logo-text strong {
+      font-family: var(--font);
+      font-size: 1.15rem;
+      color: var(--brown);
+      letter-spacing: 0.3px;
+    }
+
+    .logo-text span {
+      font-size: 0.62rem;
+      color: var(--bronze);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.85rem, 2vw, 1.75rem);
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.82);
+      position: relative;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: #fff; }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -6px;
+      height: 2px;
+      background: var(--gold, #c4924b);
+      border-radius: 2px;
+    }
+
+    /* Gold reads against the dark bar in both its states. */
+    .nav-cta {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #E0B96A, #C4924B);
+      color: #2A1A12;
+      border: none;
+      padding: 0.7rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+
+    .nav-cta:hover {
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      transform: translateY(-1px);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      width: 42px;
+      height: 42px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+    }
+
+    /* ——— HERO ——— */
+    .hero {
+      padding-top: var(--nav-h);
+      min-height: min(88vh, 720px);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #2a1a12;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: -6%;
+      background: #2a1a12 url("architecture.jpeg") center/cover no-repeat;
+      animation: heroZoom 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.12); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg,
+        rgba(74, 44, 30, 0.88) 0%,
+        rgba(74, 44, 30, 0.72) 42%,
+        rgba(74, 44, 30, 0.35) 68%,
+        rgba(74, 44, 30, 0.15) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 4.5rem clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #E8D4B0;
+      margin-bottom: 1rem;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid rgba(196, 146, 75, 0.45);
+      border-radius: 999px;
+      background: rgba(196, 146, 75, 0.12);
+    }
+
+    .hero h1 {
+      font-family: var(--font);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.12;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      max-width: 640px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 em { font-style: normal; color: #E8D4B0; }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      color: rgba(253, 248, 242, 0.9);
+      max-width: 540px;
+      line-height: 1.7;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-features { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .hero-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(253, 248, 242, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(232, 212, 176, 0.35);
+      border-radius: 10px;
+      padding: 0.55rem 1rem;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .hero-chip svg { width: 18px; height: 18px; stroke: #E8D4B0; fill: none; stroke-width: 2; flex-shrink: 0; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 2px solid transparent;
+      transition: all 0.25s;
+    }
+
+    .btn-primary {
+      background: var(--brown);
+      color: var(--cream);
+    }
+
+    .btn-primary:hover {
+      background: var(--bronze);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--bronze);
+      color: var(--brown);
+    }
+
+    .btn-outline:hover {
+      background: var(--bronze);
+      color: var(--cream);
+    }
+
+    .hero .btn-primary {
+      background: #C4924B;
+      color: #2a1a12;
+      border-color: #C4924B;
+    }
+
+    .hero .btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #fff;
+    }
+
+    .hero .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    /* ——— SECTIONS ——— */
+    .section {
+      padding: clamp(3.5rem, 7vw, 5.5rem) clamp(1.25rem, 5vw, 4rem);
+    }
+
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 0.65rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: var(--font);
+      font-size: clamp(1.85rem, 3.5vw, 2.6rem);
+      color: var(--brown);
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 3rem;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    /* ——— SERVICES ——— */
+    .services { background: var(--cream-deep); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--neo);
+      border: none;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--neo-out);
+      transition: transform 0.28s, box-shadow 0.28s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 10px 12px 22px rgba(74, 44, 30, 0.1), -6px -6px 16px var(--neo-hi);
+    }
+
+    .service-card:nth-child(4),
+    .service-card:nth-child(5) {
+      grid-column: span 1;
+    }
+
+    .services-grid-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .services-row-bottom {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 380px));
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .arch-public-section { background: var(--cream); }
+    .arch-public-section:nth-of-type(even) { background: var(--cream-deep); }
+    .arch-public-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 1.4rem;
+    }
+    .arch-public-card {
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 20px;
+      background: var(--neo);
+      box-shadow: var(--neo-out);
+      display: flex;
+      flex-direction: column;
+    }
+    .arch-public-card-media {
+      width: 100%;
+      max-height: 290px;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--cream-deep);
+    }
+    .arch-public-card-body { padding: 1.3rem; }
+    .arch-public-card h3 {
+      color: var(--brown);
+      font: 700 1.2rem/1.35 var(--font);
+      margin: 0 0 0.6rem;
+    }
+    .arch-public-card p { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.7rem; }
+    .arch-public-card dl {
+      display: grid;
+      grid-template-columns: minmax(110px, 0.8fr) 1.2fr;
+      gap: 0.4rem 0.8rem;
+      margin: 0.75rem 0;
+      font-size: 0.82rem;
+    }
+    .arch-public-card dt { color: var(--muted); }
+    .arch-public-card dd { color: var(--text); margin: 0; overflow-wrap: anywhere; }
+    .arch-public-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 0.5rem;
+      margin: 0.85rem 0;
+    }
+    .arch-public-gallery img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--cream-deep);
+    }
+    .arch-public-links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 0.8rem 0; }
+    .arch-public-links a { color: var(--brown-soft); font-weight: 700; text-decoration: underline; }
+    .arch-progress-track {
+      height: 8px;
+      margin: 0.8rem 0;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--bronze-pale);
+    }
+    .arch-progress-track span { display: block; height: 100%; background: var(--bronze); }
+    .arch-public-meta { color: var(--bronze); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+
+    .card-media {
+      height: 190px;
+      overflow: hidden;
+      position: relative;
+      background: var(--cream-deep);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s;
+    }
+
+    .service-card:hover .card-media img { transform: scale(1.05); }
+
+    .card-body {
+      padding: 1.35rem 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-body h3 {
+      font-family: var(--font);
+      font-size: 1.2rem;
+      color: var(--brown);
+      margin-bottom: 0.45rem;
+    }
+
+    .card-body p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.15rem;
+      flex: 1;
+    }
+
+    .learn-more {
+      align-self: flex-start;
+      background: var(--neo);
+      border: none;
+      color: var(--brown);
+      padding: 0.55rem 1.1rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 4px 4px 10px var(--neo-lo), -3px -3px 8px var(--neo-hi);
+      transition: transform 0.25s, box-shadow 0.25s, color 0.25s;
+    }
+
+    .learn-more:hover {
+      color: var(--bronze);
+      transform: translateY(-1px);
+    }
+
+    /* ——— ESTIMATOR ——— */
+    .estimator {
+      background: var(--cream-deep);
+      border-top: none;
+      border-bottom: none;
+    }
+
+    .estimator-panel {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 0;
+      background: var(--neo);
+      border: none;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--neo-out);
+    }
+
+    .estimator-form {
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .estimator-form h3 {
+      font-family: var(--font);
+      font-size: 1.45rem;
+      color: var(--brown);
+      margin-bottom: 0.4rem;
+    }
+
+    .estimator-form > p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .field {
+      margin-bottom: 1.1rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 0.4rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border: none;
+      border-radius: 12px;
+      background: var(--neo);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      box-shadow: var(--neo-in);
+      transition: box-shadow 0.2s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      box-shadow: var(--neo-in), 0 0 0 3px rgba(166, 124, 82, 0.16);
+      background: var(--neo);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    .quality-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+    }
+
+    .quality-options input { display: none; }
+
+    .quality-options label {
+      text-align: center;
+      padding: 0.7rem 0.4rem;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brown-soft);
+      cursor: pointer;
+      background: var(--neo);
+      box-shadow: 3px 3px 8px var(--neo-lo), -2px -2px 6px var(--neo-hi);
+      transition: all 0.2s;
+      margin: 0;
+    }
+
+    .quality-options input:checked + label {
+      background: var(--neo);
+      color: var(--brown);
+      box-shadow: var(--neo-in);
+    }
+
+    .estimate-result {
+      background: var(--neo);
+      color: var(--text);
+      padding: clamp(1.75rem, 3vw, 2.75rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: var(--neo-in);
+    }
+
+    .estimate-result h4 {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 0.75rem;
+    }
+
+    .estimate-amount {
+      font-family: var(--font);
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 0.35rem;
+    }
+
+    .estimate-range {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .estimate-breakdown {
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+      padding: 1rem 0;
+      border-top: 1px solid rgba(74, 44, 30, 0.08);
+      border-bottom: 1px solid rgba(74, 44, 30, 0.08);
+    }
+
+    .estimate-breakdown div {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .estimate-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
+    /* ——— STATS / FOOTER BAND ——— */
+    .stats {
+      background: var(--brown);
+      color: var(--cream);
+      padding: 1.15rem clamp(1.25rem, 5vw, 4rem);
+    }
+
+    .stats-grid {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 0.7rem 0.5rem 0.75rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(232, 212, 176, 0.16);
+      border-radius: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .stat-item:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(232, 212, 176, 0.38);
+    }
+
+    .stat-item .stat-num {
+      font-family: var(--font);
+      font-size: clamp(1.12rem, 2vw, 1.48rem);
+      font-weight: 700;
+      color: var(--bronze-light);
+      margin-bottom: 0.18rem;
+      min-height: 0;
+    }
+
+    .stat-item .stat-label {
+      font-size: 0.64rem;
+      color: rgba(253, 248, 242, 0.72);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    /* ——— FOOTER ——— */
+    footer {
+      background: #3a2218;
+      color: rgba(253, 248, 242, 0.8);
+      padding: 3rem clamp(1.25rem, 5vw, 4rem) 1.5rem;
+    }
+
+    .footer-grid {
+      max-width: 1100px;
+      margin: 0 auto 2rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .footer-brand strong {
+      display: block;
+      font-family: var(--font);
+      font-size: 1.25rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      max-width: 280px;
+    }
+
+    footer h4 {
+      color: var(--bronze-light);
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+      font-family: var(--font);
+    }
+
+    footer a {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 0.45rem;
+      color: rgba(253, 248, 242, 0.75);
+      transition: color 0.2s;
+    }
+
+    footer a:hover { color: var(--bronze-light); }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(166, 124, 82, 0.25);
+      font-size: 0.8rem;
+      color: rgba(253, 248, 242, 0.55);
+      text-align: center;
+    }
+
+    /* ——— MODALS ——— */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 16, 10, 0.72);
+      backdrop-filter: blur(14px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      overflow-y: auto;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-panel {
+      background:
+        linear-gradient(180deg, rgba(196, 146, 75, 0.08), transparent 80px),
+        var(--cream);
+      border-radius: 20px;
+      width: min(680px, 100%);
+      max-height: min(90vh, 900px);
+      overflow-y: auto;
+      position: relative;
+      border: 1px solid rgba(163, 126, 88, 0.28);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.4);
+      animation: modalIn 0.28s ease;
+    }
+    .modal-panel::before {
+      content: "";
+      display: block;
+      height: 6px;
+      background: repeating-linear-gradient(90deg, #4A2C1E 0 12px, #C4924B 12px 18px, #A67C52 18px 30px);
+    }
+
+    .modal-panel.narrow { width: min(500px, 100%); }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 50%;
+      background: var(--cream-deep);
+      color: var(--brown);
+      font-size: 1.35rem;
+      line-height: 1;
+      z-index: 2;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover { background: var(--bronze-pale); }
+
+    .modal-body { padding: 1.7rem 2rem 2.25rem; }
+
+    .modal-body h2 {
+      font-family: var(--font);
+      font-size: 1.7rem;
+      color: var(--brown);
+      margin-bottom: 0.75rem;
+      padding-right: 2rem;
+    }
+    .modal-body h2::before {
+      content: "Architecture Studio";
+      display: block;
+      font-family: var(--sans, inherit);
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze, #A67C52);
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-body .lead {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      font-size: 0.98rem;
+    }
+
+    .modal-body h3 {
+      font-size: 1rem;
+      color: var(--brown);
+      margin: 1.25rem 0 0.55rem;
+    }
+
+    .modal-body ul {
+      list-style: disc;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .modal-body ul li { margin-bottom: 0.4rem; }
+
+    .modal-cta {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 3000;
+      background: var(--brown);
+      color: var(--cream);
+      padding: 0.95rem 1.25rem;
+      border-radius: 12px;
+      border-left: 4px solid var(--bronze);
+      box-shadow: var(--shadow);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.35s ease;
+      max-width: min(360px, calc(100vw - 2rem));
+      font-size: 0.9rem;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    /* ——— RESPONSIVE ——— */
+    @media (max-width: 1100px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-row-bottom { grid-template-columns: repeat(2, 1fr); }
+      .hero { min-height: auto; }
+      .hero-inner { padding: 3.5rem 1.25rem 3.5rem; }
+    }
+
+    @media (max-width: 960px) {
+      :root { --nav-h: 84px; }
+      .logo img { height: 44px; max-width: 200px; }
+      .hero-chip { width: auto; }
+      .estimator-panel { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-toggle { display: flex; }
+
+      .nav-links {
+        position: fixed;
+        top: var(--nav-h);
+        left: 0; right: 0;
+        background: rgba(28, 16, 12, 0.96);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.25rem 1.5rem 1.5rem;
+        gap: 0;
+        border-bottom: 1px solid rgba(232, 212, 176, 0.18);
+        display: none;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-links a {
+        padding: 0.85rem 0.4rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .nav-links a.active::after { display: none; }
+
+      .nav-cta { display: none; }
+
+      .nav-cta-mobile {
+        display: block;
+        margin-top: 0.75rem;
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    @media (min-width: 961px) {
+      .nav-cta-mobile { display: none !important; }
+    }
+
+    @media (max-width: 640px) {
+      :root { --nav-h: 74px; }
+      .logo img { height: 36px; max-width: 160px; }
+      .services-grid,
+      .services-row-bottom { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+      .stats-grid .stat-item:last-child { grid-column: 1 / -1; width: calc(50% - 0.325rem); justify-self: center; }
+      .field-row,
+      .quality-options { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .hero-actions .btn { width: 100%; }
+      .hero-chip { width: 100%; }
+      .field input, .field select, .field textarea { font-size: 16px; }
+      .modal-body { padding: 1.5rem 1.25rem 1.75rem; }
+    }
+
+    @media (max-width: 420px) {
+      .hero h1 { font-size: clamp(2rem, 9vw, 2.5rem); }
+      .modal-body { padding: 1.25rem 1rem 1.5rem; }
+      .modal-cta { flex-direction: column; }
+      .modal-cta .btn { width: 100%; }
+    }
+  
+    /* ── Unified site footer (identical markup + styles on every section page) ── */
+    .uf {
+      background: #14100D;
+      color: rgba(255, 255, 255, 0.72);
+      border-top: 1px solid rgba(212, 175, 106, 0.22);
+      padding: 0;
+      margin: 0;
+      text-align: left;
+      font-size: 1rem;
+    }
+    .uf-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3.2rem clamp(1.25rem, 4vw, 2.5rem) 2rem;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1.2fr;
+      gap: 2.4rem;
+    }
+    .uf-logo {
+      height: 46px;
+      width: auto;
+      max-width: 210px;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .uf-about {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 34rem;
+      color: rgba(255, 255, 255, 0.66);
+    }
+    .uf-social {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1.1rem;
+    }
+    .uf-social a {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(212, 175, 106, 0.32);
+      color: #D4AF6A;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .uf-social a:hover {
+      background: #D4AF6A;
+      color: #14100D;
+    }
+    .uf-col h4 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #D4AF6A;
+      margin: 0 0 1rem;
+    }
+    .uf-col a,
+    .uf-col p {
+      display: block;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      margin-bottom: 0.6rem;
+      transition: color 0.2s ease;
+    }
+    .uf-col a:hover { color: #D4AF6A; }
+    .uf-bottom {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.1rem clamp(1.25rem, 4vw, 2.5rem) 1.7rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.45rem 1.5rem;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    @media (max-width: 900px) {
+      .uf-grid { grid-template-columns: 1fr 1fr; }
+      .uf-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .uf-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+    }
+</style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="nav" aria-label="Primary navigation">
+    <a href="index.html" class="logo" aria-label="FinProp Home">
+      <img src="images/finprop-logo-light.png" alt="FinProp Management Pvt. Ltd." width="605" height="293">
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="finance-page.html">Finance</a></li>
+      <li><a href="real-estate.html">Real Estate</a></li>
+      <li><a href="architecture.html" class="active" aria-current="page">Architecture</a></li>
+      <li><a href="interior-design.html">Interior Design</a></li>
+      <li><a href="index.html#achievements">Achievements</a></li>
+      <li><a href="index.html#testimonials">Testimonials</a></li>
+      <li><a href="index.html#about">About Us</a></li>
+      <li class="nav-cta-item"><button class="nav-cta-mobile" type="button" data-require-signup="Book a Consultant" onclick="openModal('contact')">Get In Touch</button></li>
+    </ul>
+
+    <div class="nav-actions" id="navActions">
+      <button class="nav-cta" type="button" id="navContactBtn" data-require-signup="Book a Consultant" onclick="openModal('contact')">Get In Touch</button>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" type="button">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">FinProp Architecture</div>
+      <h1>Designing Spaces,<br><em>Building Dreams</em></h1>
+      <p class="hero-sub">From concept sketches to construction-ready drawings — functional, aesthetic, and sustainable spaces tailored to how you live and work.</p>
+      <div class="hero-features">
+        <div class="hero-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Innovative Designs</div>
+        <div class="hero-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Client Focused</div>
+        <div class="hero-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Sustainable Solutions</div>
+        <div class="hero-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Timely Delivery</div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-require-signup="Book a Consultant" onclick="openModal('quote')">Request a Quote</button>
+        <a class="btn btn-outline" href="#services">Explore Services</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section arch-public-section" id="archProjectsSection" aria-label="Architecture project showcase" hidden>
+    <div class="section-inner">
+      <p class="section-label">Selected Work</p>
+      <h2 class="section-title">Architectural Project Showcase</h2>
+      <div class="arch-public-grid" id="archProjectCards"></div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section services" id="services">
+    <div class="section-inner">
+      <p class="section-label">Our Architectural Services</p>
+      <h2 class="section-title">End-to-End Architectural Support</h2>
+      <p class="section-sub">
+        Whether you are building a home, commercial space, or renovation, our team
+        guides every stage — design, documentation, estimation, and delivery.
+      </p>
+
+      <div class="services-grid-wrap">
+        <div class="services-grid">
+          <!-- 1 -->
+          <article class="service-card">
+            <div class="card-media">
+              <img src="images/arc%201.png" alt="Architectural design services">
+            </div>
+            <div class="card-body">
+              <h3>Architectural Services</h3>
+              <p>Complete architectural design and planning — from site study and concept development to permit-ready documentation.</p>
+              <button class="learn-more" type="button" onclick="openQuoteFor('Architectural Services')">Get Quotation</button>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article class="service-card">
+            <div class="card-media">
+              <img src="images/arc%202.png" alt="2D and 3D architectural plans">
+            </div>
+            <div class="card-body">
+              <h3>2D / 3D Plans</h3>
+              <p>Precise floor plans, elevations, and immersive 3D visualizations so you can experience the space before construction begins.</p>
+              <button class="learn-more" type="button" onclick="openQuoteFor('2D / 3D Plans')">Get Quotation</button>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="service-card">
+            <div class="card-media">
+              <img src="images/arc%203.png" alt="Project management with architects">
+            </div>
+            <div class="card-body">
+              <h3>Project Management Consultation</h3>
+              <p>End-to-end coordination of consultants, contractors, and timelines so your project stays on schedule, on budget, and on design intent.</p>
+              <button class="learn-more" type="button" onclick="openQuoteFor('Project Management Consultation')">Get Quotation</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="services-row-bottom">
+          <!-- 4 -->
+          <article class="service-card">
+            <div class="card-media">
+              <img src="images/arc%204.png" alt="Cost estimation for architecture projects">
+            </div>
+            <div class="card-body">
+              <h3>Cost Estimation</h3>
+              <p>Transparent, scope-based estimates covering materials, finishes, and construction so you can plan budgets with confidence.</p>
+              <button class="learn-more" type="button" onclick="openQuoteFor('Cost Estimation')">Get Quotation</button>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article class="service-card">
+            <div class="card-media">
+              <img src="images/arc%205.png" alt="Request an architectural quote">
+            </div>
+            <div class="card-body">
+              <h3>Request Quote</h3>
+              <p>Share your project brief and receive a tailored proposal with timelines, deliverables, and transparent professional fees.</p>
+              <button class="learn-more" type="button" onclick="openQuoteFor('Request Quote')">Get Quotation</button>
+            </div>
+          </article>
+        </div>
+        <div class="arch-public-grid" id="archServiceCards"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section arch-public-section" id="archFloorPlansSection" aria-label="2D floor plans" hidden>
+    <div class="section-inner"><p class="section-label">Technical Drawings</p><h2 class="section-title">2D Floor Plans</h2><div class="arch-public-grid" id="archFloorPlanCards"></div></div>
+  </section>
+  <section class="section arch-public-section" id="archVisualizationsSection" aria-label="3D visualization gallery" hidden>
+    <div class="section-inner"><p class="section-label">Design Preview</p><h2 class="section-title">3D Visualization Gallery</h2><div class="arch-public-grid" id="archVisualizationCards"></div></div>
+  </section>
+  <section class="section arch-public-section" id="archInteriorGallerySection" aria-label="Interior design gallery" hidden>
+    <div class="section-inner"><p class="section-label">Interior Design</p><h2 class="section-title">Interior Design Gallery</h2><div class="arch-public-grid" id="archInteriorGalleryCards"></div></div>
+  </section>
+  <section class="section arch-public-section" id="archExteriorGallerySection" aria-label="Exterior design gallery" hidden>
+    <div class="section-inner"><p class="section-label">Exterior Design</p><h2 class="section-title">Exterior Design Gallery</h2><div class="arch-public-grid" id="archExteriorGalleryCards"></div></div>
+  </section>
+  <section class="section arch-public-section" id="archDocumentsSection" aria-label="Project drawings and documents" hidden>
+    <div class="section-inner"><p class="section-label">Project Resources</p><h2 class="section-title">Drawings &amp; Documents</h2><div class="arch-public-grid" id="archDocumentCards"></div></div>
+  </section>
+  <section class="section arch-public-section" id="archProgressSection" aria-label="Construction progress" hidden>
+    <div class="section-inner"><p class="section-label">On Site</p><h2 class="section-title">Project Progress</h2><div class="arch-public-grid" id="archProgressCards"></div></div>
+  </section>
+  <section class="section arch-public-section" id="archConsultationsSection" aria-label="Architecture consultations" hidden>
+    <div class="section-inner"><p class="section-label">Start a Conversation</p><h2 class="section-title">Consultation</h2><div class="arch-public-grid" id="archConsultationCards"></div></div>
+  </section>
+  <section class="section arch-public-section" id="archTeamSection" aria-label="Architecture team" hidden>
+    <div class="section-inner"><p class="section-label">Our People</p><h2 class="section-title">Architects &amp; Design Team</h2><div class="arch-public-grid" id="archTeamCards"></div></div>
+  </section>
+
+  <!-- Cost Estimator Tool -->
+  <section class="section estimator" id="estimator">
+    <div class="section-inner">
+      <p class="section-label">Planning Tool</p>
+      <h2 class="section-title">Quick Construction Cost Estimator</h2>
+      <p class="section-sub">
+        Get a ballpark construction estimate for your plot. Adjust area, floors, and quality —
+        then request a detailed quote from our team.
+      </p>
+
+      <div class="estimator-panel">
+        <form class="estimator-form" id="estimatorForm" onsubmit="return false;">
+          <h3>Project Inputs</h3>
+          <p>Indicative rates for residential construction in typical Indian urban markets. Final quotes may vary by location and specifications.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="plotArea">Built-up Area (sq.ft)</label>
+              <input type="number" id="plotArea" min="200" max="50000" step="50" value="1500" required>
+            </div>
+            <div class="field">
+              <label for="floors">Number of Floors</label>
+              <select id="floors">
+                <option value="1">1 Floor (G)</option>
+                <option value="2" selected>2 Floors (G+1)</option>
+                <option value="3">3 Floors (G+2)</option>
+                <option value="4">4 Floors (G+3)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Construction Quality</label>
+            <div class="quality-options">
+              <input type="radio" name="quality" id="qBasic" value="basic">
+              <label for="qBasic">Basic<br><small>₹1,600/sq.ft</small></label>
+              <input type="radio" name="quality" id="qStandard" value="standard" checked>
+              <label for="qStandard">Standard<br><small>₹2,200/sq.ft</small></label>
+              <input type="radio" name="quality" id="qPremium" value="premium">
+              <label for="qPremium">Premium<br><small>₹3,200/sq.ft</small></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="projectTypeEst">Project Type</label>
+            <select id="projectTypeEst">
+              <option value="residential">Residential Home</option>
+              <option value="duplex">Duplex / Villa</option>
+              <option value="commercial">Commercial / Office</option>
+              <option value="renovation">Renovation / Extension</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary" type="button" onclick="calculateEstimate()" style="width:100%;margin-top:0.5rem;">
+            Calculate Estimate
+          </button>
+        </form>
+
+        <div class="estimate-result" aria-live="polite">
+          <h4>Estimated Budget</h4>
+          <div class="estimate-amount" id="estimateAmount">₹ 72.60 Lakh</div>
+          <p class="estimate-range" id="estimateRange">Likely range: ₹ 65.3 L – ₹ 79.9 L</p>
+          <div class="estimate-breakdown">
+            <div><span>Built-up considered</span><span id="bdArea">3,000 sq.ft</span></div>
+            <div><span>Rate applied</span><span id="bdRate">₹2,200 / sq.ft</span></div>
+            <div><span>Architectural fees (est.)</span><span id="bdFees">₹ 2.90 Lakh</span></div>
+            <div><span>Contingency (8%)</span><span id="bdContingency">₹ 5.81 Lakh</span></div>
+          </div>
+          <p class="estimate-note">
+            This is an indicative tool only. Site conditions, structural design, MEP, and
+            finishes can significantly change actual costs. Our architects prepare detailed BOQs on request.
+          </p>
+          <button class="btn btn-primary" type="button" onclick="openModal('quote')">
+            Get Detailed Quote
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DYNAMIC ADMIN LIVE UPDATES -->
+  <!-- Stats -->
+  <section class="stats" id="stats" aria-label="Company statistics">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num roll-num" data-target="700" data-suffix="+">700+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num roll-num" data-target="450" data-suffix="+">450+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num roll-num" data-target="5" data-suffix="+">5+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="uf">
+  <div class="uf-grid">
+    <div class="uf-brand">
+      <img class="uf-logo" src="images/finprop-logo-light.png" alt="FinProp Management Pvt. Ltd." width="605" height="293">
+      <p class="uf-about">We transform wealth into exceptional spaces, investments into opportunities, and visions into timeless experiences.</p>
+      <div class="uf-social">
+        <a href="https://www.instagram.com/finprop_management/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @finprop_management"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor"/></svg>@finprop_management</a>
+      </div>
+    </div>
+
+    <div class="uf-col">
+      <h4>Services</h4>
+      <a href="finance-page.html">Finance</a>
+      <a href="real-estate.html">Real Estate</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="interior-design.html">Interior Design</a>
+      <a href="index.html#about">About Us</a>
+      <a href="index.html#testimonials">Testimonial</a>
+    </div>
+
+    <div class="uf-col">
+      <h4>Contact</h4>
+      <a href="mailto:Finprop.support@gmail.com">Finprop.support@gmail.com</a>
+      <a href="https://www.instagram.com/finprop_management/" target="_blank" rel="noopener noreferrer"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor"/></svg>@finprop_management</a>
+      <a href="tel:+919876543210">+91 98765 43210</a>
+      <p>Pune, Maharashtra</p>
+      <p>Mon&ndash;Sat &middot; 10:00 AM &ndash; 6:30 PM</p>
+    </div>
+  </div>
+
+  <div class="uf-bottom">
+    <span>&copy; <span id="year">2026</span> FinProp Management Pvt. Ltd. All rights reserved.</span>
+    <span><a href="terms-and-conditions.html">Terms &amp; Conditions</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="refund-cancellation-policy.html">Refund &amp; Cancellation</a> &middot; <a href="disclaimer.html">Disclaimer</a> &middot; <a href="cookie-policy.html">Cookie Policy</a></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById('year');
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Contact Modal -->
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="modal-panel narrow">
+      <button class="modal-close" type="button" onclick="closeModal('contact')" aria-label="Close">×</button>
+      <div class="modal-body">
+        <h2 id="contactTitle">Get In Touch</h2>
+        <p class="lead">Tell us about your project and our architecture team will respond within one business day.</p>
+        <form class="form-grid" id="contactForm" onsubmit="handleContactSubmit(event)">
+          <div class="field">
+            <label for="cName">Full Name *</label>
+            <input id="cName" name="name" required autocomplete="name" placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="cPhone">Phone *</label>
+            <input id="cPhone" name="phone" type="tel" required autocomplete="tel" placeholder="+91 XXXXX XXXXX">
+          </div>
+          <div class="field">
+            <label for="cEmail">Email *</label>
+            <input id="cEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="cService">Service *</label>
+            <select id="cService" name="service" required>
+              <option value="">Select a service</option>
+              <option value="Architectural Services">Architectural Services</option>
+              <option value="2D / 3D Plans">2D / 3D Plans</option>
+              <option value="Project Management Consultation">Project Management Consultation</option>
+              <option value="Cost Estimation">Cost Estimation</option>
+              <option value="Request Quote">Request Quote</option>
+              <option value="General Enquiry">General Enquiry</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cMessage">Message *</label>
+            <textarea id="cMessage" name="message" required placeholder="Share plot size, location, and project goals..."></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%;">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote Modal -->
+  <div class="modal" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+    <div class="modal-panel">
+      <button class="modal-close" type="button" onclick="closeModal('quote')" aria-label="Close">×</button>
+      <div class="modal-body">
+        <h2 id="quoteTitle">Request an Architectural Quote</h2>
+        <p class="lead">
+          Share a few project details and we will prepare a customized proposal covering design scope,
+          documentation deliverables, timelines, and professional fees — with no obligation.
+        </p>
+        <h3>What you receive</h3>
+        <ul>
+          <li>Scoped fee proposal matched to your plot and building type</li>
+          <li>Suggested design package (concept, drawings, 3D, approvals support)</li>
+          <li>Indicative project timeline from kickoff to construction drawings</li>
+          <li>Optional coordination with FinProp finance and interior teams</li>
+        </ul>
+        <form class="form-grid" id="quoteForm" onsubmit="handleQuoteSubmit(event)" style="margin-top:1.25rem;">
+          <div class="field-row">
+            <div class="field">
+              <label for="qName">Full Name *</label>
+              <input id="qName" required placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="qPhone">Phone *</label>
+              <input id="qPhone" type="tel" required placeholder="+91 XXXXX XXXXX">
+            </div>
+          </div>
+          <div class="field">
+            <label for="qEmail">Email *</label>
+            <input id="qEmail" type="email" required placeholder="you@example.com">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="qType">Project Type *</label>
+              <select id="qType" required>
+                <option value="">Select type</option>
+                <option>Residential</option>
+                <option>Commercial</option>
+                <option>Industrial</option>
+                <option>Renovation</option>
+                <option>Mixed-Use</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qArea">Approx. Area (sq.ft)</label>
+              <input id="qArea" type="number" min="100" placeholder="e.g. 2400">
+            </div>
+          </div>
+          <div class="field">
+            <label for="qDetails">Project Details *</label>
+            <textarea id="qDetails" required placeholder="Location, floors, style preferences, budget range..."></textarea>
+          </div>
+          <div class="modal-cta">
+            <button class="btn btn-primary" type="submit">Submit Quote Request</button>
+            <button class="btn btn-outline" type="button" onclick="closeModal('quote')">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Service Detail Modals -->
+  <div class="modal" id="architecturalModal" role="dialog" aria-modal="true" aria-labelledby="archTitle">
+    <div class="modal-panel">
+      <button class="modal-close" type="button" onclick="closeModal('architectural')" aria-label="Close">×</button>
+      <div class="modal-body">
+        <h2 id="archTitle">Architectural Services</h2>
+        <p class="lead">
+          FinProp provides full-spectrum architectural design for homes, offices, and mixed-use
+          developments. We translate your brief into buildable, code-compliant designs that balance
+          beauty, function, and long-term value.
+        </p>
+        <h3>What’s included</h3>
+        <ul>
+          <li>Site analysis, setback studies, and feasibility review</li>
+          <li>Concept design with multiple layout options</li>
+          <li>Developed design: plans, sections, elevations</li>
+          <li>Municipal / sanction drawing support</li>
+          <li>Construction drawing packages and detailing guidance</li>
+          <li>Coordination with structural and MEP consultants</li>
+        </ul>
+        <h3>Ideal for</h3>
+        <ul>
+          <li>New residential homes, duplexes, and villas</li>
+          <li>Boutique commercial and office fit-outs requiring architectural work</li>
+          <li>Clients who want a single accountable design partner</li>
+        </ul>
+        <div class="modal-cta">
+          <button class="btn btn-primary" type="button" onclick="closeModal('architectural'); openModal('contact'); prefillService('Architectural Services');">Discuss Your Project</button>
+          <button class="btn btn-outline" type="button" onclick="closeModal('architectural')">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="plansModal" role="dialog" aria-modal="true" aria-labelledby="plansTitle">
+    <div class="modal-panel">
+      <button class="modal-close" type="button" onclick="closeModal('plans')" aria-label="Close">×</button>
+      <div class="modal-body">
+        <h2 id="plansTitle">2D / 3D Plans</h2>
+        <p class="lead">
+          Clear drawings remove guesswork. We produce accurate 2D documentation for approvals and
+          construction, plus photorealistic 3D visuals so every stakeholder understands the design.
+        </p>
+        <h3>2D deliverables</h3>
+        <ul>
+          <li>Floor plans with dimensions and furniture layouts</li>
+          <li>Elevations, sections, and terrace / terrace garden plans</li>
+          <li>Door-window schedules and basic finish legends</li>
+          <li>Working drawings suitable for contractors and fabricators</li>
+        </ul>
+        <h3>3D & visualization</h3>
+        <ul>
+          <li>3D massing models and exterior renders</li>
+          <li>Interior walkthroughs of key spaces</li>
+          <li>Material and lighting studies before you commit on site</li>
+          <li>Optional VR / panoramic previews for premium packages</li>
+        </ul>
+        <div class="modal-cta">
+          <button class="btn btn-primary" type="button" onclick="closeModal('plans'); openModal('quote');">Request Plan Package</button>
+          <button class="btn btn-outline" type="button" onclick="closeModal('plans')">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="consultationModal" role="dialog" aria-modal="true" aria-labelledby="consultTitle">
+    <div class="modal-panel">
+      <button class="modal-close" type="button" onclick="closeModal('consultation')" aria-label="Close">×</button>
+      <div class="modal-body">
+        <h2 id="consultTitle">Project Management Consultation</h2>
+        <p class="lead">
+          We run the build for you. From consultant coordination to site reviews, our team keeps
+          every stage moving so drawings translate faithfully into finished construction.
+        </p>
+        <h3>What we manage</h3>
+        <ul>
+          <li>Consultant coordination: structure, MEP, and landscape teams</li>
+          <li>Contractor selection support, tendering, and rate comparison</li>
+          <li>Master schedule with milestone tracking and delay alerts</li>
+          <li>Budget control, variation review, and payment certification</li>
+          <li>Quality checks on site against approved drawings and specs</li>
+        </ul>
+        <h3>How we report</h3>
+        <ul>
+          <li>Scheduled site visits at our Pune office or on location</li>
+          <li>Video walkthroughs and reviews for out-of-town clients</li>
+          <li>Progress reports summarizing decisions and action items</li>
+        </ul>
+        <div class="modal-cta">
+          <button class="btn btn-primary" type="button" onclick="closeModal('consultation'); openModal('contact'); prefillService('Project Management Consultation');">Talk to Our Team</button>
+          <button class="btn btn-outline" type="button" onclick="closeModal('consultation')">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="costModal" role="dialog" aria-modal="true" aria-labelledby="costTitle">
+    <div class="modal-panel">
+      <button class="modal-close" type="button" onclick="closeModal('cost')" aria-label="Close">×</button>
+      <div class="modal-body">
+        <h2 id="costTitle">Cost Estimation</h2>
+        <p class="lead">
+          Informed budgets prevent mid-project surprises. FinProp prepares structured estimates
+          aligned with your design scope, quality tier, and local construction realities.
+        </p>
+        <h3>Our estimation approach</h3>
+        <ul>
+          <li>Area-based ballpark using quality bands (basic / standard / premium)</li>
+          <li>Elemental breakdown: structure, finishes, MEP, exteriors</li>
+          <li>Quantity take-offs from developed drawings when available</li>
+          <li>Value-engineering options to protect design intent within budget</li>
+          <li>Clear contingencies and escalation assumptions</li>
+        </ul>
+        <h3>Try the live estimator</h3>
+        <p class="lead" style="margin-bottom:0.75rem;">
+          Use our on-page tool for an instant indicative figure, then request a detailed BOQ-style estimate from the team.
+        </p>
+        <div class="modal-cta">
+          <button class="btn btn-primary" type="button" onclick="closeModal('cost'); document.getElementById('estimator').scrollIntoView({behavior:'smooth'});">Open Cost Estimator</button>
+          <button class="btn btn-outline" type="button" onclick="closeModal('cost'); openModal('quote');">Request Detailed Estimate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* Mobile nav */
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (navToggle && navLinks) {
+      navToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = navLinks.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      navLinks.addEventListener('click', (e) => {
+        if (e.target.tagName === 'A' || e.target.classList.contains('nav-cta-mobile')) {
+          navLinks.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav')) {
+          navLinks.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    /* Stay merged with the hero, and only harden once the hero is behind us. */
+    const navBar = document.querySelector('.nav');
+    const heroEl = document.querySelector('.hero');
+    const syncNav = () => {
+      const trigger = heroEl ? heroEl.offsetHeight - navBar.offsetHeight : 12;
+      navBar.classList.toggle('scrolled', window.scrollY > trigger);
+    };
+    syncNav();
+    window.addEventListener('scroll', syncNav, { passive: true });
+    window.addEventListener('resize', syncNav);
+
+    /* Modals */
+    function openModal(name) {
+      const el = document.getElementById(name.endsWith('Modal') ? name : name + 'Modal');
+      if (!el) return;
+      el.classList.add('open');
+      document.body.classList.add('modal-open');
+      if (navLinks) navLinks.classList.remove('open');
+      const navBar = document.getElementById('nav') || document.querySelector('.nav');
+      if (navBar) navBar.classList.remove('open');
+      const firstField = el.querySelector('#cName, #qName, input:not([type="hidden"]), select, textarea');
+      if (firstField) setTimeout(() => firstField.focus(), 120);
+    }
+
+    function closeModal(name) {
+      const el = document.getElementById(name.endsWith('Modal') ? name : name + 'Modal');
+      if (!el) return;
+      el.classList.remove('open');
+      if (!document.querySelector('.modal.open')) {
+        document.body.classList.remove('modal-open');
+      }
+    }
+
+    window.openModal = openModal;
+    window.closeModal = closeModal;
+    window.prefillService = prefillService;
+    window.openQuoteFor = openQuoteFor;
+
+    const archNavContact = document.getElementById('navContactBtn');
+    if (archNavContact) {
+      archNavContact.addEventListener('click', () => openModal('contact'));
+    }
+    document.querySelectorAll('.nav-cta-mobile').forEach(btn => {
+      btn.addEventListener('click', () => openModal('contact'));
+    });
+
+    document.querySelectorAll('.modal').forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.remove('open');
+          if (!document.querySelector('.modal.open')) {
+            document.body.classList.remove('modal-open');
+          }
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open'));
+        document.body.classList.remove('modal-open');
+      }
+    });
+
+    function prefillService(value) {
+      const sel = document.getElementById('cService');
+      if (sel) sel.value = value;
+    }
+
+    function openQuoteFor(service) {
+      prefillService(service);
+      const title = document.getElementById('quoteTitle');
+      if (title) title.textContent = 'Get a Quotation';
+      const details = document.getElementById('qDetails');
+      if (details && service) {
+        details.placeholder = 'Quotation for ' + service + '. Share plot size, location, and project goals...';
+      }
+      openModal('quote');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 3800);
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const phone = document.getElementById('cPhone').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const service = document.getElementById('cService').value || 'Architectural Services';
+      const message = document.getElementById('cMessage').value.trim();
+
+      if (window.FinPropAuth) {
+        window.FinPropAuth.showEmailNotification({
+          to: email,
+          name: name,
+          phone: phone,
+          subject: 'Architecture Consultation Confirmed: ' + service,
+          service: service,
+          slot: 'Within 24 Hours',
+          message: message || 'Thank you for consulting FinProp Architecture. A senior principal architect will contact you to review your plot and drawings.',
+          type: 'contact'
+        });
+      }
+
+      closeModal('contact');
+      e.target.reset();
+      showToast('Thank you, ' + name + '! Your message has been received. We will contact you shortly.');
+    }
+
+    function handleQuoteSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('qName').value.trim();
+      const phone = document.getElementById('qPhone').value.trim();
+      const email = document.getElementById('qEmail').value.trim();
+      const type = document.getElementById('qType').value || 'Residential Project';
+      const area = document.getElementById('qArea').value || '1500';
+
+      if (window.FinPropAuth) {
+        window.FinPropAuth.showEmailNotification({
+          to: email,
+          name: name,
+          phone: phone,
+          subject: 'Architectural Detailed Quote Request Received',
+          service: 'Custom Project BOQ & Plan Quote (' + type + ' · ' + area + ' sq.ft)',
+          slot: 'Proposal Dispatched in 1 Business Day',
+          message: 'Our architectural team has initiated your bill of quantities (BOQ) and preliminary design package for your ' + type + ' project.',
+          type: 'quote'
+        });
+      }
+
+      closeModal('quote');
+      e.target.reset();
+      showToast('Quote request submitted, ' + name + '! Our architecture team will follow up soon.');
+    }
+
+    /* Cost estimator */
+    const RATES = { basic: 1600, standard: 2200, premium: 3200 };
+    const TYPE_MULT = { residential: 1, duplex: 1.08, commercial: 1.15, renovation: 0.72 };
+
+    function formatINR(n) {
+      if (n >= 10000000) return '₹ ' + (n / 10000000).toFixed(2) + ' Cr';
+      if (n >= 100000) return '₹ ' + (n / 100000).toFixed(2) + ' Lakh';
+      return '₹ ' + Math.round(n).toLocaleString('en-IN');
+    }
+
+    function calculateEstimate() {
+      const areaPerFloor = Math.max(0, parseFloat(document.getElementById('plotArea').value) || 0);
+      const floors = parseInt(document.getElementById('floors').value, 10) || 1;
+      const quality = (document.querySelector('input[name="quality"]:checked') || {}).value || 'standard';
+      const type = document.getElementById('projectTypeEst').value;
+      const rate = RATES[quality];
+      const totalArea = areaPerFloor * floors;
+      const base = totalArea * rate * (TYPE_MULT[type] || 1);
+      const fees = base * 0.04;
+      const contingency = base * 0.08;
+      const total = base + fees + contingency;
+      const low = total * 0.9;
+      const high = total * 1.1;
+
+      document.getElementById('estimateAmount').textContent = formatINR(total);
+      document.getElementById('estimateRange').textContent =
+        'Likely range: ' + formatINR(low) + ' – ' + formatINR(high);
+      document.getElementById('bdArea').textContent = totalArea.toLocaleString('en-IN') + ' sq.ft';
+      document.getElementById('bdRate').textContent = '₹' + rate.toLocaleString('en-IN') + ' / sq.ft';
+      document.getElementById('bdFees').textContent = formatINR(fees);
+      document.getElementById('bdContingency').textContent = formatINR(contingency);
+    }
+
+    ['plotArea', 'floors', 'projectTypeEst'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calculateEstimate);
+      document.getElementById(id).addEventListener('change', calculateEstimate);
+    });
+    document.querySelectorAll('input[name="quality"]').forEach(r => {
+      r.addEventListener('change', calculateEstimate);
+    });
+    calculateEstimate();
+  </script>
+  <script src="architecture-content.js?v=1"></script>
+  <script src="auth-sync.js?v=4.14"></script>
+</body>
+</html>

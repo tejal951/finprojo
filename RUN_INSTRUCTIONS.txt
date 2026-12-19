@@ -1,0 +1,35 @@
+﻿# FINPROP WEBSITE - RUN INSTRUCTIONS
+
+## COMPLETE PRODUCTION VERSION
+File: d:\finprop\index-apple-style.html
+- This is the full Apple-style scroll-triggered animation
+- Requires 240 JPEG images in: d:\finprop\images\HS-001.jpg to HS-240.jpg
+- If images are missing, it will show gradient fallbacks with frame numbers
+
+## TEST VERSION (Works without images)
+File: d:\finprop\index-test-version.html
+- This version works immediately without any image files
+- Shows gradient animation instead of JPEG sequence
+- Perfect for testing the scroll functionality
+
+## HOW TO RUN:
+1. Open either file in a web browser:
+   - Double-click the HTML file
+   - Or right-click → Open with → Chrome/Firefox/Edge
+
+2. For the full version, ensure you have:
+   - Folder: d:\finprop\images\
+   - Files: HS-001.jpg, HS-002.jpg, ..., HS-240.jpg
+
+## WHAT TO TEST:
+- Scroll down slowly to see the frame-by-frame animation
+- Watch for the glass boxes fading in/out at different scroll positions
+- Test on different screen sizes (resize browser window)
+- Check console for loading progress (F12 → Console)
+
+## EXPECTED BEHAVIOR:
+- Smooth 60fps animation as you scroll
+- Three text boxes appearing at 8%, 30%, and 60% scroll
+- Canvas filling entire screen without letterboxing
+- Responsive design on mobile/tablet
+

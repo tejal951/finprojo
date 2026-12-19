@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Hero Section</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        .test-container {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .test-button {
+            background: #d4a574;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        .test-results {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Hero Section Test</h1>
+        <p>Testing the hero section fixes:</p>
+        
+        <div>
+            <button class="test-button" onclick="testImageLoading()">Test Image Loading</button>
+            <button class="test-button" onclick="testScrollAnimation()">Test Scroll Animation</button>
+            <button class="test-button" onclick="testModal()">Test Contact Modal</button>
+        </div>
+        
+        <div class="test-results" id="testResults">
+            Test results will appear here...
+        </div>
+        
+        <div style="height: 2000px; margin-top: 50px; border-top: 2px solid #ccc; padding-top: 20px;">
+            <h3>Scroll Test Area</h3>
+            <p>Scroll down to test the hero section animation...</p>
+            <div style="height: 1500px;"></div>
+            <p>Bottom of test area</p>
+        </div>
+    </div>
+    
+    <script>
+        function testImageLoading() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<h3>Image Loading Test</h3>';
+            
+            // Test if images exist
+            fetch('HS-001.png')
+                .then(response => {
+                    if (response.ok) {
+                        results.innerHTML += '<p style="color: green;">✓ HS-001.png loaded successfully</p>';
+                    } else {
+                        results.innerHTML += '<p style="color: red;">✗ HS-001.png failed to load</p>';
+                    }
+                })
+                .catch(error => {
+                    results.innerHTML += `<p style="color: red;">✗ Error: ${error.message}</p>`;
+                });
+                
+            // Test multiple images
+            let loadedCount = 0;
+            for (let i = 1; i <= 5; i++) {
+                const img = new Image();
+                img.onload = () => {
+                    loadedCount++;
+                    if (loadedCount === 5) {
+                        results.innerHTML += `<p style="color: green;">✓ All test images (1-5) loaded successfully</p>`;
+                    }
+                };
+                img.onerror = () => {
+                    results.innerHTML += `<p style="color: red;">✗ HS-${String(i).padStart(3, '0')}.png failed to load</p>`;
+                };
+                img.src = `HS-${String(i).padStart(3, '0')}.png`;
+            }
+        }
+        
+        function testScrollAnimation() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<h3>Scroll Animation Test</h3>';
+            
+            // Check if canvas exists
+            const canvas = document.querySelector('canvas');
+            if (canvas) {
+                results.innerHTML += '<p style="color: green;">✓ Canvas element found</p>';
+                
+                // Check canvas size
+                if (canvas.width > 0 && canvas.height > 0) {
+                    results.innerHTML += `<p style="color: green;">✓ Canvas size: ${canvas.width} x ${canvas.height}</p>`;
+                } else {
+                    results.innerHTML += '<p style="color: orange;">⚠ Canvas has zero dimensions</p>';
+                }
+            } else {
+                results.innerHTML += '<p style="color: red;">✗ No canvas element found</p>';
+            }
+            
+            // Check glass boxes
+            const box1 = document.getElementById('box-1');
+            const box2 = document.getElementById('box-2');
+            const box3 = document.getElementById('box-3');
+            
+            if (box1 && box2 && box3) {
+                results.innerHTML += '<p style="color: green;">✓ All glass boxes found</p>';
+            } else {
+                results.innerHTML += '<p style="color: red;">✗ Missing glass boxes</p>';
+            }
+        }
+        
+        function testModal() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<h3>Contact Modal Test</h3>';
+            
+            // Check if modal exists
+            const modal = document.getElementById('contactModal');
+            if (modal) {
+                results.innerHTML += '<p style="color: green;">✓ Contact modal found</p>';
+                
+                // Check form fields
+                const nameField = document.getElementById('name');
+                const emailField = document.getElementById('email');
+                const phoneField = document.getElementById('phone');
+                const aboutField = document.getElementById('about');
+                
+                const fields = [nameField, emailField, phoneField, aboutField];
+                const fieldNames = ['Name', 'Email', 'Phone', 'About'];
+                let allFieldsFound = true;
+                
+                fields.forEach((field, index) => {
+                    if (field) {
+                        results.innerHTML += `<p style="color: green;">✓ ${fieldNames[index]} field found</p>`;
+                    } else {
+                        results.innerHTML += `<p style="color: red;">✗ ${fieldNames[index]} field missing</p>`;
+                        allFieldsFound = false;
+                    }
+                });
+                
+                if (allFieldsFound) {
+                    results.innerHTML += '<p style="color: green;">✓ All form fields present</p>';
+                }
+            } else {
+                results.innerHTML += '<p style="color: red;">✗ Contact modal not found</p>';
+            }
+        }
+    </script>
+</body>
+</html>

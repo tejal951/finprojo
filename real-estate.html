@@ -1,0 +1,4086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Estate – FinProp Management Pvt. Ltd.</title>
+<link rel="stylesheet" href="auth-sync.css?v=4.7">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root {
+  --bg: #f5f5f5;
+  --bg-warm: #f7f4f1;
+  --white: #ffffff;
+  --text: #2d2d2d;
+  --text-muted: #6b6b6b;
+  --border: #e5e0db;
+  --accent: #C45C26;
+  --accent-dark: #4A2C2A;
+  --accent-hover: #a34a1c;
+  --blue: #2B6CB0;
+  --blue-soft: #EBF4FF;
+  --green: #2F855A;
+  --green-soft: #E6FFFA;
+  --shadow: 0 4px 20px rgba(74, 44, 42, 0.08);
+  --radius: 12px;
+  --nav-h: 110px;
+  --font: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg-warm);
+  color: var(--text);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+button, input, select, textarea { font-family: inherit; }
+a { color: inherit; }
+
+/* ── NAV ── */
+/* The bar sits inside the hero until you scroll past it, then hardens
+   into dark glass. Same treatment on every section page. */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(1.25rem, 3.5vw, 3.25rem);
+  background: linear-gradient(to bottom, rgba(28,16,12,0.6), rgba(28,16,12,0.16) 68%, transparent);
+  border-bottom: 1px solid transparent;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  box-sizing: border-box;
+}
+.navbar.scrolled {
+  background: rgba(28,16,12,0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: rgba(232,212,176,0.18);
+  box-shadow: 0 6px 28px rgba(0,0,0,0.28);
+}
+.logo {
+  display: flex; align-items: center; gap: 0.65rem;
+  text-decoration: none; color: var(--accent-dark);
+}
+.logo img {
+  height: 52px;
+  width: auto;
+  max-width: min(240px, 42vw);
+  display: block;
+  object-fit: contain;
+}
+.logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+.logo-main { font-size: 1.05rem; font-weight: 800; color: var(--accent-dark); }
+.logo-sub { font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+
+.nav-links { display: flex; gap: clamp(1rem, 2.5vw, 1.8rem); list-style: none; align-items: center; }
+.nav-links a {
+  text-decoration: none; font-size: 0.84rem; font-weight: 550;
+  color: rgba(255,255,255,0.82); transition: color 0.2s;
+}
+.nav-links a:hover { color: #fff; }
+.nav-links a.active {
+  color: #fff; font-weight: 700;
+}
+/* Gold reads against the dark bar in both its states. */
+.nav-cta {
+  background: linear-gradient(135deg, #E0B96A, #C4924B); color: #2A1A12; border: none;
+  padding: 0.55rem 1.25rem; border-radius: 999px;
+  font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+.nav-cta:hover { box-shadow: 0 10px 26px rgba(0,0,0,0.36); transform: translateY(-1px); }
+.nav-cta-item { display: none; }
+.nav-cta-mobile { display: none; }
+.nav-toggle {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.nav-toggle span { width: 22px; height: 2px; background: #fff; border-radius: 2px; }
+
+/* ── HERO ── */
+.hero {
+  padding-top: var(--nav-h);
+  min-height: min(88vh, 720px);
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #2a1a12;
+  color: #fff;
+}
+.hero-bg {
+  position: absolute;
+  inset: -6%;
+  background: #2a1a12 url("real%20estate.jpeg") center/cover no-repeat;
+  animation: heroZoom 22s ease-in-out infinite alternate;
+}
+@keyframes heroZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg,
+    rgba(26, 18, 16, 0.88) 0%,
+    rgba(26, 18, 16, 0.72) 42%,
+    rgba(26, 18, 16, 0.35) 68%,
+    rgba(26, 18, 16, 0.15) 100%);
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 4.5rem clamp(1.25rem, 4vw, 2.5rem);
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #E8D4B0;
+  margin-bottom: 1rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(196, 146, 75, 0.45);
+  border-radius: 999px;
+  background: rgba(196, 146, 75, 0.12);
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.5px;
+  max-width: 640px;
+  margin-bottom: 1rem;
+}
+.hero h1 em { font-style: normal; color: #E8D4B0; }
+.hero-subtext {
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  color: rgba(253, 248, 242, 0.9);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 2.2rem;
+}
+.hero-features { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.6rem; }
+.hero-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: rgba(253, 248, 242, 0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(232, 212, 176, 0.35);
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.hero-chip svg { width: 18px; height: 18px; stroke: #E8D4B0; fill: none; stroke-width: 2; flex-shrink: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  border: none; border-radius: 8px; padding: 0.7rem 1.2rem;
+  font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-ghost {
+  background: rgba(255,255,255,0.12); color: #fff;
+  border: 1px solid rgba(255,255,255,0.35); backdrop-filter: blur(6px);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.22); }
+.btn-outline {
+  background: #fff; color: var(--accent-dark);
+  border: 1px solid var(--accent-dark);
+}
+.btn-outline:hover { background: var(--accent-dark); color: #fff; }
+.btn-block { width: 100%; }
+.btn-sm { padding: 0.5rem 0.9rem; font-size: 0.78rem; }
+
+/* ── SECTIONS ── */
+.section {
+  padding: 3.5rem clamp(1.25rem, 4vw, 3rem);
+  max-width: 1280px; margin: 0 auto;
+}
+.section-head { text-align: center; margin-bottom: 2.25rem; }
+.section-eyebrow {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--blue); margin-bottom: 0.4rem;
+}
+.section-head h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 800;
+  color: var(--accent-dark); margin-bottom: 0.5rem;
+}
+.section-head p { color: var(--text-muted); font-size: 0.95rem; max-width: 52ch; margin: 0 auto; }
+
+/* Modules grid — clean minimal morphism */
+#modules {
+  --neo: #f3eee8;
+  --neo-hi: rgba(255, 255, 255, 0.88);
+  --neo-lo: rgba(74, 44, 42, 0.08);
+  --neo-out: 7px 7px 16px var(--neo-lo), -6px -6px 14px var(--neo-hi);
+  --neo-in: inset 3px 3px 7px var(--neo-lo), inset -2px -2px 6px var(--neo-hi);
+}
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.module {
+  background: var(--neo);
+  border: none;
+  border-radius: 22px;
+  padding: 1.55rem 1.45rem 1.4rem;
+  box-shadow: var(--neo-out);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  transition: box-shadow 0.28s ease, transform 0.28s ease;
+}
+.module::before { display: none; }
+.module:hover {
+  transform: translateY(-3px);
+  box-shadow: 10px 12px 22px rgba(74, 44, 42, 0.1), -6px -6px 16px var(--neo-hi);
+}
+.module.col-4 { grid-column: span 4; }
+.module.col-5 { grid-column: span 5; }
+.module.col-6 { grid-column: span 6; }
+.module.col-7 { grid-column: span 7; }
+.module.col-8 { grid-column: span 8; }
+.module.col-12 { grid-column: span 12; }
+#marketDash .market-stats { grid-template-columns: repeat(2, 1fr); }
+.module.featured { background: var(--neo); }
+
+.module-header {
+  display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 0.5rem;
+}
+.module-kicker { display: none; }
+.module-num { display: none; }
+.module-title { font-size: 1rem; font-weight: 700; color: var(--accent-dark); letter-spacing: -0.02em; line-height: 1.25; }
+.module-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.5; }
+
+.module .field {
+  background: var(--neo);
+  border: none;
+  border-radius: 12px;
+  box-shadow: var(--neo-in);
+}
+.module .field:focus {
+  box-shadow: var(--neo-in), 0 0 0 3px rgba(163, 126, 88, 0.16);
+  background: var(--neo);
+}
+.module .btn-primary {
+  border-radius: 12px;
+  box-shadow: 4px 5px 12px rgba(74, 44, 42, 0.16), -2px -2px 7px var(--neo-hi);
+}
+.module .btn-outline {
+  background: var(--neo);
+  border: none;
+  border-radius: 12px;
+  box-shadow: 4px 4px 10px var(--neo-lo), -3px -3px 8px var(--neo-hi);
+}
+.module .btn-outline:hover {
+  background: var(--accent-dark);
+  color: #fff;
+}
+
+.field {
+  width: 100%; padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border); border-radius: 8px;
+  font-size: 0.82rem; background: #fafafa; color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(196,92,38,0.15); background: #fff; }
+.field + .field, .field + .btn { margin-top: 0.55rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+.tag {
+  padding: 0.32rem 0.7rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600;
+  background: var(--neo, #f3eee8); border: none; color: var(--accent-dark); cursor: pointer;
+  box-shadow: 3px 3px 8px rgba(74, 44, 42, 0.07), -2px -2px 6px rgba(255,255,255,0.8);
+  transition: all 0.15s;
+}
+.tag:hover, .tag.active {
+  color: var(--accent-dark);
+  box-shadow: inset 2px 2px 6px rgba(74, 44, 42, 0.1), inset -2px -2px 5px rgba(255,255,255,0.75);
+}
+
+.rec-results { margin-top: 0.85rem; display: none; }
+.rec-results.show { display: grid; gap: 0.55rem; }
+.rec-card {
+  display: flex; justify-content: space-between; gap: 0.7rem; align-items: center;
+  padding: 0.8rem 0.85rem; border: none;
+  border-radius: 14px; background: var(--neo, #f3eee8); font-size: 0.78rem;
+  box-shadow: inset 3px 3px 7px rgba(74, 44, 42, 0.07), inset -2px -2px 6px rgba(255,255,255,0.75);
+}
+.rec-card strong { display: block; color: var(--accent-dark); margin-bottom: 0.18rem; font-size: 0.84rem; }
+.rec-card .meta { color: var(--text-muted); font-size: 0.72rem; }
+.rec-price { font-weight: 800; color: var(--accent); white-space: nowrap; font-size: 0.9rem; }
+.rec-empty { font-size: 0.78rem; color: var(--text-muted); padding: 0.5rem 0; }
+
+/* Comparison table */
+.table-wrap {
+  overflow-x: auto; margin-bottom: 0.9rem;
+  border: none;
+  border-radius: 16px;
+  background: var(--neo, #f3eee8);
+  box-shadow: inset 3px 3px 8px rgba(74, 44, 42, 0.06), inset -2px -2px 6px rgba(255,255,255,0.7);
+}
+.comp-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; min-width: 640px; }
+.comp-table th {
+  background: transparent;
+  padding: 0.7rem 0.7rem; text-align: left;
+  font-weight: 700; color: var(--accent-dark);
+  border-bottom: 1px solid rgba(74, 44, 42, 0.08);
+}
+.comp-table td { padding: 0.62rem 0.7rem; border-bottom: 1px solid #f3ebe6; }
+.comp-table tbody tr:last-child td { border-bottom: none; }
+.comp-table tr:hover td { background: #faf7f4; }
+.comparison-selectors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.65rem;
+  margin: 0.75rem 0 1rem;
+}
+.comparison-select {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.comparison-select span {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.comparison-select select {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  font-size: 0.78rem;
+}
+.comparison-select select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(196,92,38,0.15);
+}
+.stars { color: #E8A317; letter-spacing: 1px; }
+.best { color: var(--green); font-weight: 700; }
+
+/* Chat */
+.chat-box {
+  height: 180px; overflow-y: auto; background: var(--neo, #f3eee8);
+  border: none; border-radius: 14px;
+  box-shadow: inset 3px 3px 8px rgba(74, 44, 42, 0.07), inset -2px -2px 6px rgba(255,255,255,0.7);
+  padding: 0.7rem; margin-bottom: 0.55rem; font-size: 0.75rem;
+}
+.chat-msg { margin-bottom: 0.65rem; display: flex; gap: 0.45rem; }
+.chat-msg.bot .bubble { background: var(--neo, #f3eee8); border: none; box-shadow: 3px 3px 8px rgba(74,44,42,0.06), -2px -2px 6px rgba(255,255,255,0.8); }
+.chat-msg.user { flex-direction: row-reverse; }
+.chat-msg.user .bubble { background: var(--neo, #f3eee8); border: none; box-shadow: inset 2px 2px 6px rgba(74,44,42,0.08); }
+.bubble {
+  padding: 0.45rem 0.65rem; border-radius: 10px; max-width: 90%;
+  line-height: 1.45; color: var(--text);
+}
+.chat-suggestions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.55rem; }
+.chat-chip {
+  font-size: 0.68rem; padding: 0.3rem 0.6rem; border-radius: 999px;
+  background: var(--neo, #f3eee8); color: var(--accent-dark); border: none;
+  box-shadow: 3px 3px 8px rgba(74,44,42,0.07), -2px -2px 6px rgba(255,255,255,0.8);
+  cursor: pointer; font-weight: 600;
+}
+.chat-chip:hover { box-shadow: inset 2px 2px 6px rgba(74,44,42,0.1); }
+.chat-row { display: flex; gap: 0.4rem; }
+.chat-row .field { flex: 1; margin: 0; }
+.chat-send {
+  background: var(--accent-dark); color: #fff; border: none;
+  border-radius: 12px; padding: 0 0.9rem; font-weight: 700; cursor: pointer;
+  box-shadow: 4px 4px 10px rgba(74,44,42,0.16);
+}
+.chat-send:hover { background: var(--accent); }
+.chat-signup-card {
+  margin-top: 0.4rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(74, 44, 42, 0.12);
+}
+.chat-signup-btn {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.4rem;
+  background: var(--accent-dark);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chat-signup-btn:hover { background: var(--accent); }
+.chat-chip:disabled,
+.chat-send:disabled,
+#chatInput:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Live availability */
+.live-badge {
+  position: absolute; top: 1.15rem; right: 1.15rem;
+  background: var(--neo, #f3eee8); color: #b42318; font-size: 0.62rem; font-weight: 800;
+  padding: 0.22rem 0.6rem; border-radius: 999px;
+  box-shadow: 3px 3px 8px rgba(74,44,42,0.08), -2px -2px 6px rgba(255,255,255,0.8);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(229,62,62,0.45); }
+  50% { opacity: 0.85; box-shadow: 0 0 0 6px rgba(229,62,62,0); }
+}
+.prop-list { display: grid; gap: 0.7rem; }
+.prop-card {
+  display: flex; gap: 0; padding: 0; overflow: hidden;
+  background: var(--neo, #f3eee8); border: none;
+  border-radius: 16px; cursor: pointer;
+  box-shadow: 5px 5px 12px rgba(74, 44, 42, 0.07), -3px -3px 8px rgba(255,255,255,0.8);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.prop-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 7px 8px 16px rgba(74, 44, 42, 0.1), -3px -3px 8px rgba(255,255,255,0.85);
+}
+.prop-media {
+  position: relative; width: 118px; flex-shrink: 0; overflow: hidden;
+  background: linear-gradient(135deg, #d4c4b4, #a89080);
+}
+.prop-thumb {
+  width: 100%; height: 100%; min-height: 108px;
+  background: linear-gradient(135deg, #d4c4b4, #a89080) center/cover no-repeat;
+  transition: transform 0.45s ease;
+}
+.prop-card:hover .prop-thumb { transform: scale(1.06); }
+.prop-badge {
+  position: absolute; top: 0.45rem; left: 0.45rem;
+  background: rgba(28, 16, 12, 0.82); color: #fff;
+  font-size: 0.6rem; font-weight: 800; letter-spacing: 0.04em;
+  padding: 0.18rem 0.42rem; border-radius: 999px;
+}
+.prop-badge.urgent { background: #c53030; }
+.prop-location-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.35rem; min-width: 0; margin-top: 0.12rem;
+}
+.prop-location-row .prop-loc-btn { min-width: 0; max-width: 68%; overflow-wrap: anywhere; }
+.prop-availability-pill {
+  flex-shrink: 0; padding: 0.22rem 0.48rem; border-radius: 999px;
+  background: #fff1e6; color: #b94a12; font-size: 0.67rem;
+  font-weight: 750; line-height: 1.25; white-space: nowrap;
+}
+.property-availability-detail {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.6rem; flex-wrap: wrap;
+}
+.property-availability-detail small { color: var(--text-muted); }
+.prop-body {
+  flex: 1; padding: 0.75rem 0.85rem 0.7rem;
+  display: flex; flex-direction: column; justify-content: center; min-width: 0;
+}
+.prop-name { font-size: 0.88rem; font-weight: 800; color: var(--accent-dark); letter-spacing: -0.01em; }
+.prop-detail-section { margin: 0 0 1rem; }
+.prop-detail-section h4 {
+  font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent-dark); margin: 0 0 0.4rem;
+}
+.prop-detail-section p { margin: 0; font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+.property-inventory-list { display: grid; gap: 0.6rem; }
+.property-building { border: 1px solid var(--border); border-radius: 10px; background: #fffaf6; }
+.property-building summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+  padding: 0.75rem 0.85rem; cursor: pointer; color: var(--accent-dark); font-weight: 750;
+}
+.property-inventory-hint { margin: -0.15rem 0 0.65rem; font-size: 0.75rem; color: var(--text-muted); }
+.building-summary-count { display: flex; align-items: center; gap: 0.6rem; font-size: 0.75rem; }
+.building-summary-count > span { color: var(--text-muted); font-weight: 500; }
+.building-inventory-details { padding: 0 0.85rem 0.8rem; }
+.building-inventory-details > small { display: block; margin-top: 0.65rem; color: var(--text-muted); }
+.building-status-summary, .inventory-type-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+.inventory-type-list { display: grid; gap: 0.45rem; margin-top: 0.65rem; }
+.inventory-type-row { font-size: 0.76rem; }
+.inventory-type-row strong { min-width: 3.2rem; color: var(--accent-dark); }
+.inventory-type-total { color: var(--text-muted); font-weight: 650; }
+.inventory-status { display: inline-flex; padding: 0.22rem 0.48rem; border-radius: 999px; font-size: 0.68rem; font-weight: 700; }
+.inventory-status.available { color: #17633a; background: #e8f5ec; }
+.inventory-status.booked { color: #a32d2d; background: #fcebea; }
+.inventory-status.discussion { color: #96520a; background: #fff1dc; }
+.prop-amenity-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.prop-amenity-list span {
+  font-size: 0.72rem; font-weight: 700; color: var(--accent-dark);
+  background: #f7f0ea; border: 1px solid var(--border); border-radius: 999px; padding: 0.28rem 0.6rem;
+}
+.prop-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.5rem 0 1rem; }
+.prop-gallery img, .prop-cover, .prop-floorplan {
+  width: 100%; border-radius: 10px; object-fit: cover; max-height: 240px;
+}
+.prop-cover { max-height: 280px; margin-bottom: 0.85rem; }
+.prop-media-frame { width: 100%; min-height: 220px; border: 0; border-radius: 10px; margin: 0.4rem 0 0.8rem; }
+.prop-viewer { margin: 0 0 1.1rem; }
+.prop-viewer-stage {
+  position: relative;
+  background: #140e0b;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.prop-viewer-stage img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  display: block;
+  cursor: zoom-in;
+  background: #140e0b;
+}
+.prop-viewer-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 38px; height: 38px; border: none; border-radius: 50%;
+  background: rgba(255,255,255,0.92); color: #4A2C2A;
+  font-size: 1.35rem; line-height: 1; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+}
+.prop-viewer-nav:hover { background: #fff; }
+.prop-viewer-nav.prev { left: 0.55rem; }
+.prop-viewer-nav.next { right: 0.55rem; }
+.prop-viewer-count {
+  position: absolute; right: 0.7rem; bottom: 0.7rem;
+  background: rgba(20,12,8,0.72); color: #fff;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
+  padding: 0.22rem 0.5rem; border-radius: 999px;
+}
+.prop-viewer-hint {
+  position: absolute; left: 0.7rem; bottom: 0.7rem;
+  background: rgba(20,12,8,0.72); color: #fff;
+  font-size: 0.68rem; font-weight: 600;
+  padding: 0.22rem 0.5rem; border-radius: 999px;
+  pointer-events: none;
+}
+.prop-viewer-thumbs {
+  display: flex; gap: 0.4rem; overflow-x: auto;
+  margin-top: 0.5rem; padding-bottom: 0.15rem;
+}
+.prop-viewer-thumbs button {
+  flex: 0 0 74px; height: 56px; padding: 0; border-radius: 8px;
+  border: 2px solid transparent; overflow: hidden; cursor: pointer;
+  background: #eee; position: relative;
+}
+.prop-viewer-thumbs button.active { border-color: var(--accent); }
+.prop-viewer-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.prop-video-wrap {
+  position: relative;
+  background: #140e0b;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  margin: 0.35rem 0 0.85rem;
+}
+.prop-video-wrap iframe,
+.prop-video-wrap video,
+.prop-media-frame {
+  width: 100%; height: 100%;
+  min-height: 0; border: 0; border-radius: 14px;
+  display: block; background: #140e0b;
+  object-fit: contain;
+}
+.prop-floorplan {
+  width: 100%; max-height: none; height: auto;
+  object-fit: contain; background: #fff; cursor: zoom-in;
+  border: 1px solid var(--border);
+}
+.prop-lightbox {
+  position: fixed; inset: 0; z-index: 4000;
+  background: rgba(8,6,5,0.94);
+  display: none; align-items: center; justify-content: center;
+  padding: 3rem 4rem 2.4rem;
+}
+.prop-lightbox.open { display: flex; }
+.prop-lightbox img, .prop-lightbox video {
+  max-width: 100%; max-height: 100%;
+  object-fit: contain; border-radius: 8px;
+}
+.prop-lb-close, .prop-lb-prev, .prop-lb-next {
+  position: absolute; border: none; cursor: pointer;
+  background: rgba(255,255,255,0.12); color: #fff;
+}
+.prop-lb-close {
+  top: 0.85rem; right: 0.85rem;
+  width: 42px; height: 42px; border-radius: 50%; font-size: 1.5rem;
+}
+.prop-lb-prev, .prop-lb-next {
+  top: 50%; transform: translateY(-50%);
+  width: 46px; height: 46px; border-radius: 50%; font-size: 1.8rem;
+}
+.prop-lb-prev { left: 0.7rem; }
+.prop-lb-next { right: 0.7rem; }
+.prop-lb-close:hover, .prop-lb-prev:hover, .prop-lb-next:hover { background: rgba(255,255,255,0.28); }
+.prop-lb-count {
+  position: absolute; bottom: 0.85rem; left: 50%; transform: translateX(-50%);
+  color: #fff; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em;
+}
+@media (max-width: 640px) {
+  .property-building summary { align-items: flex-start; flex-direction: column; gap: 0.35rem; }
+  .inventory-type-row { align-items: flex-start; }
+  .prop-viewer-stage { aspect-ratio: 4 / 3; }
+  .prop-lightbox { padding: 3.4rem 0.6rem 2.2rem; }
+  .prop-lb-prev, .prop-lb-next { width: 38px; height: 38px; font-size: 1.4rem; }
+}
+.prop-loc { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem; }
+.prop-loc-btn {
+  display: inline-flex; align-items: center; gap: 0.28rem;
+  margin-top: 0.18rem; padding: 0; border: none; background: none;
+  font-size: 0.72rem; font-weight: 700; color: var(--accent);
+  cursor: pointer; text-align: left; font-family: inherit; line-height: 1.35;
+}
+.prop-loc-btn svg { width: 12px; height: 12px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; }
+.prop-loc-btn:hover { text-decoration: underline; color: var(--accent-dark); }
+#liveAvailList { max-height: 380px; overflow-y: auto; padding-right: 2px; }
+.module > .btn {
+  margin-top: auto;
+}
+.live-map-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1.1rem;
+  align-items: stretch;
+  flex: 1;
+}
+.live-map-split .map-wrap {
+  height: 340px;
+  margin-bottom: 0.55rem;
+}
+.live-map-pane,
+.live-list-pane {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.live-list-pane .prop-list {
+  flex: 1;
+}
+.live-list-pane > .btn {
+  margin-top: 0.75rem;
+}
+.live-map-embed {
+  width: 100%; height: 220px; border: 0; border-radius: 14px;
+  margin-top: 0.65rem; display: block;
+}
+.live-map-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.modal.map-modal { width: min(780px, 100%); }
+.location-map-frame {
+  width: 100%; height: min(58vh, 440px); border: 0; border-radius: 14px; display: block;
+}
+.prop-foot {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 0.5rem; margin-top: 0.4rem;
+}
+.prop-price { font-size: 0.95rem; font-weight: 800; color: var(--accent); }
+.prop-meta { font-size: 0.66rem; color: #9a8a7a; }
+.units-left { color: #c53030; font-weight: 700; }
+
+/* Calendar */
+.cal-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 0.55rem; font-size: 0.82rem; font-weight: 700; color: var(--accent-dark);
+}
+.cal-nav button {
+  width: 28px; height: 28px; border: none; background: var(--neo, #f3eee8);
+  border-radius: 10px; cursor: pointer; font-weight: 700; color: var(--accent-dark);
+  box-shadow: 3px 3px 7px rgba(74,44,42,0.08), -2px -2px 6px rgba(255,255,255,0.8);
+}
+.cal-nav button:hover { border-color: var(--accent); color: var(--accent); }
+.calendar {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.28rem; margin-bottom: 0.75rem;
+}
+.cal-dow {
+  text-align: center; font-size: 0.65rem; font-weight: 700;
+  color: var(--text-muted); padding: 0.2rem;
+}
+.cal-date {
+  text-align: center; font-size: 0.74rem; padding: 0.4rem 0;
+  background: var(--neo, #f3eee8); border: none; border-radius: 10px;
+  box-shadow: 3px 3px 7px rgba(74,44,42,0.06), -2px -2px 5px rgba(255,255,255,0.75);
+  cursor: pointer; color: var(--text);
+}
+.cal-date:hover:not(.disabled):not(.empty) { box-shadow: inset 2px 2px 5px rgba(74,44,42,0.08); }
+.cal-date.selected { background: var(--accent-dark); color: #fff; box-shadow: 3px 3px 8px rgba(74,44,42,0.18); }
+.cal-date.disabled { opacity: 0.35; cursor: not-allowed; }
+.cal-date.today:not(.selected) {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+.visit-picked {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin: 0 0 0.8rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--neo, #f3eee8);
+  border-radius: 14px;
+  box-shadow: inset 2px 2px 6px rgba(74,44,42,0.06), inset -2px -2px 6px rgba(255,255,255,0.85);
+}
+.visit-picked-day {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.visit-picked-date {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+  letter-spacing: -0.02em;
+}
+.visit-picked-time {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.time-slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; margin-bottom: 0.7rem; }
+.time-slot {
+  padding: 0.42rem; text-align: center; font-size: 0.74rem;
+  background: var(--neo, #f3eee8); border: none; border-radius: 10px; cursor: pointer;
+  box-shadow: 3px 3px 7px rgba(74,44,42,0.07), -2px -2px 5px rgba(255,255,255,0.8);
+}
+.time-slot:hover { box-shadow: inset 2px 2px 5px rgba(74,44,42,0.08); }
+.time-slot.selected { background: var(--accent); color: #fff; box-shadow: 3px 3px 8px rgba(196,92,38,0.25); }
+.visit-confirm {
+  display: none; margin-top: 0.65rem; padding: 0.7rem;
+  background: var(--green-soft); border: 1px solid #9ae6b4; border-radius: 8px;
+  font-size: 0.78rem; color: var(--green); font-weight: 600;
+}
+.visit-confirm.show { display: block; }
+
+/* Interior designer */
+.preview-panel {
+  height: 150px; border-radius: 10px; margin-bottom: 0.75rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 1rem; transition: all 0.4s ease;
+  border: 1px solid var(--border); position: relative; overflow: hidden;
+}
+.preview-panel::before {
+  content: ''; position: absolute; inset: 0; opacity: 0.15;
+  background: repeating-linear-gradient(90deg, transparent, transparent 20px, currentColor 20px, currentColor 21px),
+              repeating-linear-gradient(0deg, transparent, transparent 20px, currentColor 20px, currentColor 21px);
+}
+.preview-label { position: relative; z-index: 1; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
+.preview-title { position: relative; z-index: 1; font-size: 1.15rem; font-weight: 800; margin: 0.35rem 0; }
+.preview-desc { position: relative; z-index: 1; font-size: 0.75rem; max-width: 28ch; opacity: 0.85; line-height: 1.4; }
+.style-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; margin-bottom: 0.65rem; }
+.style-btn {
+  padding: 0.5rem; text-align: center; font-size: 0.74rem; font-weight: 700;
+  background: #faf8f6; border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+  color: var(--text); transition: all 0.15s;
+}
+.style-btn:hover, .style-btn.active {
+  background: var(--accent-dark); color: #fff; border-color: var(--accent-dark);
+}
+.style-modern { background: linear-gradient(135deg, #e8eef5, #c5d4e8); color: #1a365d; }
+.style-luxury { background: linear-gradient(135deg, #2d1f14, #5c4033); color: #f5e6c8; }
+.style-minimal { background: linear-gradient(135deg, #f7f7f7, #e5e5e5); color: #333; }
+.style-scandi { background: linear-gradient(135deg, #f5f0e8, #d4cfc4); color: #4a4035; }
+
+/* Price predictor */
+.price-compare {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5rem;
+  align-items: center; margin-bottom: 0.75rem;
+}
+.price-box {
+  text-align: center; padding: 0.75rem 0.65rem;
+  background: var(--neo, #f3eee8); border-radius: 14px; border: none;
+  box-shadow: inset 3px 3px 7px rgba(74,44,42,0.07), inset -2px -2px 6px rgba(255,255,255,0.75);
+}
+.price-box .lbl { font-size: 0.68rem; color: var(--text-muted); margin-bottom: 0.2rem; }
+.price-box .amt { font-size: 1.15rem; font-weight: 800; color: var(--accent-dark); }
+.price-arrow { font-size: 1.2rem; color: var(--green); font-weight: 800; }
+.price-change {
+  text-align: center; padding: 0.55rem; background: var(--green-soft);
+  border-radius: 8px; margin-bottom: 0.75rem;
+}
+.price-pct { font-size: 1.25rem; font-weight: 900; color: var(--green); }
+.chart-bars {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  height: 100px; gap: 0.35rem; padding: 0.5rem 0.25rem 0;
+  border-bottom: 2px solid var(--border); margin-bottom: 0.35rem;
+}
+.chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+.chart-bar {
+  width: 100%; max-width: 28px; border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, var(--accent), #e8a06a);
+  transition: height 1s ease;
+}
+.chart-bar.future { background: linear-gradient(180deg, var(--green), #68d391); }
+.chart-yr { font-size: 0.6rem; color: var(--text-muted); font-weight: 600; }
+
+/* Map */
+.map-wrap {
+  height: 280px; border-radius: 16px; position: relative; overflow: hidden;
+  background: #e8eef3;
+  border: none; margin-bottom: 0.65rem;
+  box-shadow: inset 3px 3px 8px rgba(74,44,42,0.08), inset -2px -2px 6px rgba(255,255,255,0.5);
+}
+.map-wrap .leaflet-container,
+#areaMapCanvas {
+  width: 100%; height: 100%; border-radius: 16px; font-family: inherit; background: #e8eef3;
+}
+.leaflet-popup-content .chat-signup-btn {
+  margin-top: 0.4rem;
+}
+.area-map-frame {
+  width: 100%; height: 100%; border: 0; display: block; border-radius: 16px;
+}
+.map-pin-list {
+  display: flex; flex-direction: column; gap: 0.35rem; margin: 0.55rem 0 0.65rem; max-height: 140px; overflow-y: auto;
+}
+.map-pin-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  width: 100%; text-align: left; border: none; cursor: pointer;
+  background: var(--neo, #f3eee8); border-radius: 10px; padding: 0.45rem 0.65rem;
+  font-family: inherit; color: var(--text);
+  box-shadow: 3px 3px 8px rgba(74,44,42,0.06), -2px -2px 6px rgba(255,255,255,0.8);
+}
+.map-pin-item:hover, .map-pin-item.is-on {
+  outline: 1px solid rgba(196, 92, 38, 0.45);
+}
+.map-pin-item strong { display: block; font-size: 0.75rem; color: var(--accent-dark); }
+.map-pin-item span { font-size: 0.68rem; color: var(--text-muted); }
+.fp-map-pin {
+  background: none; border: none;
+}
+.fp-map-pin span {
+  display: block; width: 18px; height: 18px;
+  background: #C45C26; border: 2px solid #fff;
+  border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+}
+.fp-map-pin.is-ready span { background: #2F855A; }
+.fp-map-pin.is-bhk3 span { background: #2B6CB0; }
+.fp-map-pin.is-cluster {
+  width: 34px; height: 34px;
+}
+.fp-map-pin.is-cluster span {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 0.78rem; font-weight: 800;
+  transform: rotate(-45deg);
+  letter-spacing: -0.03em;
+}
+.fp-map-pin.is-cluster span b {
+  display: block;
+  transform: rotate(45deg);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.fp-map-pin.is-cluster.is-busy span {
+  width: 44px; height: 44px; font-size: 0.9rem;
+  background: #C45C26;
+}
+.fp-map-pin.is-cluster.is-busy span b { font-size: 0.95rem; }
+.fp-map-pin.is-cluster.is-busy.is-ready span { background: #2F855A; }
+.live-place-chips {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+  margin: 0 0 0.65rem;
+}
+.live-place-chip {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  border: 1px solid var(--border); background: #fff;
+  border-radius: 999px; padding: 0.28rem 0.7rem;
+  font-family: inherit; font-size: 0.72rem; font-weight: 700;
+  color: var(--accent-dark); cursor: pointer;
+}
+.live-place-chip strong {
+  background: var(--accent); color: #fff;
+  min-width: 1.25rem; height: 1.25rem; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.68rem;
+}
+.live-place-chip:hover, .live-place-chip.is-on {
+  border-color: var(--accent); background: #fff7f2;
+}
+.live-place-block { margin-bottom: 0.85rem; }
+.live-place-head {
+  width: 100%; display: flex; align-items: center; gap: 0.45rem;
+  border: 0; background: none; padding: 0 0 0.4rem;
+  font-family: inherit; color: var(--accent-dark); cursor: pointer; text-align: left;
+}
+.live-place-head svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; flex-shrink: 0; }
+.live-place-head strong { font-size: 0.82rem; }
+.live-place-head span {
+  margin-left: auto; font-size: 0.7rem; font-weight: 700; color: var(--accent);
+  background: #fff1e8; border-radius: 999px; padding: 0.15rem 0.5rem;
+}
+.leaflet-popup-content .place-pop-list {
+  margin: 0.45rem 0 0; padding: 0; list-style: none;
+}
+.leaflet-popup-content .place-pop-list button {
+  display: block; width: 100%; text-align: left;
+  border: 0; background: #f7f0ea; border-radius: 8px;
+  padding: 0.4rem 0.5rem; margin: 0 0 0.3rem;
+  font-family: inherit; cursor: pointer; color: var(--accent-dark);
+}
+.leaflet-popup-content .place-pop-list button:hover { background: #efe4d8; }
+.leaflet-popup-content .place-pop-list strong { display: block; font-size: 0.78rem; }
+.leaflet-popup-content .place-pop-list em {
+  font-style: normal; font-size: 0.68rem; color: var(--text-muted);
+}
+.map-open-google {
+  margin-top: 0.35rem;
+}
+.map-roads,
+.map-label,
+.map-pin,
+.map-tooltip { display: none; }
+.map-filters { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+/* Market dashboard */
+.market-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7rem; margin-bottom: 0.9rem; }
+.market-stat {
+  text-align: center; padding: 0.95rem 0.6rem;
+  background: var(--neo, #f3eee8); border: none; border-radius: 16px;
+  box-shadow: 5px 5px 12px rgba(74,44,42,0.07), -3px -3px 8px rgba(255,255,255,0.8);
+}
+.market-value { font-size: 1.2rem; font-weight: 900; color: var(--accent); }
+.market-label { font-size: 0.68rem; color: var(--text-muted); margin-bottom: 0.15rem; }
+.market-trend { font-size: 0.7rem; font-weight: 700; }
+.trend-up { color: var(--green); }
+.trend-down { color: #e53e3e; }
+.market-list { list-style: none; font-size: 0.75rem; }
+.market-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.45rem 0; border-bottom: 1px solid #f0ebe6;
+}
+.market-item:last-child { border-bottom: none; }
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.2rem;
+  flex: 1;
+}
+.why-item {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  column-gap: 0.7rem;
+  row-gap: 0.18rem;
+  padding: 0.9rem;
+  border: 1px solid #ece5dc;
+  border-radius: 12px;
+  background: #fbfaf7;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.why-item:hover {
+  border-color: #cdb48f;
+  background: #fff;
+}
+.why-ico {
+  width: 2rem;
+  height: 2rem;
+  grid-row: span 2;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: #f2ece3;
+  color: #8f693e;
+}
+.why-ico svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.why-item h4 {
+  grid-column: 2;
+  align-self: end;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #4A2C2A;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.why-item p {
+  grid-column: 2;
+  font-size: 0.75rem;
+  color: #6b6b6b;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.why-band {
+  background: #f4f0e9;
+  padding: 3rem clamp(1.25rem, 4vw, 3rem);
+  position: relative;
+  border-top: 1px solid #e8dfd3;
+  border-bottom: 1px solid #e8dfd3;
+}
+.why-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e8e0d6;
+  border-top: 3px solid #b8894b;
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 26px rgba(42, 26, 18, 0.07);
+}
+.why-band-stack {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.why-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+.why-card-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #f5eee4;
+  color: #8f693e;
+  border: 1px solid #e8dece;
+}
+.why-card-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.why-card-kicker {
+  display: block;
+  margin-bottom: 0.18rem;
+  color: #8f693e;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.why-card-title {
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: #4A2C2A;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.why-card-desc {
+  font-size: 0.82rem;
+  color: #6b6b6b;
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+.why-card-investment {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.55fr);
+  align-items: stretch;
+  gap: clamp(1.5rem, 4vw, 3.75rem);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(176, 132, 65, 0.28);
+  border-top: 1px solid rgba(176, 132, 65, 0.28);
+  background:
+    radial-gradient(ellipse at 10% 12%, rgba(201, 160, 91, 0.13), transparent 36%),
+    linear-gradient(115deg, #f8f1e7 0%, #fffdf9 58%, #f5ecde 100%);
+  box-shadow: 0 24px 60px rgba(49, 39, 25, 0.11);
+}
+.why-card-investment::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 42rem;
+  height: 42rem;
+  left: -20rem;
+  top: -27rem;
+  border: 1px solid rgba(174, 128, 54, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.why-invest-visual {
+  position: relative;
+  width: 100%;
+  min-height: 25rem;
+  align-self: stretch;
+  border: 2px solid rgba(190, 143, 63, 0.82);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #d7c3a1;
+  box-shadow: 0 22px 45px rgba(50, 37, 19, 0.22), 0 0 0 9px rgba(205, 166, 100, 0.12);
+}
+.why-invest-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.why-card-investment:hover .why-invest-visual img { transform: scale(1.06); }
+.why-invest-visual::after {
+  content: "";
+  position: absolute;
+  inset: 42% 0 0;
+  background: linear-gradient(transparent, rgba(17, 26, 21, 0.76));
+}
+.why-invest-caption {
+  position: absolute;
+  z-index: 1;
+  right: 12%;
+  bottom: 12%;
+  left: 12%;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+.why-invest-caption strong {
+  display: block;
+  font: 700 1.25rem/1.2 Georgia, "Times New Roman", serif;
+}
+.why-invest-caption span {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.why-card-content { min-width: 0; }
+.why-card-intro { margin-bottom: 1.25rem; text-align: center; }
+.why-card-investment .why-card-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-bottom: 0.45rem;
+  color: #27342c;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+}
+.why-card-investment .why-card-kicker::before,
+.why-card-investment .why-card-kicker::after {
+  content: "";
+  width: clamp(1.5rem, 8vw, 6rem);
+  height: 1px;
+  background: #b58a43;
+}
+.why-card-investment .why-card-title {
+  color: #18251e;
+  font: 700 clamp(2.15rem, 4vw, 3.45rem)/1.04 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.045em;
+}
+.why-card-investment .why-card-title span { color: #a9781d; }
+.why-card-investment .why-card-desc {
+  max-width: 42rem;
+  margin: 0.6rem auto 0;
+  font-size: clamp(0.88rem, 1.25vw, 1.05rem);
+}
+.why-card-investment .why-grid { gap: 0.85rem; margin-top: 1.4rem; }
+.why-item-interactive {
+  width: 100%;
+  min-height: 9.25rem;
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) 1.6rem;
+  align-items: start;
+  gap: 0.85rem;
+  padding: 1.05rem;
+  border: 1px solid rgba(183, 142, 74, 0.28);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 10px 24px rgba(57, 43, 23, 0.08);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+.why-item-interactive:hover,
+.why-item-interactive[aria-expanded="true"] {
+  transform: translateY(-3px);
+  border-color: rgba(171, 126, 48, 0.7);
+  background: #fff;
+  box-shadow: 0 17px 30px rgba(57, 43, 23, 0.14);
+}
+.why-item-interactive:focus-visible {
+  outline: 3px solid rgba(171, 126, 48, 0.55);
+  outline-offset: 3px;
+}
+.why-item-interactive .why-ico {
+  width: 3.25rem;
+  height: 3.25rem;
+  grid-row: auto;
+  border: 1px solid rgba(145, 99, 24, 0.35);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f6dfad, #c89740);
+  color: #38290f;
+  box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.75), 0 5px 12px rgba(106, 75, 24, 0.18);
+}
+.why-item-interactive .why-ico svg { width: 1.45rem; height: 1.45rem; }
+.why-item-copy { display: grid; gap: 0.35rem; min-width: 0; }
+.why-item-title {
+  color: #1d2b23;
+  font: 700 1.18rem/1.2 Georgia, "Times New Roman", serif;
+}
+.why-item-summary,
+.why-item-more { color: #5b5b55; font-size: 0.84rem; line-height: 1.48; }
+.why-item-more { padding-top: 0.35rem; border-top: 1px solid rgba(181, 138, 67, 0.28); }
+.why-item-more:not([hidden]) { animation: whyReveal 0.2s ease-out both; }
+@keyframes whyReveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.why-item-indicator {
+  width: 1.55rem;
+  height: 1.55rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(181, 138, 67, 0.35);
+  border-radius: 50%;
+  color: #8d6422;
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.why-item-interactive[aria-expanded="true"] .why-item-indicator {
+  transform: rotate(45deg);
+  background: #f7e8c7;
+}
+.why-card-types {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1.65fr);
+  align-items: stretch;
+  gap: clamp(1.5rem, 4vw, 3.75rem);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(176, 132, 65, 0.28);
+  border-top: 1px solid rgba(176, 132, 65, 0.28);
+  background:
+    radial-gradient(ellipse at 92% 10%, rgba(201, 160, 91, 0.13), transparent 38%),
+    linear-gradient(110deg, #f8f1e7 0%, #fffdf9 62%, #f5ecde 100%);
+  box-shadow: 0 24px 60px rgba(49, 39, 25, 0.11);
+}
+.why-types-visual {
+  position: relative;
+  min-height: 25rem;
+  align-self: stretch;
+  border: 2px solid rgba(190, 143, 63, 0.82);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #d7c3a1;
+  box-shadow: 0 22px 45px rgba(50, 37, 19, 0.2), 0 0 0 9px rgba(205, 166, 100, 0.12);
+}
+.why-types-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 67% center;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.why-card-types:hover .why-types-visual img { transform: scale(1.05); }
+.why-types-visual::after {
+  content: "";
+  position: absolute;
+  inset: 48% 0 0;
+  background: linear-gradient(transparent, rgba(17, 26, 21, 0.8));
+}
+.why-types-caption {
+  position: absolute;
+  z-index: 1;
+  right: 9%;
+  bottom: 9%;
+  left: 9%;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+.why-types-caption strong {
+  display: block;
+  font: 700 1.3rem/1.2 Georgia, "Times New Roman", serif;
+}
+.why-types-caption span {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.why-card-types .why-card-intro { margin-bottom: 1.25rem; text-align: center; }
+.why-card-types .why-card-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-bottom: 0.45rem;
+  color: #27342c;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+}
+.why-card-types .why-card-kicker::before,
+.why-card-types .why-card-kicker::after {
+  content: "";
+  width: clamp(1.5rem, 8vw, 5rem);
+  height: 1px;
+  background: #b58a43;
+}
+.why-card-types .why-card-title {
+  color: #18251e;
+  font: 700 clamp(2rem, 3.8vw, 3.2rem)/1.04 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.045em;
+}
+.why-card-types .why-card-title span { color: #a9781d; }
+.why-card-types .why-card-desc {
+  max-width: 46rem;
+  margin: 0.6rem auto 0;
+  font-size: clamp(0.88rem, 1.2vw, 1rem);
+}
+.why-card-types .why-grid { gap: 0.85rem; margin-top: 1.4rem; }
+.why-type-item {
+  grid-template-columns: 3.25rem minmax(0, 1fr) 1.6rem;
+  min-height: 9.5rem;
+}
+.why-type-item .why-item-indicator {
+  position: static;
+  background: rgba(255, 253, 247, 0.9);
+}
+@media (prefers-reduced-motion: reduce) {
+  .why-invest-visual img, .why-types-visual img, .why-item-interactive, .why-item-indicator { transition: none; }
+  .why-item-more:not([hidden]) { animation: none; }
+}
+
+/* Footer value props */
+.value-bar {
+  background: var(--accent-dark); color: #fff;
+  padding: 2.6rem clamp(1.25rem, 4vw, 3rem) 3rem;
+  border-bottom: 1px solid rgba(212, 175, 106, 0.28);
+}
+.value-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;
+}
+.value-item {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(232, 212, 176, 0.16);
+  border-radius: 14px;
+  padding: 1.2rem 1.15rem;
+}
+.value-item h4 { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.35rem; color: #ffc9a8; }
+.value-item p { font-size: 0.78rem; color: rgba(255,255,255,0.75); line-height: 1.5; }
+
+/* Stats Bar with Rolling Numbers */
+.stats {
+  background: #1C100C;
+  border-top: 1px solid rgba(212, 175, 106, 0.2);
+  border-bottom: 1px solid rgba(212, 175, 106, 0.15);
+  padding: 1.15rem clamp(1.25rem, 4vw, 3rem);
+  position: relative;
+}
+.stats::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 40% 80% at 0% 50%, rgba(196, 146, 75, 0.14), transparent),
+    radial-gradient(ellipse 40% 80% at 100% 50%, rgba(163, 126, 88, 0.1), transparent);
+  pointer-events: none;
+}
+.stats-grid {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.65rem;
+  text-align: center;
+  position: relative;
+}
+.stat-item {
+  padding: 0.7rem 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(232, 212, 176, 0.16);
+  border-radius: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.stat-item:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(232, 212, 176, 0.38);
+}
+.stat-num {
+  font-family: var(--font);
+  font-size: clamp(1.12rem, 2vw, 1.48rem);
+  font-weight: 800;
+  color: #E0B96A;
+  margin-bottom: 0.18rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  min-height: 0;
+}
+.stat-label {
+  font-size: 0.64rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Modals — property studio popups */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(18, 12, 10, 0.62); backdrop-filter: blur(12px);
+  display: none; align-items: center; justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+#locationMapModal { z-index: 2100; }
+.modal {
+  background: #fffaf6; border-radius: 20px; width: min(540px, 100%);
+  max-height: min(90vh, 760px); overflow-y: auto;
+  border: 1px solid #ead9cc;
+  box-shadow: 0 28px 70px rgba(40, 22, 16, 0.35); animation: modalIn 0.28s ease;
+  position: relative;
+}
+#propertyModal .modal {
+  width: min(860px, 100%);
+  max-height: min(94vh, 920px);
+}
+.modal::before {
+  content: ""; display: block; height: 7px;
+  background: linear-gradient(90deg, #8b3a0e, #c45c26, #e8a317);
+}
+.modal.wide { width: min(760px, 100%); }
+.modal.wide #allPropsBody .prop-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+@media (max-width: 700px) {
+  .modal.wide #allPropsBody .prop-list { grid-template-columns: 1fr; }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 1.4rem 1rem; background: linear-gradient(180deg, #f7eee6, #fffaf6);
+}
+.modal-header h3 { font-size: 1.12rem; font-weight: 800; color: var(--accent-dark); letter-spacing: -0.02em; }
+.modal-header h3::before {
+  content: "Pune Property Desk";
+  display: block; font-size: 0.62rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 0.25rem; font-weight: 700;
+}
+.modal-close {
+  width: 34px; height: 34px; border: none; background: #fff;
+  border: 1px solid #ead9cc;
+  border-radius: 50%; cursor: pointer; font-size: 1.1rem; color: var(--accent-dark);
+  display: grid; place-items: center;
+}
+.modal-close:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.modal-body { padding: 0.4rem 1.4rem 1.4rem; }
+.modal-body p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.85rem; line-height: 1.65; }
+.form-group { margin-bottom: 0.85rem; }
+.form-group label {
+  display: block; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--accent-dark); margin-bottom: 0.3rem;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.modal-footer {
+  padding: 0 1.4rem 1.4rem; display: flex; gap: 0.6rem; justify-content: flex-end;
+}
+.modal .field {
+  background: #fff; border-radius: 10px;
+}
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 6.5rem; right: 1.5rem; z-index: 3000;
+  background: var(--accent-dark); color: #fff;
+  padding: 0.85rem 1.2rem; border-radius: 10px;
+  font-size: 0.85rem; font-weight: 600;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+  transform: translateY(120%); opacity: 0;
+  transition: all 0.35s ease; max-width: 320px;
+}
+.toast.show { transform: none; opacity: 1; }
+.toast.success { background: var(--green); }
+
+.fp-chatbot {
+  position: fixed;
+  right: 1.35rem;
+  bottom: 1.35rem;
+  z-index: 2400;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.7rem;
+}
+.fp-chatbot-toggle {
+  width: 62px;
+  height: 62px;
+  border: none;
+  border-radius: 50%;
+  background: var(--neo, #f3eee8);
+  color: #8B3A0E;
+  cursor: pointer;
+  box-shadow: 7px 7px 16px rgba(74,44,42,0.12), -5px -5px 14px rgba(255,255,255,0.9);
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.fp-chatbot-toggle:hover { transform: translateY(-2px); }
+.fp-chatbot-toggle svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fp-chatbot-panel {
+  width: min(360px, calc(100vw - 2rem));
+  background: var(--neo, #f3eee8);
+  border-radius: 22px;
+  padding: 0.95rem 0.95rem 0.85rem;
+  box-shadow: 8px 10px 24px rgba(74,44,42,0.14), -6px -6px 16px rgba(255,255,255,0.85);
+}
+.fp-chatbot-panel[hidden] { display: none; }
+.fp-chatbot-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
+}
+.fp-chatbot-head strong {
+  display: block;
+  color: var(--accent-dark);
+  font-size: 0.95rem;
+}
+.fp-chatbot-head span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.12rem;
+}
+.fp-chatbot-close {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: var(--neo, #f3eee8);
+  color: var(--accent-dark);
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 3px 3px 7px rgba(74,44,42,0.08), -2px -2px 6px rgba(255,255,255,0.8);
+}
+.fp-chatbot-panel .chat-box { height: 180px; margin-bottom: 0.55rem; }
+.fp-chatbot-panel .chat-suggestions { margin-bottom: 0.55rem; }
+.fp-chatbot-panel .field {
+  background: var(--neo, #f3eee8);
+  border: none;
+  border-radius: 12px;
+  box-shadow: inset 3px 3px 7px rgba(74,44,42,0.08), inset -2px -2px 6px rgba(255,255,255,0.7);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .module.col-5, .module.col-6, .module.col-7, .module.col-8 { grid-column: span 6; }
+  .module.col-4 { grid-column: span 4; }
+  .module.col-12 { grid-column: span 12; }
+  .market-stats { grid-template-columns: 1fr 1fr; }
+  .live-map-split { grid-template-columns: 1fr; }
+  .live-map-split .map-wrap { height: 260px; }
+}
+@media (max-width: 960px) {
+  .module.col-4, .module.col-5, .module.col-6, .module.col-7, .module.col-8 { grid-column: span 12; }
+  .live-map-split { grid-template-columns: 1fr; }
+  .why-band-stack { grid-template-columns: 1fr; }
+  .why-card-investment { grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.5fr); }
+  .why-card-types { grid-template-columns: minmax(210px, 0.68fr) minmax(0, 1.5fr); }
+  :root { --nav-h: 84px; }
+  .logo img { height: 44px; max-width: 200px; }
+  .nav-cta { display: none; }
+  .nav-cta-item { display: block; width: 100%; list-style: none; }
+  .nav-cta-mobile {
+    display: block; width: 100%; margin-top: 0.6rem; padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, #E0B96A, #C4924B); color: #2A1A12;
+    border: none; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+    text-align: center; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+  }
+  .nav-links { display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+    flex-direction: column; background: rgba(28,16,12,0.96); padding: 1.25rem 1.5rem 1.5rem; gap: 0.85rem;
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(232,212,176,0.18); box-shadow: 0 18px 40px rgba(0,0,0,0.35); }
+  .nav-links.open { display: flex; }
+  .nav-links a { display: block; padding: 0.6rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .nav-toggle { display: flex; }
+  .hero { min-height: auto; }
+  .hero-inner { padding: 3.5rem 1.25rem 3.5rem; }
+  .hero-chip { width: auto; }
+  .value-inner { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .stats-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  :root { --nav-h: 74px; }
+  .logo img { height: 36px; max-width: 160px; }
+  .modules-grid { grid-template-columns: 1fr; }
+  .module.col-4, .module.col-5, .module.col-6, .module.col-7, .module.col-8, .module.col-12 { grid-column: span 1; }
+  .value-inner { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .why-card-investment { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.3rem; }
+  .why-invest-visual { min-height: 16rem; }
+  .why-card-types { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.3rem; }
+  .why-types-visual { min-height: 16rem; }
+  .why-type-item { grid-template-columns: 3rem minmax(0, 1fr) 1.6rem; min-height: 0; }
+  .why-type-item .why-item-indicator { right: 1.25rem; }
+  .why-item-interactive { min-height: 0; padding: 0.95rem; gap: 0.7rem; }
+  .why-item-title { font-size: 1.05rem; }
+  .why-item-summary, .why-item-more { font-size: 0.8rem; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem 0.75rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; width: 100%; }
+  .hero-actions .btn { width: 100%; }
+  .hero-chip { width: 100%; }
+  .price-compare { grid-template-columns: 1fr; gap: 0.35rem; }
+  .market-stats { grid-template-columns: 1fr 1fr; }
+  .price-arrow { transform: rotate(90deg); margin: 0.2rem auto; }
+  .modal-header { padding: 1rem 1.1rem; }
+  .modal-body { padding: 0.4rem 1.1rem 1.1rem; }
+  .modal-footer { padding: 0 1.1rem 1.1rem; flex-direction: column-reverse; }
+  .modal-footer .btn { width: 100%; }
+}
+@media (max-width: 420px) {
+  .style-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.5rem); }
+  .section { padding: 2.8rem 1rem; }
+}
+
+    /* ── Unified site footer (identical markup + styles on every section page) ── */
+    .uf {
+      background: #14100D;
+      color: rgba(255, 255, 255, 0.72);
+      border-top: 1px solid rgba(212, 175, 106, 0.22);
+      padding: 0;
+      margin: 0;
+      text-align: left;
+      font-size: 1rem;
+    }
+    .uf-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3.2rem clamp(1.25rem, 4vw, 2.5rem) 2rem;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1.2fr;
+      gap: 2.4rem;
+    }
+    .uf-logo {
+      height: 46px;
+      width: auto;
+      max-width: 210px;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .uf-about {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 34rem;
+      color: rgba(255, 255, 255, 0.66);
+    }
+    .uf-social {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1.1rem;
+    }
+    .uf-social a {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(212, 175, 106, 0.32);
+      color: #D4AF6A;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .uf-social a:hover {
+      background: #D4AF6A;
+      color: #14100D;
+    }
+    .uf-col h4 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #D4AF6A;
+      margin: 0 0 1rem;
+    }
+    .uf-col a,
+    .uf-col p {
+      display: block;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      margin-bottom: 0.6rem;
+      transition: color 0.2s ease;
+    }
+    .uf-col a:hover { color: #D4AF6A; }
+    .uf-bottom {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.1rem clamp(1.25rem, 4vw, 2.5rem) 1.7rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.45rem 1.5rem;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    @media (max-width: 900px) {
+      .uf-grid { grid-template-columns: 1fr 1fr; }
+      .uf-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .uf-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+    }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav navbar" id="nav" aria-label="Primary navigation">
+  <a href="index.html" class="logo" aria-label="FinProp Home">
+    <img src="images/finprop-logo-light.png" alt="FinProp Management Pvt. Ltd." width="605" height="293">
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="finance-page.html">Finance</a></li>
+    <li><a href="real-estate.html" class="active" aria-current="page">Real Estate</a></li>
+    <li><a href="architecture.html">Architecture</a></li>
+    <li><a href="interior-design.html">Interior Design</a></li>
+    <li><a href="index.html#achievements">Achievements</a></li>
+    <li><a href="index.html#testimonials">Testimonials</a></li>
+    <li><a href="index.html#about">About Us</a></li>
+    <li class="nav-cta-item"><button class="nav-cta-mobile" type="button" data-open="contactModal">Get In Touch</button></li>
+  </ul>
+  <div class="nav-actions" id="navActions">
+    <button class="nav-cta" type="button" id="navContactBtn" data-open="contactModal">Get In Touch</button>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" type="button">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" aria-label="Real estate hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <span class="hero-badge">AI Property Platform</span>
+    <h1>Find Your Perfect<br><em>Property</em></h1>
+    <p class="hero-subtext">Discover homes that match your lifestyle, compare options side by side, and invest with data-backed confidence across Pune’s fastest-growing localities.</p>
+    <div class="hero-features">
+      <div class="hero-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>AI Matching</div>
+      <div class="hero-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Smart Comparison</div>
+      <div class="hero-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Investment Scores</div>
+      <div class="hero-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Guided Site Visits</div>
+    </div>
+    <div class="hero-actions">
+      <button class="btn btn-primary" type="button" data-scroll="#modules">Explore Properties</button>
+      <button class="btn btn-ghost" type="button" data-open="learnMoreModal">Learn More</button>
+      <button class="btn btn-ghost" type="button" data-open="visitModal">Book a Visit</button>
+    </div>
+  </div>
+</section>
+
+<section class="why-band" aria-label="Why invest and property types">
+  <div class="why-band-stack">
+  <article class="why-card why-card-investment why-interactive-group" id="whyInvest">
+    <div class="why-invest-visual">
+      <img src="real%20estate.jpeg" alt="A premium FinProp property development at dusk" loading="lazy">
+      <div class="why-invest-caption">
+        <strong>Invest with clarity</strong>
+        <span>Local insight · Pune</span>
+      </div>
+    </div>
+    <div class="why-card-content">
+      <div class="why-card-intro">
+        <span class="why-card-kicker">Investment guidance</span>
+        <h2 class="why-card-title">Why <span>Invest</span> With Us</h2>
+        <p class="why-card-desc">Four reasons buyers and investors choose FinProp for homes across Pune.</p>
+      </div>
+      <div class="why-grid">
+        <button class="why-item why-item-interactive" type="button" data-why-toggle aria-expanded="false" aria-controls="whyLocationDetail">
+          <span class="why-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
+          </span>
+          <span class="why-item-copy">
+            <span class="why-item-title" role="heading" aria-level="3">Prime locations</span>
+            <span class="why-item-summary">Homes in Pune’s strongest growth corridors, close to work, metro, and daily life.</span>
+            <span class="why-item-more" id="whyLocationDetail" hidden>Explore current listings and compare availability across key corridors.</span>
+          </span>
+          <span class="why-item-indicator" aria-hidden="true">+</span>
+        </button>
+        <button class="why-item why-item-interactive" type="button" data-why-toggle aria-expanded="false" aria-controls="whyQualityDetail">
+          <span class="why-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/></svg>
+          </span>
+          <span class="why-item-copy">
+            <span class="why-item-title" role="heading" aria-level="3">Quality properties</span>
+            <span class="why-item-summary">Well-built homes and carefully reviewed listings, so every shortlist is worth exploring.</span>
+            <span class="why-item-more" id="whyQualityDetail" hidden>Open a listing to review its specifications, amenities, price, and live availability.</span>
+          </span>
+          <span class="why-item-indicator" aria-hidden="true">+</span>
+        </button>
+        <button class="why-item why-item-interactive" type="button" data-why-toggle aria-expanded="false" aria-controls="whyMarketDetail">
+          <span class="why-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 16v-5M12 16V8M16 16v-8"/><path d="m7 9 4-3 3 2 4-4"/></svg>
+          </span>
+          <span class="why-item-copy">
+            <span class="why-item-title" role="heading" aria-level="3">Market expertise</span>
+            <span class="why-item-summary">Local insight on pricing, demand, and timing — so you invest with a clear picture.</span>
+            <span class="why-item-more" id="whyMarketDetail" hidden>Use the market snapshot and comparison tools to weigh your options with more context.</span>
+          </span>
+          <span class="why-item-indicator" aria-hidden="true">+</span>
+        </button>
+        <button class="why-item why-item-interactive" type="button" data-why-toggle aria-expanded="false" aria-controls="whyLegalDetail">
+          <span class="why-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10V7z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <span class="why-item-copy">
+            <span class="why-item-title" role="heading" aria-level="3">Legal safety</span>
+            <span class="why-item-summary">Title checks and documentation handled with care, so your purchase stays clean.</span>
+            <span class="why-item-more" id="whyLegalDetail" hidden>Speak with our team about due diligence and documentation before moving ahead.</span>
+          </span>
+          <span class="why-item-indicator" aria-hidden="true">+</span>
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <article class="why-card why-card-types why-interactive-group" id="propertyTypes">
+    <div class="why-types-visual">
+      <img src="images/frame_166.jpg" alt="Residential towers in a landscaped property development" loading="lazy">
+      <div class="why-types-caption">
+        <strong>A place for every plan</strong>
+        <span>Homes · Business · Land</span>
+      </div>
+    </div>
+    <div class="why-card-content">
+      <div class="why-card-intro">
+        <span class="why-card-kicker">Residential, commercial &amp; land</span>
+        <h2 class="why-card-title">Property Types <span>We Handle</span></h2>
+        <p class="why-card-desc">From family homes to land parcels — one team for every kind of Pune property.</p>
+      </div>
+      <div class="why-grid">
+        <button class="why-item why-item-interactive why-type-item" type="button" data-why-toggle aria-expanded="false" aria-controls="whyResidentialDetail">
+          <span class="why-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/></svg>
+          </span>
+          <span class="why-item-copy">
+            <span class="why-item-title" role="heading" aria-level="3">Residential properties</span>
+            <span class="why-item-summary">Apartments, villas, and family homes matched to lifestyle, budget, and location.</span>
+            <span class="why-item-more" id="whyResidentialDetail" hidden>Explore homes by location, budget, configuration, and live flat availability.</span>
+          </span>
+          <span class="why-item-indicator" aria-hidden="true">+</span>
+        </button>
+        <button class="why-item why-item-interactive why-type-item" type="button" data-why-toggle aria-expanded="false" aria-controls="whyCommercialDetail">
+          <span class="why-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>
+          </span>
+          <span class="why-item-copy">
+            <span class="why-item-title" role="heading" aria-level="3">Commercial properties</span>
+            <span class="why-item-summary">Offices, retail, and business spaces in high-footfall and growth corridors.</span>
+            <span class="why-item-more" id="whyCommercialDetail" hidden>Shortlist workspaces and retail opportunities by area and property details.</span>
+          </span>
+          <span class="why-item-indicator" aria-hidden="true">+</span>
+        </button>
+        <button class="why-item why-item-interactive why-type-item" type="button" data-why-toggle aria-expanded="false" aria-controls="whyMixedUseDetail">
+          <span class="why-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 21V9l6-4 6 4v12"/><path d="M9 21v-6h6v6"/><rect x="15" y="11" width="6" height="10" rx="1"/></svg>
+          </span>
+          <span class="why-item-copy">
+            <span class="why-item-title" role="heading" aria-level="3">Mixed-use properties</span>
+            <span class="why-item-summary">Live-work and combined developments that blend homes with shops or offices.</span>
+            <span class="why-item-more" id="whyMixedUseDetail" hidden>Compare developments that bring residential and commercial spaces together.</span>
+          </span>
+          <span class="why-item-indicator" aria-hidden="true">+</span>
+        </button>
+        <button class="why-item why-item-interactive why-type-item" type="button" data-why-toggle aria-expanded="false" aria-controls="whyLandDetail">
+          <span class="why-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 22s7-5.3 7-12a7 7 0 1 0-14 0c0 6.7 7 12 7 12z"/><circle cx="12" cy="10" r="2"/></svg>
+          </span>
+          <span class="why-item-copy">
+            <span class="why-item-title" role="heading" aria-level="3">Land and plots</span>
+            <span class="why-item-summary">Plotted developments and land parcels for building, holding, or future projects.</span>
+            <span class="why-item-more" id="whyLandDetail" hidden>Review land opportunities and request more information from our team.</span>
+          </span>
+          <span class="why-item-indicator" aria-hidden="true">+</span>
+        </button>
+      </div>
+    </div>
+  </article>
+  </div>
+</section>
+
+<!-- INTERACTIVE MODULES -->
+<section class="section" id="modules">
+  <div class="section-head">
+    <div class="section-eyebrow">Smart Tools</div>
+    <h2>Interactive Property Modules</h2>
+    <p>Find, compare, and plan — in a clean set of tools.</p>
+  </div>
+
+  <div class="modules-grid">
+
+    <!-- Live Availability + Area Map -->
+    <article class="module col-12 featured" id="liveAvail" data-require-signup="Live Availability">
+      <span class="live-badge">LIVE</span>
+      <div class="module-header">
+        <div>
+          <h3 class="module-title">Live Availability</h3>
+        </div>
+      </div>
+      <p class="module-desc">Pins mark each area. The number on a pin is how many flats are available there — 6 in Pune, 3 in Hinjewadi, or any city and locality the admin published.</p>
+      <div class="live-map-split">
+        <div class="live-map-pane" id="areaMap">
+          <div class="map-wrap" id="mapWrap">
+            <div id="areaMapCanvas"></div>
+          </div>
+          <div class="map-filters">
+            <button type="button" class="tag active" data-filter="all">All</button>
+            <button type="button" class="tag" data-filter="2bhk">2 BHK</button>
+            <button type="button" class="tag" data-filter="3bhk">3 BHK</button>
+            <button type="button" class="tag" data-filter="ready">Ready</button>
+          </div>
+          <a class="btn btn-outline btn-block btn-sm map-open-google" id="areaMapGoogleLink" href="https://www.google.com/maps/search/?api=1&query=Hinjewadi%2C%20Pune" target="_blank" rel="noopener noreferrer">Open area in Google Maps</a>
+        </div>
+        <div class="live-list-pane">
+          <div id="livePlaceChips" class="live-place-chips"></div>
+          <div class="prop-list" id="liveAvailList"></div>
+          <button class="btn btn-outline btn-block btn-sm" type="button" data-open="allPropsModal" style="margin-top:0.75rem">View All Properties</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Visit Scheduler -->
+    <article class="module col-6" id="scheduler" data-require-signup="Visit Scheduler">
+      <div class="module-header">
+        <div>
+          <h3 class="module-title">Visit Scheduler</h3>
+        </div>
+      </div>
+      <p class="module-desc">Pick a date and time. Day, date, year, and slot update together.</p>
+      <div class="visit-picked" id="visitPicked" aria-live="polite">
+        <span class="visit-picked-day" id="visitPickedDay">Select a date</span>
+        <strong class="visit-picked-date" id="visitPickedDate"></strong>
+        <span class="visit-picked-time" id="visitPickedTime">Then choose a time</span>
+      </div>
+      <div class="cal-nav">
+        <button type="button" id="calPrev" aria-label="Previous month">‹</button>
+        <span id="calMonthLabel">August 2026</span>
+        <button type="button" id="calNext" aria-label="Next month">›</button>
+      </div>
+      <div class="calendar" id="calendar"></div>
+      <div class="time-slots" id="timeSlots">
+        <button type="button" class="time-slot">10:00 AM</button>
+        <button type="button" class="time-slot">11:30 AM</button>
+        <button type="button" class="time-slot">2:00 PM</button>
+        <button type="button" class="time-slot">4:30 PM</button>
+      </div>
+      <button class="btn btn-primary btn-block" type="button" id="bookVisitBtn">Book Visit</button>
+      <div class="visit-confirm" id="visitConfirm"></div>
+    </article>
+
+    <!-- Real-Time Market Dashboard -->
+    <article class="module col-6 featured" id="marketDash">
+      <div class="module-header">
+        <div>
+          <h3 class="module-title">Real-Time Market Dashboard</h3>
+        </div>
+      </div>
+      <p class="module-desc" id="marketDashDescription" aria-live="polite"></p>
+      <div class="market-stats" id="marketDashStats"></div>
+      <ul class="market-list" id="marketDashLocalities"></ul>
+      <button class="btn btn-outline btn-block btn-sm" type="button" data-open="marketModal" style="margin-top:0.75rem">Open Full Dashboard</button>
+    </article>
+
+    <!-- Smart Property Comparison -->
+    <article class="module col-12 featured" id="compare">
+      <div class="module-header">
+        <div>
+          <h3 class="module-title">Smart Property Comparison</h3>
+        </div>
+      </div>
+      <p class="module-desc" id="comparisonDescription" aria-live="polite"></p>
+      <div class="comparison-selectors" id="comparisonSelectors" role="group" aria-label="Select properties to compare"></div>
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead id="comparisonHead"></thead>
+          <tbody id="comparisonBody"></tbody>
+        </table>
+      </div>
+      <button class="btn btn-outline btn-block" id="openExtendedComparisonBtn" type="button" data-open="compareModal" disabled>Compare More Properties</button>
+    </article>
+
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" id="stats" aria-label="Real estate statistics">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num roll-num" data-target="500" data-suffix="+">500+</div>
+      <div class="stat-label">Properties Listed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num roll-num" data-target="120" data-suffix="+">120+</div>
+      <div class="stat-label">Trusted Developers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num roll-num" data-target="4300" data-prefix="₹" data-suffix=" Cr+">₹4,300 Cr+</div>
+      <div class="stat-label">Property Transacted</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num roll-num" data-target="98" data-suffix="%">98%</div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num roll-num" data-target="22" data-suffix="+">22+</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+  </div>
+</section>
+
+<footer class="uf">
+  <div class="uf-grid">
+    <div class="uf-brand">
+      <img class="uf-logo" src="images/finprop-logo-light.png" alt="FinProp Management Pvt. Ltd." width="605" height="293">
+      <p class="uf-about">We transform wealth into exceptional spaces, investments into opportunities, and visions into timeless experiences.</p>
+      <div class="uf-social">
+        <a href="https://www.instagram.com/finprop_management/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @finprop_management"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor"/></svg>@finprop_management</a>
+      </div>
+    </div>
+
+    <div class="uf-col">
+      <h4>Services</h4>
+      <a href="finance-page.html">Finance</a>
+      <a href="real-estate.html">Real Estate</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="interior-design.html">Interior Design</a>
+      <a href="index.html#about">About Us</a>
+      <a href="index.html#testimonials">Testimonial</a>
+    </div>
+
+    <div class="uf-col">
+      <h4>Contact</h4>
+      <a href="mailto:Finprop.support@gmail.com">Finprop.support@gmail.com</a>
+      <a href="https://www.instagram.com/finprop_management/" target="_blank" rel="noopener noreferrer"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor"/></svg>@finprop_management</a>
+      <a href="tel:+919876543210">+91 98765 43210</a>
+      <p>Pune, Maharashtra</p>
+      <p>Mon&ndash;Sat &middot; 10:00 AM &ndash; 6:30 PM</p>
+    </div>
+  </div>
+
+  <div class="uf-bottom">
+    <span>&copy; <span id="year">2026</span> FinProp Management Pvt. Ltd. All rights reserved.</span>
+    <span><a href="terms-and-conditions.html">Terms &amp; Conditions</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="refund-cancellation-policy.html">Refund &amp; Cancellation</a> &middot; <a href="disclaimer.html">Disclaimer</a> &middot; <a href="cookie-policy.html">Cookie Policy</a></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById('year');
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status"></div>
+
+<div class="fp-chatbot" id="fpChatbot">
+  <div class="fp-chatbot-panel" id="chatPanel" hidden>
+    <div class="fp-chatbot-head">
+      <div>
+        <strong>AI Assistant</strong>
+        <span>2 free questions, then create an account</span>
+      </div>
+      <button type="button" class="fp-chatbot-close" id="chatClose" aria-label="Close chat">×</button>
+    </div>
+    <div class="chat-suggestions" id="chatSuggestions">
+      <button type="button" class="chat-chip">Which flat should I buy?</button>
+      <button type="button" class="chat-chip">Ready to move projects?</button>
+      <button type="button" class="chat-chip">Stamp duty charges?</button>
+      <button type="button" class="chat-chip">Best area for ROI?</button>
+    </div>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="chat-row">
+      <input type="text" class="field" id="chatInput" placeholder="Ask me anything...">
+      <button class="chat-send" type="button" id="chatSend">Send</button>
+    </div>
+  </div>
+  <button type="button" class="fp-chatbot-toggle" id="chatToggle" aria-label="Open AI assistant" aria-expanded="false">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="10" y="14" width="28" height="22" rx="8"/>
+      <circle cx="19" cy="25" r="2.4"/>
+      <circle cx="29" cy="25" r="2.4"/>
+      <path d="M18 32h12"/>
+      <rect x="18" y="7" width="4" height="7" rx="2"/>
+      <rect x="26" y="7" width="4" height="7" rx="2"/>
+      <circle cx="20" cy="8" r="2.2"/>
+      <circle cx="28" cy="8" r="2.2"/>
+    </svg>
+  </button>
+</div>
+
+<!-- CONTACT MODAL -->
+<div class="modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="contactTitle">Get In Touch</h3>
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <form class="modal-body" id="contactForm">
+      <p>Tell us about your property goals. Our advisors typically respond within one business day.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cName">Name</label>
+          <input class="field" id="cName" name="name" required placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label for="cPhone">Phone</label>
+          <input class="field" id="cPhone" name="phone" required placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="cEmail">Email</label>
+        <input class="field" type="email" id="cEmail" name="email" required placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label for="cMsg">Message</label>
+        <textarea class="field" id="cMsg" name="message" rows="4" required placeholder="Budget, preferred locality, timeline…"></textarea>
+      </div>
+      <div class="modal-footer" style="padding:0">
+        <button class="btn btn-outline" type="button" data-close>Cancel</button>
+        <button class="btn btn-primary" type="submit">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- LEARN MORE -->
+<div class="modal-overlay" id="learnMoreModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>About FinProp Real Estate</h3>
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <p>FinProp Management Pvt. Ltd. combines deep Pune market expertise with AI-assisted discovery so buyers can shortlist faster and invest smarter.</p>
+      <p><strong style="color:var(--accent-dark)">What you get:</strong></p>
+      <ul style="margin:0 0 1rem 1.1rem;font-size:0.88rem;color:var(--text-muted);line-height:1.7">
+        <li>Curated inventory across Hinjewadi, Wakad, Baner & Balewadi</li>
+        <li>Investment scoring on growth, rental demand & connectivity</li>
+        <li>Site visit scheduling with verified project partners</li>
+        <li>Home-loan guidance through our Finance desk</li>
+      </ul>
+      <p>Whether you’re a first-time buyer or an investor, our platform turns sprawling listings into clear, comparable choices.</p>
+      <button class="btn btn-primary" type="button" data-close data-open="contactModal">Talk to an Advisor</button>
+    </div>
+  </div>
+</div>
+
+<!-- VISIT BOOKING (hero) -->
+<div class="modal-overlay" id="visitModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Book a Site Visit</h3>
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <form class="modal-body" id="visitForm">
+      <p>Reserve a guided walkthrough. We’ll confirm by call or WhatsApp.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="vName">Name</label>
+          <input class="field" id="vName" required placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label for="vEmail">Email</label>
+          <input class="field" type="email" id="vEmail" required placeholder="you@example.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="vPhone">Phone</label>
+          <input class="field" id="vPhone" required placeholder="+91…">
+        </div>
+        <div class="form-group">
+          <label for="vProject">Preferred Property</label>
+          <select class="field" id="vProject">
+            <option>2 BHK Premium Apartment – Hinjewadi</option>
+            <option>3 BHK Luxury Residence – Wakad</option>
+            <option>2 BHK Transit-Linked Flat – Baner</option>
+            <option>2 BHK Value Apartment – Balewadi</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="vDate">Preferred Date</label>
+          <input class="field" type="date" id="vDate" required>
+        </div>
+        <div class="form-group">
+          <label for="vTime">Time</label>
+          <select class="field" id="vTime">
+            <option>10:00 AM</option>
+            <option>11:30 AM</option>
+            <option>2:00 PM</option>
+            <option>4:30 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer" style="padding:0">
+        <button class="btn btn-outline" type="button" data-close>Cancel</button>
+        <button class="btn btn-primary" type="submit">Confirm Booking</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- COMPARE MORE -->
+<div class="modal-overlay" id="compareModal" role="dialog" aria-modal="true">
+  <div class="modal wide">
+    <div class="modal-header">
+      <h3>Extended Property Comparison</h3>
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <p id="extendedComparisonDescription"></p>
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead id="extendedComparisonHead"></thead>
+          <tbody id="extendedComparisonBody"></tbody>
+        </table>
+      </div>
+      <button class="btn btn-primary" type="button" data-close data-open="contactModal">Request Detailed Report</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE LOCATION MAP -->
+<div class="modal-overlay" id="locationMapModal" role="dialog" aria-modal="true" aria-labelledby="locationMapTitle">
+  <div class="modal map-modal">
+    <div class="modal-header">
+      <h3 id="locationMapTitle">Live Map Location</h3>
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <p id="locationMapSubtitle">Opening live map…</p>
+      <iframe class="location-map-frame" id="locationMapFrame" title="Live property map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="live-map-actions">
+        <a class="btn btn-primary" id="locationMapExternal" href="#" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+        <button class="btn btn-outline" type="button" data-close>Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROPERTY DETAIL -->
+<div class="modal-overlay" id="propertyModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="propModalTitle">Property Details</h3>
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="propModalBody"></div>
+  </div>
+</div>
+
+<div class="prop-lightbox" id="propLightbox" role="dialog" aria-modal="true" aria-label="Property photo">
+  <button type="button" class="prop-lb-close" id="propLbClose" aria-label="Close photo">×</button>
+  <button type="button" class="prop-lb-prev" id="propLbPrev" aria-label="Previous photo">‹</button>
+  <div id="propLightboxStage"></div>
+  <button type="button" class="prop-lb-next" id="propLbNext" aria-label="Next photo">›</button>
+  <div class="prop-lb-count" id="propLbCount"></div>
+</div>
+
+<!-- ALL PROPERTIES -->
+<div class="modal-overlay" id="allPropsModal" role="dialog" aria-modal="true">
+  <div class="modal wide">
+    <div class="modal-header">
+      <h3>Featured Live Inventory</h3>
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="allPropsBody"></div>
+  </div>
+</div>
+
+<!-- MARKET DASHBOARD -->
+<div class="modal-overlay" id="marketModal" role="dialog" aria-modal="true">
+  <div class="modal wide">
+    <div class="modal-header">
+      <h3>Market Dashboard Insights</h3>
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="marketInsightsBody" aria-live="polite"></div>
+      <button class="btn btn-primary" type="button" data-close data-open="contactModal">Request Market Report PDF</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function () {
+  'use strict';
+
+  var DEMO_PROPERTIES = [
+    { id: 0, name: '2 BHK Premium Apartment', type: '2BHK', loc: 'Hinjewadi Phase 1', lat: 18.5912, lng: 73.7389, price: 78, priceLabel: '₹78 Lakh', area: '680 sq.ft.', status: 'Under Construction', units: 2, tags: ['2bhk', 'hinjewadi', 'under 80', '80 lakh'], roi: 'High', ready: false, desc: 'Premium 2BHK with clubhouse, pool, and easy access to Infotech Park. Ideal for IT professionals.', image: 'images/HS-001.png' },
+    { id: 1, name: '3 BHK Luxury Residence', type: '3BHK', loc: 'Wakad', lat: 18.5995, lng: 73.7629, price: 105, priceLabel: '₹1.05 Cr', area: '850 sq.ft.', status: 'Ready to Move', units: 4, tags: ['3bhk', 'wakad', 'ready', 'high roi'], roi: 'High', ready: true, desc: 'Spacious ready-to-move 3BHK with dual parking and landscaped courtyard. Strong rental demand.', image: 'images/HS-002.png' },
+    { id: 2, name: '2 BHK Transit-Linked Flat', type: '2BHK', loc: 'Baner', lat: 18.5590, lng: 73.7868, price: 92, priceLabel: '₹92 Lakh', area: '700 sq.ft.', status: 'Under Construction', units: 6, tags: ['2bhk', 'baner', 'metro'], roi: 'Medium', ready: false, desc: 'Transit-oriented 2BHK near metro corridor with city views and modern amenities.', image: 'images/HS-003.png' },
+    { id: 3, name: '2 BHK Value Apartment', type: '2BHK', loc: 'Balewadi', lat: 18.5764, lng: 73.7734, price: 65, priceLabel: '₹65 Lakh', area: '720 sq.ft.', status: 'Ready to Move', units: 3, tags: ['2bhk', 'balewadi', 'under 80', '80 lakh', 'ready'], roi: 'Medium', ready: true, desc: 'Value-focused ready 2BHK near sports complex — great entry ticket for first-time buyers.', image: 'images/HS-001.png' },
+    { id: 4, name: '3 BHK Lakefront Residence', type: '3BHK', loc: 'Hinjewadi Phase 2', lat: 18.5790, lng: 73.7080, price: 118, priceLabel: '₹1.18 Cr', area: '980 sq.ft.', status: 'Ready to Move', units: 2, tags: ['3bhk', 'hinjewadi', 'ready', 'high roi'], roi: 'High', ready: true, desc: 'Larger 3BHK with lake-facing balconies and clubhouse. Strong appreciation outlook.', image: 'images/HS-002.png' },
+    { id: 5, name: '2 BHK Compact Urban Flat', type: '2BHK', loc: 'Hinjewadi', lat: 18.5916, lng: 73.7380, price: 72, priceLabel: '₹72 Lakh', area: '650 sq.ft.', status: 'Ready to Move', units: 1, tags: ['2bhk', 'hinjewadi', 'under 80', 'ready'], roi: 'High', ready: true, desc: 'Compact ready inventory under ₹80L with gym and kids play area.', image: 'images/HS-003.png' }
+  ];
+  var PROPERTIES = DEMO_PROPERTIES.slice();
+
+  var CHAT_REPLIES = [
+    { keys: ['which flat', 'should i buy', 'recommend', 'buy'], reply: 'Based on typical budgets around ₹70–90L and IT commute, our 3 BHK in Wakad or 2 BHK in Hinjewadi Phase 1 are strong picks. Wakad scores highest on amenities and rental demand; Hinjewadi offers the shortest commute to Infotech Park.' },
+    { keys: ['ready', 'possession', 'move'], reply: 'Ready-to-move options right now: 3 BHK in Wakad, 2 BHK in Balewadi, 3 BHK in Hinjewadi Phase 2, and 2 BHK in Hinjewadi core. Balewadi is the most affordable entry under ₹70L.' },
+    { keys: ['stamp', 'duty', 'registration'], reply: 'In Maharashtra, stamp duty for males is typically ~6% + 1% registration (varies by location and concessions). For a ₹75L flat, budget roughly ₹5–6L extra for stamp + registration. Ask our Finance desk for exact slabs and joint-ownership benefits.' },
+    { keys: ['roi', 'investment', 'appreciate', 'rental'], reply: 'Hinjewadi and Wakad currently lead west Pune on rental yield (≈3.2–3.8%) thanks to IT demand. Phase 1 2BHKs have shown illustrative mid-term appreciation around the high teens to ~28% over 5 years — not a guarantee.' },
+    { keys: ['loan', 'emi', 'finance', 'home loan'], reply: 'FinProp Finance can structure home loans with partner banks. At 8.5% for 20 years, a ₹75L loan EMI is roughly ₹65–68k. We also help with eligibility pre-checks and document readiness.' },
+    { keys: ['hinjewadi', 'locality', 'area'], reply: 'Hinjewadi offers deep employment density, improving metro connectivity, schools, and malls. Phase 1 commands a premium; Phases 2–3 offer more space per rupee. Use Live Availability and the Area Map to explore published property locations.' },
+    { keys: ['hello', 'hi', 'hey'], reply: 'Hello! I\'m FinProp\'s AI assistant. Ask me about flats, ready inventory, stamp duty, ROI, or loans — or tap a suggested question above.' }
+  ];
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  var PIN_SVG = '<svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg>';
+  var AREA_HINT = /(hinjewadi|wakad|baner|balewadi|koregaon|kharadi|viman|aundh|magarpatta|hadapsar|bavdhan|pimple|ravet|tathawade|pashan|kalyani|wagholi|mundhwa|yerwada|undri|pune|phase\s*\d)/i;
+
+  var AREA_COORDS = [
+    ['hinjewadi phase 1', 18.5912, 73.7389],
+    ['hinjewadi phase 2', 18.5790, 73.7080],
+    ['hinjewadi phase 3', 18.5685, 73.6900],
+    ['hinjewadi', 18.5916, 73.7380],
+    ['wakad', 18.5995, 73.7629],
+    ['baner', 18.5590, 73.7868],
+    ['balewadi', 18.5764, 73.7734],
+    ['tathawade', 18.6276, 73.7455],
+    ['pimple saudagar', 18.5987, 73.7980],
+    ['pimple nilakh', 18.5698, 73.7815],
+    ['pimpri', 18.6298, 73.7997],
+    ['chinchwad', 18.6279, 73.8000],
+    ['nigdi', 18.6550, 73.7700],
+    ['aundh', 18.5580, 73.8070],
+    ['bavdhan', 18.5150, 73.7700],
+    ['pashan', 18.5436, 73.7900],
+    ['kothrud', 18.5074, 73.8077],
+    ['kharadi', 18.5516, 73.9370],
+    ['viman nagar', 18.5679, 73.9143],
+    ['kalyani nagar', 18.5485, 73.9018],
+    ['hadapsar', 18.5089, 73.9260],
+    ['magarpatta', 18.5167, 73.9285],
+    ['wagholi', 18.5808, 73.9830],
+    ['ravet', 18.6400, 73.7470],
+    ['punawale', 18.6270, 73.7260],
+    ['mahalunge', 18.5980, 73.7390],
+    ['sus', 18.5640, 73.7550],
+    ['koregaon', 18.5362, 73.8938],
+    ['yerwada', 18.5526, 73.8830],
+    ['mundhwa', 18.5320, 73.9250],
+    ['undri', 18.4565, 73.9090],
+    ['kondhwa', 18.4695, 73.8890],
+    ['shivajinagar', 18.5308, 73.8470],
+    ['navi mumbai', 19.0330, 73.0297],
+    ['thane', 19.2183, 72.9781],
+    ['mumbai', 19.0760, 72.8777],
+    ['bangalore', 12.9716, 77.5946],
+    ['bengaluru', 12.9716, 77.5946],
+    ['hyderabad', 17.3850, 78.4867],
+    ['chennai', 13.0827, 80.2707],
+    ['delhi', 28.6139, 77.2090],
+    ['nashik', 19.9975, 73.7898],
+    ['nagpur', 21.1458, 79.0882],
+    ['pune', 18.5204, 73.8567]
+  ];
+
+  function parseLatLng(value) {
+    var s = String(value || '').trim();
+    if (!s) return null;
+    var m = s.match(/@(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/) ||
+      s.match(/!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/) ||
+      s.match(/[?&](?:q|query|ll)=(-?\d{1,2}\.\d+)[+, ](-?\d{1,3}\.\d+)/i);
+    if (m) return { lat: parseFloat(m[1]), lng: parseFloat(m[2]) };
+    m = s.match(/^(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)$/);
+    if (m) {
+      var lat = parseFloat(m[1]);
+      var lng = parseFloat(m[2]);
+      if (Math.abs(lat) <= 90 && Math.abs(lng) <= 180) return { lat: lat, lng: lng };
+    }
+    return null;
+  }
+  function coordsFromArea(text) {
+    var n = String(text || '').toLowerCase();
+    var i;
+    for (i = 0; i < AREA_COORDS.length; i++) {
+      if (n.indexOf(AREA_COORDS[i][0]) !== -1) {
+        return { lat: AREA_COORDS[i][1], lng: AREA_COORDS[i][2] };
+      }
+    }
+    return null;
+  }
+  function coordsFromDetails(d) {
+    if (!d) return null;
+    var lat = parseFloat(d.lat);
+    var lng = parseFloat(d.lng);
+    if (d.locationCoordinatesSource === 'admin' && !isNaN(lat) && !isNaN(lng) &&
+      Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
+      return { lat: lat, lng: lng };
+    }
+    return parseLatLng(d.maps);
+  }
+  function coordsForProperty(p) {
+    if (!p) return null;
+    if (typeof p.lat === 'number' && typeof p.lng === 'number' && !isNaN(p.lat) && !isNaN(p.lng)) {
+      return { lat: p.lat, lng: p.lng };
+    }
+    var exact = coordsFromDetails(p.details) || parseLatLng(p.mapQuery);
+    if (exact || p.isAdmin) return exact;
+    return coordsFromArea([p.loc, p.details && p.details.address, p.details && p.details.locality].filter(Boolean).join(' '));
+  }
+  var PLACE_COORDS = {};
+  function normalizePlaceName(s) {
+    return String(s || '')
+      .toLowerCase()
+      .replace(/hinjawadi/g, 'hinjewadi')
+      .replace(/bengaluru/g, 'bangalore')
+      .replace(/,?\s*(india|maharashtra|maharastra)\b/gi, '')
+      .replace(/[^\w\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function titlePlace(s) {
+    return String(s || '').replace(/\s+/g, ' ').trim().replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  }
+  function prettyArea(slug) {
+    return String(slug || '').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  }
+  function inferCity(areaKey) {
+    var metros = {
+      mumbai: 'Mumbai', 'navi mumbai': 'Navi Mumbai', thane: 'Thane',
+      bangalore: 'Bengaluru', bengaluru: 'Bengaluru', hyderabad: 'Hyderabad',
+      chennai: 'Chennai', delhi: 'Delhi', nashik: 'Nashik', nagpur: 'Nagpur'
+    };
+    return metros[areaKey] || 'Pune';
+  }
+  function areaMatchFromText(text) {
+    var n = normalizePlaceName(text);
+    var i;
+    for (i = 0; i < AREA_COORDS.length; i++) {
+      if (n.indexOf(AREA_COORDS[i][0]) !== -1) {
+        return { key: AREA_COORDS[i][0], lat: AREA_COORDS[i][1], lng: AREA_COORDS[i][2] };
+      }
+    }
+    return null;
+  }
+  function canonicalPlace(p) {
+    var d = (p && p.details) || {};
+    var cityRaw = String(d.city || '').trim();
+    var localityRaw = String(d.locality || (p && p.loc) || '').trim();
+    var cityN = normalizePlaceName(cityRaw);
+    var locN = normalizePlaceName(localityRaw);
+    if (p && p.isAdmin) {
+      var label = localityRaw || cityRaw || 'Unknown location';
+      var key = locN && locN !== cityN
+        ? 'loc|' + locN + '|' + (cityN || 'unknown')
+        : 'city|' + (cityN || 'unknown');
+      return {
+        key: key,
+        label: titlePlace(label),
+        city: cityRaw || 'Pune',
+        coords: null
+      };
+    }
+    if (locN && cityN && (locN === cityN || locN === cityN + ' city')) locN = '';
+    var areaHay = [locN, normalizePlaceName(d.address), normalizePlaceName(d.projectName)].filter(Boolean).join(' ');
+    var match = areaMatchFromText(areaHay);
+    if (match && match.key !== 'pune') {
+      return {
+        key: match.key,
+        label: prettyArea(match.key),
+        city: cityRaw || inferCity(match.key),
+        coords: PLACE_COORDS[match.key] || { lat: match.lat, lng: match.lng }
+      };
+    }
+    if (locN) {
+      var locMatch = areaMatchFromText(locN);
+      var key = locMatch ? locMatch.key : ('loc|' + locN);
+      return {
+        key: key,
+        label: locMatch ? prettyArea(locMatch.key) : titlePlace(localityRaw),
+        city: cityRaw || (locMatch ? inferCity(locMatch.key) : 'Pune'),
+        coords: PLACE_COORDS[key] || (locMatch ? { lat: locMatch.lat, lng: locMatch.lng } : null)
+      };
+    }
+    if (cityN) {
+      var cityMatch = areaMatchFromText(cityN);
+      var ckey = cityMatch ? ('city|' + cityMatch.key) : ('city|' + cityN);
+      return {
+        key: ckey,
+        label: cityMatch ? prettyArea(cityMatch.key) : titlePlace(cityRaw),
+        city: cityMatch ? prettyArea(cityMatch.key) : titlePlace(cityRaw),
+        coords: PLACE_COORDS[ckey] || (cityMatch ? { lat: cityMatch.lat, lng: cityMatch.lng } : null)
+      };
+    }
+    return {
+      key: 'city|pune',
+      label: 'Pune',
+      city: 'Pune',
+      coords: PLACE_COORDS['city|pune'] || { lat: 18.5204, lng: 73.8567 }
+    };
+  }
+  function groupByPlace(list) {
+    var groups = {};
+    var order = [];
+    (list || []).forEach(function (p) {
+      var place = canonicalPlace(p);
+      if (!groups[place.key]) {
+        groups[place.key] = {
+          key: place.key,
+          label: place.label,
+          city: place.city,
+          coords: place.coords,
+          isAdmin: !!p.isAdmin,
+          items: []
+        };
+        order.push(place.key);
+      }
+      groups[place.key].items.push(p);
+    });
+    return order.map(function (k) {
+      var g = groups[k];
+      if (!g.coords) g.coords = PLACE_COORDS[g.key] || groupCoordsFromItems(g);
+      if (g.coords) PLACE_COORDS[g.key] = g.coords;
+      g.count = g.items.reduce(function (total, p) {
+        var available = p.availableFlats != null ? Number(p.availableFlats) : Number(p.units);
+        return total + (Number.isSafeInteger(available) && available >= 0 ? available : 1);
+      }, 0);
+      return g;
+    });
+  }
+  function groupCoordsFromItems(group) {
+    var pts = [];
+    (group.items || []).forEach(function (p) {
+      var c = coordsForProperty(p);
+      if (c) pts.push(c);
+    });
+    if (!pts.length) return group.isAdmin ? null : coordsFromArea(group.label);
+    var lat = 0, lng = 0;
+    pts.forEach(function (c) { lat += c.lat; lng += c.lng; });
+    return { lat: lat / pts.length, lng: lng / pts.length };
+  }
+  function spreadGroupPins(groups) {
+    var used = {};
+    groups.forEach(function (g) {
+      if (!g.coords) return;
+      var bucket = g.coords.lat.toFixed(3) + ',' + g.coords.lng.toFixed(3);
+      var n = used[bucket] || 0;
+      used[bucket] = n + 1;
+      if (n > 0) {
+        var ang = n * 1.2;
+        var d = 0.012 * n;
+        g.coords = {
+          lat: g.coords.lat + Math.sin(ang) * d,
+          lng: g.coords.lng + Math.cos(ang) * d
+        };
+      }
+    });
+    return groups;
+  }
+  function mapQuery(loc) {
+    var parsed = parseLatLng(loc);
+    if (parsed) return parsed.lat + ',' + parsed.lng;
+    var q = (loc || '').trim();
+    if (!q) q = 'Pune, Maharashtra, India';
+    if (!/india/i.test(q) && !/^https?:/i.test(q)) q += ', India';
+    return q;
+  }
+  function mapEmbedUrl(loc, coords) {
+    var c = coords || parseLatLng(loc);
+    if (c) {
+      return 'https://maps.google.com/maps?q=' + c.lat + ',' + c.lng + '&z=16&hl=en&output=embed';
+    }
+    if (isGoogleMapsLink(loc)) return loc;
+    return 'https://maps.google.com/maps?q=' + encodeURIComponent(mapQuery(loc)) + '&z=15&hl=en&output=embed';
+  }
+  function mapExternalUrl(loc, coords) {
+    var c = coords || parseLatLng(loc);
+    if (c) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + c.lat + ',' + c.lng;
+    }
+    if (isGoogleMapsLink(loc)) return loc;
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQuery(loc));
+  }
+  function isGoogleMapsLink(value) {
+    var match = String(value || '').trim().match(/^https?:\/\/([^/?#]+)([^?#]*)/i);
+    if (!match) return false;
+    var host = match[1].toLowerCase();
+    var path = match[2] || '';
+    return host === 'maps.app.goo.gl' ||
+      (host === 'goo.gl' && /^\/maps(?:\/|$)/i.test(path)) ||
+      host === 'maps.google.com' ||
+      ((host === 'google.com' || /^www\.google\.[a-z.]+$/i.test(host)) && /^\/maps(?:\/|$)/i.test(path));
+  }
+  function openLocationMap(loc, title, coords) {
+    if (!loc && !coords) return;
+    var heading = $('#locationMapTitle');
+    var sub = $('#locationMapSubtitle');
+    var frame = $('#locationMapFrame');
+    var ext = $('#locationMapExternal');
+    var c = coords || parseLatLng(loc);
+    if (heading) heading.textContent = title || loc;
+    if (sub) sub.textContent = 'Google Maps pin for ' + (title || loc);
+    if (frame) frame.src = mapEmbedUrl(loc, c);
+    if (ext) {
+      ext.href = mapExternalUrl(loc, c);
+      ext.textContent = 'Open in Google Maps';
+    }
+    openModal('locationMapModal');
+  }
+  function parseItemLocation(item) {
+    if (item.location && String(item.location).trim()) return String(item.location).trim();
+    var sub = String(item.subtitle || '').trim();
+    if (!sub) return '';
+    var first = sub.split(/[·|]/)[0].trim();
+    if (AREA_HINT.test(first) || AREA_HINT.test(sub)) return first;
+    return '';
+  }
+  function relativeTime(stamp) {
+    if (!stamp) return 'Just listed';
+    var t = Date.parse(String(stamp).replace(' ', 'T'));
+    if (isNaN(t)) return 'Just listed';
+    var mins = Math.max(0, Math.round((Date.now() - t) / 60000));
+    if (mins < 1) return 'Updated just now';
+    if (mins < 60) return 'Updated ' + mins + ' min ago';
+    var hrs = Math.round(mins / 60);
+    if (hrs < 24) return 'Updated ' + hrs + ' hr ago';
+    return 'Updated ' + Math.round(hrs / 24) + ' day ago';
+  }
+  function mediaUrl(src) {
+    if (!src) return '';
+    var u = String(src).trim().replace(/\\/g, '/');
+    if (!u) return '';
+    if (/^[-–—]+$/.test(u) || /^(n\/?a|none|null|undefined)$/i.test(u)) return '';
+    if (/^(https?:)?\/\//i.test(u) || /^data:/i.test(u) || /^blob:/i.test(u)) return u;
+    return u.replace(/^\.\//, '');
+  }
+  function parseGallery(raw) {
+    if (!raw) return [];
+    if (Array.isArray(raw)) return raw;
+    var t = String(raw).trim();
+    if (!t) return [];
+    if (t.charAt(0) === '[') {
+      try {
+        var parsed = JSON.parse(t);
+        if (Array.isArray(parsed)) return parsed;
+      } catch (err) {}
+    }
+    return t.split(/[\n,]+/);
+  }
+  function uniqueMedia(list) {
+    var seen = {};
+    return (list || []).map(function (src) { return mediaUrl(src); }).filter(function (src) {
+      if (!src || seen[src]) return false;
+      seen[src] = true;
+      return true;
+    });
+  }
+  function isVideoUrl(url) {
+    return /\.(mp4|webm|ogg|ogv|mov|m4v)(\?|#|$)/i.test(url || '');
+  }
+  function isImageUrl(url) {
+    if (!url || isVideoUrl(url)) return false;
+    if (/\.(jpe?g|png|webp|gif|avif|bmp|svg)(\?|#|$)/i.test(url)) return true;
+    if (/images\/listings\//i.test(url) && !isVideoUrl(url) && !/\.pdf(\?|#|$)/i.test(url)) return true;
+    return /^https?:\/\//i.test(url) && !/youtube|youtu\.be|vimeo|matterport/i.test(url) && !isVideoUrl(url);
+  }
+  function firstListingImage(d, item, idx) {
+    var gallery = parseGallery(d && d.gallery);
+    var pick = (d && d.coverImage) || (item && item.imageUrl) || gallery[0];
+    if (pick && !isVideoUrl(pick)) return mediaUrl(pick);
+    return 'images/HS-00' + ((idx % 3) + 1) + '.png';
+  }
+  function youtubeId(url) {
+    var m = String(url || '').match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+    return m ? m[1] : null;
+  }
+  function vimeoId(url) {
+    var m = String(url || '').match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+    return m ? m[1] : null;
+  }
+  function drivePreview(url) {
+    var m = String(url || '').match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i);
+    return m ? ('https://drive.google.com/file/d/' + m[1] + '/preview') : '';
+  }
+  var propMediaState = { photos: [], index: 0 };
+  function availableFlatsLabel(count) {
+    return count + (count === 1 ? ' flat available' : ' flats available');
+  }
+  function adminToProp(item, idx) {
+    var d = item.details || {};
+    var rawInvestmentScore = d.investmentScore;
+    var investmentScore = rawInvestmentScore == null || String(rawInvestmentScore).trim() === ''
+      ? null
+      : Number(rawInvestmentScore);
+    if (investmentScore !== null && (isNaN(investmentScore) || investmentScore < 0 || investmentScore > 100)) {
+      investmentScore = null;
+    }
+    var loc = d.locality || parseItemLocation(item);
+    var specs = item.specs || '';
+    var priceMatch = specs.match(/₹[\d.,]+\s*(Cr|Lakh|Lac|Lacs)?[^|]*/i);
+    var areaMatch = specs.match(/([\d,.]+\s*-?\s*[\d,.]*\s*sq\.?\s*ft[.]?)/i);
+    var unitsMatch = String(item.badge || '').match(/(\d+)\s*(left|unit)/i);
+    var rawAvailableFlats = d.availableFlats;
+    var availableFlats = rawAvailableFlats !== '' && rawAvailableFlats != null && Number.isSafeInteger(Number(rawAvailableFlats)) && Number(rawAvailableFlats) >= 0
+      ? Number(rawAvailableFlats)
+      : null;
+    var units = availableFlats != null ? availableFlats : (unitsMatch ? parseInt(unitsMatch[1], 10) : 0);
+    var hay = [item.title, item.type, item.subtitle, loc, specs, item.description, d.propertyType, d.bhk].join(' ').toLowerCase();
+    var coords = coordsFromDetails(d);
+    var locationParts = [d.projectName, d.address, d.locality, d.landmark, d.city, d.state, d.pincode]
+      .filter(Boolean);
+    if (!coords && d.maps && !/^https?:/i.test(String(d.maps)) && !parseLatLng(d.maps)) {
+      locationParts.unshift(d.maps);
+    }
+    var mapQueryText = coords
+      ? coords.lat + ',' + coords.lng
+      : (locationParts.join(', ') || item.location || loc || d.maps || '');
+    return {
+      id: idx,
+      name: item.title || 'Property',
+      type: d.propertyType || item.type || 'Property',
+      loc: loc,
+      lat: coords ? coords.lat : undefined,
+      lng: coords ? coords.lng : undefined,
+      price: 0,
+      priceLabel: d.price || (priceMatch ? priceMatch[0].trim() : (item.badge || 'On request')),
+      area: d.carpetArea || d.builtUpArea || (areaMatch ? areaMatch[1] : ''),
+      status: d.availability || d.status || item.badge || d.purpose || 'Available',
+      units: units,
+      availableFlats: availableFlats,
+      tags: hay.split(/\s+/),
+      roi: '',
+      investmentScore: investmentScore,
+      ready: /ready|move[\s-]*in/i.test(String(d.availability || d.status || item.badge || '')),
+      desc: d.whyBuy || item.description || item.subtitle || '',
+      image: firstListingImage(d, item, idx),
+      specs: specs,
+      updated: relativeTime(item.updated_at || item.created_at),
+      isAdmin: true,
+      details: d,
+      mapQuery: mapQueryText || loc
+    };
+  }
+  function locButton(p) {
+    var c = coordsForProperty(p);
+    var query = c ? (c.lat + ',' + c.lng) : (p.mapQuery || p.loc);
+    var label = p.loc || p.name || 'View map';
+    if (!query) {
+      return p.status ? '<div class="prop-loc">' + escapeHtml(p.status) + '</div>' : '';
+    }
+    return '<button type="button" class="prop-loc-btn" data-map-loc="' + escapeHtml(query) + '" data-map-title="' + escapeHtml(p.name) + '"' +
+      (c ? ' data-map-lat="' + c.lat + '" data-map-lng="' + c.lng + '"' : '') + '>' +
+      PIN_SVG + escapeHtml(label) + '</button>';
+  }
+  function propCardHtml(p) {
+    var badgeClass = p.units <= 2 ? ' urgent' : '';
+    var badgeText = p.isAdmin ? (p.status || 'Live') : (p.units + ' left');
+    var img = mediaUrl(p.image || ('images/HS-00' + ((p.id % 3) + 1) + '.png'));
+    return '<div class="prop-card" data-open="propertyModal" data-prop="' + p.id + '">' +
+      '<div class="prop-media"><div class="prop-thumb" style="background-image:url(\'' + img.replace(/'/g, '%27') + '\')"></div>' +
+      '<span class="prop-badge' + badgeClass + '">' + escapeHtml(badgeText) + '</span></div>' +
+      '<div class="prop-body"><div class="prop-name">' + escapeHtml(p.name) + '</div>' +
+      '<div class="prop-location-row">' + locButton(p) +
+      (p.isAdmin && p.availableFlats != null ? '<span class="prop-availability-pill">' + escapeHtml(availableFlatsLabel(p.availableFlats)) + '</span>' : '') + '</div>' +
+      '<div class="prop-foot"><div class="prop-price">' + escapeHtml(p.priceLabel) + '</div>' +
+      '<div class="prop-meta">' + escapeHtml(p.updated || p.area || '') + '</div></div></div></div>';
+  }
+  function listingPriceLakhs(p) {
+    if (!p.isAdmin && Number(p.price) > 0) return Number(p.price);
+    var raw = String((p.details && p.details.price) || p.priceLabel || '').replace(/,/g, '');
+    var match = raw.match(/(\d+(?:\.\d+)?)\s*(crores?|cr|lakhs?|lacs?|lac)?/i);
+    if (!match) return null;
+    var amount = Number(match[1]);
+    var unit = (match[2] || '').toLowerCase();
+    if (/^(crore|crores|cr)$/.test(unit)) return amount * 100;
+    if (/^(lakh|lakhs|lac|lacs)$/.test(unit)) return amount;
+    return amount > 100000 ? amount / 100000 : null;
+  }
+  function listingAreaSqft(p) {
+    var details = p.details || {};
+    if (!details.carpetArea && !details.builtUpArea && details.plotArea) return null;
+    var raw = details.carpetArea || details.builtUpArea || p.area || '';
+    var values = String(raw).match(/\d[\d,]*(?:\.\d+)?/g);
+    if (!values || !values.length) return null;
+    var numbers = values.slice(0, 2).map(function (value) { return Number(value.replace(/,/g, '')); });
+    if (numbers.some(function (value) { return !isFinite(value) || value <= 0; })) return null;
+    if (numbers.length > 1 && /-|–|\bto\b/i.test(String(raw))) return (numbers[0] + numbers[1]) / 2;
+    return numbers[0];
+  }
+  function formatMarketPrice(priceLakhs) {
+    if (priceLakhs >= 100) {
+      return '₹' + (priceLakhs / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 }) + ' Cr';
+    }
+    return '₹' + priceLakhs.toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Lakh';
+  }
+  function marketStatHtml(label, value, note) {
+    return '<div class="market-stat"><div class="market-label">' + escapeHtml(label) +
+      '</div><div class="market-value">' + escapeHtml(value) +
+      '</div><div class="market-trend">' + escapeHtml(note) + '</div></div>';
+  }
+  function marketLocalitiesHtml(groups) {
+    if (!groups.length) return '<li class="market-item"><span>No published listings match this filter.</span></li>';
+    return groups.slice(0, 5).map(function (group) {
+      return '<li class="market-item"><span>' + escapeHtml(group.label) + '</span><span>' +
+        group.count + ' listing' + (group.count === 1 ? '' : 's') + '</span></li>';
+    }).join('');
+  }
+  function renderMarketDashboard(items) {
+    var prices = items.map(listingPriceLakhs).filter(function (price) { return price != null && isFinite(price); });
+    var perSqft = items.map(function (property) {
+      var price = listingPriceLakhs(property);
+      var area = listingAreaSqft(property);
+      return price != null && area ? (price * 100000) / area : null;
+    }).filter(function (rate) { return rate != null && isFinite(rate); });
+    var averagePrice = prices.length ? prices.reduce(function (sum, price) { return sum + price; }, 0) / prices.length : null;
+    var averageRate = perSqft.length ? perSqft.reduce(function (sum, rate) { return sum + rate; }, 0) / perSqft.length : null;
+    var readyCount = items.filter(function (property) { return property.ready; }).length;
+    var localities = groupByPlace(items);
+    var description = items.length
+      ? 'Analysis of the ' + items.length + ' listing' + (items.length === 1 ? '' : 's') + ' currently shown in Live Availability.'
+      : 'No published listings match the current Live Availability filter.';
+    var stats = [
+      marketStatHtml('Listings shown', String(items.length), 'Current Live Availability selection'),
+      marketStatHtml('Ready to move', readyCount + ' / ' + items.length, 'Based on listing status'),
+      marketStatHtml('Average asking price', averagePrice == null ? '—' : formatMarketPrice(averagePrice), prices.length + ' priced listing' + (prices.length === 1 ? '' : 's')),
+      marketStatHtml('Average asking / sq.ft.', averageRate == null ? '—' : '₹' + Math.round(averageRate).toLocaleString('en-IN'), perSqft.length ? 'Using listed carpet / built-up area' : 'Add price and area to listings')
+    ].join('');
+    var locationRows = marketLocalitiesHtml(localities);
+    var descriptionEl = $('#marketDashDescription');
+    var statsEl = $('#marketDashStats');
+    var localitiesEl = $('#marketDashLocalities');
+    var modalEl = $('#marketInsightsBody');
+    if (descriptionEl) descriptionEl.textContent = description;
+    if (statsEl) statsEl.innerHTML = stats;
+    if (localitiesEl) localitiesEl.innerHTML = locationRows;
+    if (modalEl) {
+      modalEl.innerHTML = '<p>' + escapeHtml(description) +
+        ' Price-per-area is calculated only where the listing includes a numeric price and area; historical trends are not inferred.</p>' +
+        '<div class="market-stats">' + stats + '</div>' +
+        '<h4>Listings by locality</h4><ul class="market-list">' + locationRows + '</ul>';
+    }
+  }
+  function comparisonRows() {
+    return [
+      ['Property type', function (property) { return property.type; }],
+      ['Configuration', function (property) {
+        var details = property.details || {};
+        return details.bhk || (/bhk/i.test(property.type || '') ? property.type : '');
+      }],
+      ['Price', function (property) { return property.priceLabel; }],
+      ['Area', function (property) { return property.area; }],
+      ['Listing status / badge', function (property) { return property.status; }],
+      ['Location', function (property) { return property.loc; }],
+      ['Amenities', function (property) {
+        var amenities = property.details && property.details.amenities;
+        return Array.isArray(amenities) ? amenities.join(', ') : '';
+      }],
+      ['Investment score', function (property) {
+        return property.investmentScore == null ? '' : property.investmentScore + '/100 (admin-reviewed)';
+      }]
+    ];
+  }
+  var comparisonSelectionInitialized = false;
+  var comparisonSelectedIds = [];
+  var comparisonAvailableItems = [];
+  function renderComparisonSelectors(items) {
+    var container = $('#comparisonSelectors');
+    if (!container) return;
+    var availableIds = items.map(function (property) { return String(property.id); });
+    if (!comparisonSelectionInitialized && items.length) {
+      comparisonSelectedIds = items.slice(0, 2).map(function (property) { return String(property.id); });
+      comparisonSelectionInitialized = true;
+    } else {
+      comparisonSelectedIds = comparisonSelectedIds.filter(function (id) {
+        return availableIds.indexOf(id) !== -1;
+      }).slice(0, 4);
+    }
+    if (!items.length) {
+      container.innerHTML = '<p class="module-desc">No properties are available to compare with the current filter.</p>';
+      return;
+    }
+    container.innerHTML = Array(Math.min(4, items.length)).fill('').map(function (_, index) {
+      var selectedId = comparisonSelectedIds[index] || '';
+      var selectedElsewhere = comparisonSelectedIds.filter(function (id, selectedIndex) {
+        return selectedIndex !== index;
+      });
+      var options = items.map(function (property) {
+        var id = String(property.id);
+        var details = [property.loc, property.priceLabel].filter(Boolean).join(' - ');
+        var label = property.name + (details ? ' - ' + details : '');
+        return '<option value="' + escapeHtml(id) + '"' +
+          (id === selectedId ? ' selected' : '') +
+          (selectedElsewhere.indexOf(id) !== -1 ? ' disabled' : '') + '>' +
+          escapeHtml(label) + '</option>';
+      }).join('');
+      return '<label class="comparison-select"><span>Property ' + (index + 1) + '</span>' +
+        '<select data-comparison-select aria-label="Property ' + (index + 1) + '">' +
+        '<option value=""' + (!selectedId ? ' selected' : '') + '>Select a property</option>' +
+        options + '</select></label>';
+    }).join('');
+  }
+  function renderComparisonTable(head, body, items) {
+    if (items.length < 2) {
+      head.innerHTML = '';
+      body.innerHTML = '<tr><td>Select at least two properties above to compare.</td></tr>';
+      return;
+    }
+    head.innerHTML = '<tr><th>Property detail</th>' + items.map(function (property) {
+      return '<th>' + escapeHtml(property.name) + '</th>';
+    }).join('') + '</tr>';
+    body.innerHTML = comparisonRows().filter(function (row) {
+      return items.some(function (property) { return String(row[1](property) || '').trim(); });
+    }).map(function (row) {
+      return '<tr><td>' + escapeHtml(row[0]) + '</td>' + items.map(function (property) {
+        return '<td>' + escapeHtml(row[1](property) || '—') + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+  }
+  function updatePropertyComparison(items) {
+    var mainHead = $('#comparisonHead');
+    var mainBody = $('#comparisonBody');
+    var extendedHead = $('#extendedComparisonHead');
+    var extendedBody = $('#extendedComparisonBody');
+    var selectedItems = comparisonSelectedIds.map(function (id) {
+      return items.filter(function (property) { return String(property.id) === id; })[0];
+    }).filter(Boolean);
+    var description = items.length === 0
+      ? 'No properties match the current Live Availability filter.'
+      : selectedItems.length < 2
+        ? 'Select at least two properties below to compare up to four listings.'
+        : 'Comparing ' + selectedItems.length + ' selected properties. Missing details appear as —.';
+    var compareButton = $('#openExtendedComparisonBtn');
+    if ($('#comparisonDescription')) $('#comparisonDescription').textContent = description;
+    if ($('#extendedComparisonDescription')) $('#extendedComparisonDescription').textContent = description;
+    if (compareButton) compareButton.disabled = selectedItems.length < 2;
+    if (mainHead && mainBody) renderComparisonTable(mainHead, mainBody, selectedItems);
+    if (extendedHead && extendedBody) renderComparisonTable(extendedHead, extendedBody, selectedItems);
+  }
+  function renderPropertyComparison(items) {
+    comparisonAvailableItems = items.slice();
+    renderComparisonSelectors(comparisonAvailableItems);
+    updatePropertyComparison(comparisonAvailableItems);
+  }
+  var comparisonSelectors = $('#comparisonSelectors');
+  if (comparisonSelectors) {
+    comparisonSelectors.addEventListener('change', function (event) {
+      if (!event.target.matches('select[data-comparison-select]')) return;
+      comparisonSelectedIds = $$('#comparisonSelectors select[data-comparison-select]')
+        .map(function (select) { return select.value; })
+        .filter(function (id) { return Boolean(id); });
+      comparisonSelectionInitialized = true;
+      var selects = $$('#comparisonSelectors select[data-comparison-select]');
+      selects.forEach(function (select) {
+        Array.prototype.forEach.call(select.options, function (option) {
+          option.disabled = Boolean(option.value && option.value !== select.value &&
+            selects.some(function (other) { return other !== select && other.value === option.value; }));
+        });
+      });
+      updatePropertyComparison(comparisonAvailableItems);
+    });
+  }
+  function renderLiveAvailability() {
+    var list = $('#liveAvailList');
+    var chips = $('#livePlaceChips');
+    if (!list) return;
+    var items = (typeof filteredProperties === 'function') ? filteredProperties() : PROPERTIES;
+    var groups = groupByPlace(items);
+    if (!items.length) {
+      list.innerHTML = '<p class="module-desc">No listings match this filter.</p>';
+      if (chips) chips.innerHTML = '';
+      renderMarketDashboard(items);
+      renderPropertyComparison(items);
+      return;
+    }
+    if (chips) {
+      chips.innerHTML = groups.map(function (g) {
+        return '<button type="button" class="live-place-chip" data-place-zoom="' + escapeHtml(g.key) + '">' +
+          '<strong>' + g.count + '</strong> available in ' + escapeHtml(g.label) + '</button>';
+      }).join('');
+    }
+    list.innerHTML = groups.map(function (g) {
+      return '<div class="live-place-block">' +
+        '<button type="button" class="live-place-head" data-place-zoom="' + escapeHtml(g.key) + '">' +
+        PIN_SVG + '<strong>' + escapeHtml(g.label) + '</strong>' +
+        '<span>' + g.count + ' flat' + (g.count === 1 ? '' : 's') + ' available</span></button>' +
+        '<div class="prop-list">' + g.items.slice(0, 4).map(propCardHtml).join('') + '</div></div>';
+    }).join('');
+    renderMarketDashboard(items);
+    renderPropertyComparison(items);
+  }
+  var lastAdminSig = '';
+  var geocodeGeneration = 0;
+  function applyAdminListings(items) {
+    var visible = (items || []).filter(function (i) {
+      return i.page === 'real-estate' && i.visible !== false;
+    });
+    var sig = visible.map(function (i) { return i.id + (i.updated_at || i.created_at || ''); }).join('|');
+    if (sig === lastAdminSig && PROPERTIES.length) return;
+    lastAdminSig = sig;
+    geocodeGeneration += 1;
+    PLACE_COORDS = {};
+    if (visible.length) {
+      PROPERTIES = visible.map(adminToProp);
+    } else {
+      PROPERTIES = DEMO_PROPERTIES.map(function (p, i) { return Object.assign({}, p, { id: i }); });
+    }
+    renderLiveAvailability();
+    renderAreaMap();
+    geocodeMissingPins();
+  }
+  function loadAdminListings() {
+    fetch('/api/admin/items?page=real-estate')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        applyAdminListings(data && Array.isArray(data.items) ? data.items : []);
+      })
+      .catch(function () { applyAdminListings([]); });
+  }
+
+  /* ── Toast ── */
+  var toastEl = $('#toast');
+  var toastTimer;
+  function showToast(msg, ok) {
+    toastEl.textContent = msg;
+    toastEl.classList.toggle('success', !!ok);
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+
+  /* ── Modals ── */
+  function openModal(id) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    var nl = document.getElementById('navLinks');
+    if (nl) nl.classList.remove('open');
+    var nb = document.getElementById('nav') || document.querySelector('.navbar');
+    if (nb) nb.classList.remove('open');
+    var firstField = m.querySelector('#cName, input:not([type="hidden"]), select, textarea');
+    if (firstField && id !== 'locationMapModal') {
+      setTimeout(function () { firstField.focus(); }, 120);
+    }
+  }
+  function closeModal(overlay) {
+    if (!overlay) return;
+    overlay.classList.remove('open');
+    if (overlay.id === 'propertyModal') {
+      overlay.querySelectorAll('video').forEach(function (v) { v.pause(); });
+      closePropLightbox();
+    }
+    if (!$$('.modal-overlay.open').length) document.body.style.overflow = '';
+  }
+
+  window.openModal = openModal;
+  window.closeModal = closeModal;
+
+  var realEstateNavContact = document.getElementById('navContactBtn');
+  if (realEstateNavContact) {
+    realEstateNavContact.addEventListener('click', function () {
+      openModal('contactModal');
+    });
+  }
+  document.querySelectorAll('.why-interactive-group').forEach(function (group) {
+    group.addEventListener('click', function (event) {
+      var selected = event.target.closest('[data-why-toggle]');
+      if (!selected || !group.contains(selected)) return;
+      var shouldExpand = selected.getAttribute('aria-expanded') !== 'true';
+      group.querySelectorAll('[data-why-toggle]').forEach(function (card) {
+        var details = card.querySelector('.why-item-more');
+        card.setAttribute('aria-expanded', 'false');
+        if (details) details.hidden = true;
+      });
+      if (shouldExpand) {
+        selected.setAttribute('aria-expanded', 'true');
+        var selectedDetails = selected.querySelector('.why-item-more');
+        if (selectedDetails) selectedDetails.hidden = false;
+      }
+    });
+  });
+  document.querySelectorAll('.nav-cta-mobile').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openModal('contactModal');
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    var lightbox = document.getElementById('propLightbox');
+    if (lightbox && lightbox.classList.contains('open')) {
+      if (e.target.id === 'propLbClose' || e.target === lightbox) {
+        closePropLightbox();
+        return;
+      }
+      if (e.target.id === 'propLbPrev') {
+        openPropLightbox(propMediaState.index - 1);
+        return;
+      }
+      if (e.target.id === 'propLbNext') {
+        openPropLightbox(propMediaState.index + 1);
+        return;
+      }
+      return;
+    }
+    var thumb = e.target.closest('[data-prop-thumb]');
+    if (thumb) {
+      e.preventDefault();
+      setPropPhoto(parseInt(thumb.getAttribute('data-prop-thumb'), 10));
+      return;
+    }
+    var nav = e.target.closest('[data-prop-nav]');
+    if (nav) {
+      e.preventDefault();
+      setPropPhoto(propMediaState.index + parseInt(nav.getAttribute('data-prop-nav'), 10));
+      return;
+    }
+    var zoom = e.target.closest('[data-prop-zoom]');
+    if (zoom) {
+      e.preventDefault();
+      openPropLightbox(parseInt(zoom.getAttribute('data-prop-zoom'), 10) || 0);
+      return;
+    }
+    var placeBtn = e.target.closest('[data-place-zoom]');
+    if (placeBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      zoomToPlace(placeBtn.getAttribute('data-place-zoom'));
+      return;
+    }
+    var mapBtn = e.target.closest('[data-map-loc]');
+    if (mapBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var lat = parseFloat(mapBtn.getAttribute('data-map-lat'));
+      var lng = parseFloat(mapBtn.getAttribute('data-map-lng'));
+      var coords = (!isNaN(lat) && !isNaN(lng)) ? { lat: lat, lng: lng } : parseLatLng(mapBtn.getAttribute('data-map-loc'));
+      openLocationMap(mapBtn.getAttribute('data-map-loc'), mapBtn.getAttribute('data-map-title'), coords);
+      return;
+    }
+    var openBtn = e.target.closest('[data-open]');
+    if (openBtn) {
+      var id = openBtn.getAttribute('data-open');
+      if (openBtn.hasAttribute('data-prop')) {
+        showProperty(parseInt(openBtn.getAttribute('data-prop'), 10));
+      }
+      if (id === 'allPropsModal') renderAllProps();
+      openModal(id);
+      return;
+    }
+    if (e.target.hasAttribute('data-close') || e.target.classList.contains('modal-overlay')) {
+      var overlay = e.target.classList.contains('modal-overlay') ? e.target : e.target.closest('.modal-overlay');
+      closeModal(overlay);
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var lightbox = document.getElementById('propLightbox');
+    if (lightbox && lightbox.classList.contains('open')) {
+      if (e.key === 'Escape') closePropLightbox();
+      if (e.key === 'ArrowLeft') openPropLightbox(propMediaState.index - 1);
+      if (e.key === 'ArrowRight') openPropLightbox(propMediaState.index + 1);
+      return;
+    }
+    if (e.key === 'Escape') {
+      $$('.modal-overlay.open').forEach(closeModal);
+    }
+  });
+
+  /* ── Nav ── */
+  var navToggle = $('#navToggle');
+  var navLinks = $('#navLinks');
+
+  /* Stay merged with the hero, and only harden once the hero is behind us. */
+  var navBar = $('.navbar');
+  var heroEl = $('.hero');
+  function syncNav() {
+    var trigger = heroEl ? heroEl.offsetHeight - navBar.offsetHeight : 12;
+    navBar.classList.toggle('scrolled', window.scrollY > trigger);
+  }
+  syncNav();
+  window.addEventListener('scroll', syncNav, { passive: true });
+  window.addEventListener('resize', syncNav);
+
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navLinks.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A' || e.target.classList.contains('nav-cta-mobile')) {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.navbar')) {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  $$('[data-scroll]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var t = $(btn.getAttribute('data-scroll'));
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* ── Chat ── */
+  function normalize(s) {
+    return (s || '').toLowerCase().replace(/₹/g, '').replace(/,/g, ' ');
+  }
+  var GUEST_CHAT_LIMIT = 2;
+  var GUEST_CHAT_KEY = 'fp_guest_chat_count';
+  var chatBox = $('#chatBox');
+  var chatInput = $('#chatInput');
+  var chatSendBtn = $('#chatSend');
+
+  function isChatSignedIn() {
+    if (window.FinPropAuth && window.FinPropAuth.getVerifiedUser) {
+      return !!window.FinPropAuth.getVerifiedUser();
+    }
+    try {
+      var user = JSON.parse(localStorage.getItem('finprop_auth_user') || 'null');
+      return !!(user && String(user.name || '').trim().length >= 2 && String(user.email || '').indexOf('@') !== -1);
+    } catch (e) {
+      return false;
+    }
+  }
+  function getGuestChatCount() {
+    try { return parseInt(sessionStorage.getItem(GUEST_CHAT_KEY) || '0', 10) || 0; } catch (e) { return 0; }
+  }
+  function setGuestChatCount(n) {
+    try { sessionStorage.setItem(GUEST_CHAT_KEY, String(n)); } catch (e) {}
+  }
+  function openChatSignup() {
+    if (!window.FinPropAuth || !window.FinPropAuth.showSignupOverlay) return;
+    if (window.FinPropAuth.saveAuthReturn) {
+      window.FinPropAuth.saveAuthReturn(document.getElementById('fpChatbot'), chatSendBtn);
+    }
+    window.FinPropAuth.showSignupOverlay();
+  }
+  function syncChatGuestLock() {
+    var locked = !isChatSignedIn() && getGuestChatCount() >= GUEST_CHAT_LIMIT;
+    if (chatInput) {
+      chatInput.disabled = locked;
+      chatInput.placeholder = locked ? 'Sign up to keep asking…' : 'Ask me anything...';
+    }
+    if (chatSendBtn) chatSendBtn.disabled = locked;
+    $$('#chatSuggestions .chat-chip').forEach(function (chip) {
+      chip.disabled = locked;
+    });
+  }
+  function addChat(text, who, html) {
+    if (!chatBox) return;
+    var div = document.createElement('div');
+    div.className = 'chat-msg ' + who;
+    var bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    if (html) bubble.innerHTML = html;
+    else bubble.textContent = text;
+    div.appendChild(bubble);
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+  function signupPromptHtml() {
+    return 'Please create an account to continue. After sign up you can ask more about flats, loans, and visits.' +
+      '<div class="chat-signup-card"><button type="button" class="chat-signup-btn">Create account</button></div>';
+  }
+  function replyTo(q) {
+    var n = normalize(q);
+    var found = CHAT_REPLIES.find(function (r) {
+      return r.keys.some(function (k) { return n.indexOf(k) !== -1; });
+    });
+    return found ? found.reply : 'I can help with buying flats, ready inventory, stamp duty, ROI, and home loans. Try: “Which flat should I buy?” or “Best area for ROI?”';
+  }
+  function sendChat(q) {
+    q = (q || '').trim();
+    if (!q) return;
+    addChat(q, 'user');
+    if (!isChatSignedIn()) {
+      var used = getGuestChatCount();
+      if (used >= GUEST_CHAT_LIMIT) {
+        addChat('', 'bot', signupPromptHtml());
+        syncChatGuestLock();
+        setTimeout(openChatSignup, 350);
+        return;
+      }
+      setGuestChatCount(used + 1);
+      setTimeout(function () {
+        addChat(replyTo(q), 'bot');
+        if (getGuestChatCount() >= GUEST_CHAT_LIMIT && !isChatSignedIn()) {
+          setTimeout(function () {
+            addChat('', 'bot', signupPromptHtml());
+            syncChatGuestLock();
+            setTimeout(openChatSignup, 400);
+          }, 700);
+        }
+      }, 350);
+      return;
+    }
+    setTimeout(function () { addChat(replyTo(q), 'bot'); }, 350);
+  }
+  addChat('Hi! You can ask 2 questions as a guest. After that, create an account to continue — or tap a suggested question.', 'bot');
+  if (!isChatSignedIn() && getGuestChatCount() >= GUEST_CHAT_LIMIT) {
+    addChat('', 'bot', signupPromptHtml());
+  }
+  if (chatBox) {
+    chatBox.addEventListener('click', function (e) {
+      var btn = e.target.closest('.chat-signup-btn');
+      if (!btn) return;
+      openChatSignup();
+    });
+  }
+  window.addEventListener('message', function (e) {
+    if (e.origin !== window.location.origin) return;
+    if (!e.data || e.data.type !== 'fp-auth-complete') return;
+    syncChatGuestLock();
+    if (isChatSignedIn()) {
+      addChat('You’re signed in. Ask as many questions as you like.', 'bot');
+    }
+  });
+  window.addEventListener('load', syncChatGuestLock);
+  syncChatGuestLock();
+  if (chatSendBtn) {
+    chatSendBtn.addEventListener('click', function () {
+      sendChat(chatInput ? chatInput.value : '');
+      if (chatInput) chatInput.value = '';
+    });
+  }
+  if (chatInput) {
+    chatInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        sendChat(chatInput.value);
+        chatInput.value = '';
+      }
+    });
+  }
+  $$('#chatSuggestions .chat-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      if (chip.disabled) {
+        openChatSignup();
+        return;
+      }
+      sendChat(chip.textContent);
+    });
+  });
+
+  var chatPanel = $('#chatPanel');
+  var chatToggle = $('#chatToggle');
+  var chatClose = $('#chatClose');
+  function setChatOpen(open) {
+    if (!chatPanel || !chatToggle) return;
+    chatPanel.hidden = !open;
+    chatToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && $('#chatInput')) setTimeout(function () { $('#chatInput').focus(); }, 80);
+  }
+  if (chatToggle) {
+    chatToggle.addEventListener('click', function () {
+      setChatOpen(chatPanel.hidden);
+    });
+  }
+  if (chatClose) {
+    chatClose.addEventListener('click', function () { setChatOpen(false); });
+  }
+
+  /* ── Property modals ── */
+  function detailBlock(title, text) {
+    if (!text) return '';
+    return '<div class="prop-detail-section"><h4>' + title + '</h4><p>' + escapeHtml(text) + '</p></div>';
+  }
+  function videoType(url) {
+    if (/\.webm(\?|#|$)/i.test(url)) return 'video/webm';
+    if (/\.(ogg|ogv)(\?|#|$)/i.test(url)) return 'video/ogg';
+    return 'video/mp4';
+  }
+  function mediaEmbed(url, title, poster) {
+    if (!url) return '';
+    var src = mediaUrl(url);
+    var yt = youtubeId(src);
+    if (yt) {
+      return '<div class="prop-video-wrap"><iframe class="prop-media-frame" src="https://www.youtube.com/embed/' + yt + '?rel=0" title="' + escapeHtml(title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+    }
+    var vim = vimeoId(src);
+    if (vim) {
+      return '<div class="prop-video-wrap"><iframe class="prop-media-frame" src="https://player.vimeo.com/video/' + vim + '" title="' + escapeHtml(title) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>';
+    }
+    var drive = drivePreview(src);
+    if (drive) {
+      return '<div class="prop-video-wrap"><iframe class="prop-media-frame" src="' + escapeHtml(drive) + '" title="' + escapeHtml(title) + '" allow="autoplay; fullscreen" allowfullscreen></iframe></div>';
+    }
+    if (isVideoUrl(src)) {
+      return '<div class="prop-video-wrap"><video class="prop-media-frame" controls playsinline preload="metadata"' +
+        (poster ? ' poster="' + escapeHtml(mediaUrl(poster)) + '"' : '') + '>' +
+        '<source src="' + escapeHtml(src) + '" type="' + videoType(src) + '">' +
+        '</video></div>' +
+        '<p><a class="btn btn-outline" href="' + escapeHtml(src) + '" target="_blank" rel="noopener">Open video in a new tab</a></p>';
+    }
+    if (/matterport|my\.matterport/i.test(src)) {
+      return '<div class="prop-video-wrap"><iframe class="prop-media-frame" src="' + escapeHtml(src) + '" title="' + escapeHtml(title) + '" allowfullscreen></iframe></div>';
+    }
+    return '<p><a class="btn btn-outline" href="' + escapeHtml(src) + '" target="_blank" rel="noopener">Open ' + escapeHtml(title) + '</a></p>';
+  }
+  function photoViewerHtml(photos, name) {
+    if (!photos.length) return '';
+    var first = photos[0];
+    return '<div class="prop-viewer" id="propViewer">' +
+      '<div class="prop-viewer-stage">' +
+        '<img id="propViewerMain" src="' + escapeHtml(first) + '" alt="' + escapeHtml(name) + '" data-prop-zoom="0">' +
+        (photos.length > 1 ? '<button type="button" class="prop-viewer-nav prev" data-prop-nav="-1" aria-label="Previous photo">‹</button>' +
+          '<button type="button" class="prop-viewer-nav next" data-prop-nav="1" aria-label="Next photo">›</button>' : '') +
+        '<span class="prop-viewer-hint">Tap to view full size</span>' +
+        '<span class="prop-viewer-count" id="propViewerCount">1 / ' + photos.length + '</span>' +
+      '</div>' +
+      (photos.length > 1
+        ? '<div class="prop-viewer-thumbs">' + photos.map(function (src, i) {
+            return '<button type="button" data-prop-thumb="' + i + '"' + (i === 0 ? ' class="active"' : '') + '>' +
+              '<img src="' + escapeHtml(src) + '" alt="Photo ' + (i + 1) + '"></button>';
+          }).join('') + '</div>'
+        : '') +
+      '</div>';
+  }
+  function setPropPhoto(index) {
+    var photos = propMediaState.photos || [];
+    if (!photos.length) return;
+    var next = (index + photos.length) % photos.length;
+    propMediaState.index = next;
+    var main = document.getElementById('propViewerMain');
+    var count = document.getElementById('propViewerCount');
+    if (main) {
+      main.src = photos[next];
+      main.setAttribute('data-prop-zoom', String(next));
+    }
+    if (count) count.textContent = (next + 1) + ' / ' + photos.length;
+    $$('#propViewer [data-prop-thumb]').forEach(function (btn) {
+      btn.classList.toggle('active', Number(btn.getAttribute('data-prop-thumb')) === next);
+    });
+  }
+  function closePropLightbox() {
+    var box = document.getElementById('propLightbox');
+    if (!box) return;
+    box.classList.remove('open');
+    var stage = document.getElementById('propLightboxStage');
+    if (stage) stage.innerHTML = '';
+  }
+  function openPropLightbox(index) {
+    var photos = propMediaState.photos || [];
+    if (!photos.length) return;
+    setPropPhoto(index);
+    var box = document.getElementById('propLightbox');
+    var stage = document.getElementById('propLightboxStage');
+    var count = document.getElementById('propLbCount');
+    if (!box || !stage) return;
+    stage.innerHTML = '<img src="' + escapeHtml(photos[propMediaState.index]) + '" alt="Property photo">';
+    if (count) count.textContent = (propMediaState.index + 1) + ' / ' + photos.length;
+    var prev = document.getElementById('propLbPrev');
+    var next = document.getElementById('propLbNext');
+    if (prev) prev.style.display = photos.length > 1 ? '' : 'none';
+    if (next) next.style.display = photos.length > 1 ? '' : 'none';
+    box.classList.add('open');
+  }
+  function renderPropertyAvailability(property) {
+    var updated = property.updated || 'Updated recently';
+    var availability = property.availableFlats == null
+      ? 'Availability has not been published yet.'
+      : availableFlatsLabel(property.availableFlats);
+    return '<div class="prop-detail-section"><h4>Live Availability</h4>' +
+      '<div class="property-availability-detail"><strong class="prop-availability-pill">' + escapeHtml(availability) +
+      '</strong><small>' + escapeHtml(updated) + '</small></div></div>';
+  }
+  function showProperty(idx) {
+    var p = PROPERTIES[idx];
+    if (!p) return;
+    var d = p.details || {};
+    $('#propModalTitle').textContent = p.name;
+    var c = coordsForProperty(p);
+    var mapSrc = (c ? (c.lat + ',' + c.lng) : (p.mapQuery || p.loc));
+    var locLine = (p.loc || mapSrc)
+      ? '<button type="button" class="prop-loc-btn" data-map-loc="' + escapeHtml(mapSrc) + '" data-map-title="' + escapeHtml(p.name) + '"' +
+        (c ? ' data-map-lat="' + c.lat + '" data-map-lng="' + c.lng + '"' : '') + '>' +
+        PIN_SVG + escapeHtml(p.loc || 'View map') + '</button>'
+      : '';
+    var mapBlock = mapSrc
+      ? '<iframe class="live-map-embed" title="Google Map of ' + escapeHtml(p.loc || p.name) + '" src="' + mapEmbedUrl(mapSrc, c) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>' +
+        '<div class="live-map-actions"><a class="btn btn-outline" href="' + mapExternalUrl(mapSrc, c) + '" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></div>'
+      : '';
+    var cover = mediaUrl(d.coverImage || p.image);
+    var gallery = uniqueMedia(parseGallery(d.gallery));
+    var photos = uniqueMedia([cover].concat(gallery)).filter(function (src) {
+      return src && !isVideoUrl(src) && !/HS-00\d\.png$/i.test(src);
+    });
+    if (!photos.length && cover && !isVideoUrl(cover)) photos = [cover];
+    var viewerPhotos = photos.slice();
+    var floorSrc = mediaUrl(d.floorPlan);
+    if (floorSrc && !/\.pdf(\?|#|$)/i.test(floorSrc) && photos.indexOf(floorSrc) === -1) {
+      photos = photos.concat([floorSrc]);
+    }
+    propMediaState.photos = photos;
+    propMediaState.index = 0;
+    var amenities = Array.isArray(d.amenities) ? d.amenities : [];
+    var addressBits = [d.projectName, d.address, d.locality, d.city, d.state, d.pincode, d.landmark].filter(Boolean).join(', ');
+    var videoSrc = mediaUrl(d.video);
+    var tourSrc = mediaUrl(d.virtualTour);
+    $('#propModalBody').innerHTML =
+      photoViewerHtml(viewerPhotos, p.name) +
+      '<p><strong style="color:var(--accent-dark)">' + escapeHtml(p.type) + '</strong>' +
+      (d.purpose ? ' · ' + escapeHtml(d.purpose) : '') +
+      (p.loc ? ' in ' : '') + locLine + '</p>' +
+      '<p style="font-size:1.3rem;font-weight:800;color:var(--accent)">' + escapeHtml(p.priceLabel) +
+      (d.priceNote ? ' · ' + escapeHtml(d.priceNote) : '') +
+      (p.area ? ' · ' + escapeHtml(p.area) : '') + '</p>' +
+      detailBlock('Why buy this property', d.whyBuy || p.desc) +
+      detailBlock('Nearby facilities', d.nearbyFacilities) +
+      detailBlock('Special features', d.specialFeatures) +
+      detailBlock('View / facing', d.facing) +
+      detailBlock('Investment potential', d.investmentPotential) +
+      detailBlock('Investment score', p.investmentScore == null ? '' : p.investmentScore + '/100 (admin-reviewed)') +
+      detailBlock('Location', addressBits) +
+      (d.bhk || d.carpetArea || d.builtUpArea || d.plotArea || d.floorNumber || d.propertyAge || d.furnishing
+        ? '<div class="prop-detail-section"><h4>Specifications</h4><p>' +
+          [
+            d.bhk,
+            d.carpetArea ? ('Carpet: ' + d.carpetArea) : '',
+            d.builtUpArea ? ('Built-up: ' + d.builtUpArea) : '',
+            d.plotArea ? ('Plot: ' + d.plotArea) : '',
+            d.floorNumber ? ('Floor: ' + d.floorNumber) : '',
+            d.propertyAge ? ('Age: ' + d.propertyAge) : '',
+            d.furnishing
+          ].filter(Boolean).map(escapeHtml).join(' · ') + '</p></div>'
+        : (p.specs ? '<p>' + escapeHtml(p.specs) + '</p>' : '')) +
+      (amenities.length
+        ? '<div class="prop-detail-section"><h4>Amenities</h4><div class="prop-amenity-list">' +
+          amenities.map(function (a) { return '<span>' + escapeHtml(a) + '</span>'; }).join('') +
+          '</div></div>'
+        : '') +
+      (videoSrc ? '<div class="prop-detail-section"><h4>Property video</h4>' + mediaEmbed(videoSrc, 'Property video', cover) + '</div>' : '') +
+      (tourSrc && tourSrc !== videoSrc ? '<div class="prop-detail-section"><h4>Virtual tour</h4>' + mediaEmbed(tourSrc, 'Virtual tour', cover) + '</div>' : '') +
+      (floorSrc
+        ? '<div class="prop-detail-section"><h4>Floor plan</h4>' +
+          (/\.pdf(\?|#|$)/i.test(floorSrc)
+            ? '<p><a class="btn btn-outline" href="' + escapeHtml(floorSrc) + '" target="_blank" rel="noopener">Open floor plan</a></p>'
+            : '<img class="prop-floorplan" src="' + escapeHtml(floorSrc) + '" alt="Floor plan" data-prop-zoom="' + photos.indexOf(floorSrc) + '">') +
+          '</div>'
+        : '') +
+      (p.isAdmin ? renderPropertyAvailability(p) : '') +
+      '<p><span class="units-left">' + escapeHtml(String(p.status || (p.units + ' unit(s) left'))) + '</span>' +
+      (p.isAdmin
+        ? (p.investmentScore == null ? '' : ' · Investment score: ' + escapeHtml(String(p.investmentScore)) + '/100')
+        : (p.roi ? ' · ROI outlook: ' + escapeHtml(p.roi) : '')) + '</p>' +
+      mapBlock +
+      '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem">' +
+      '<button class="btn btn-primary" type="button" data-close data-open="visitModal">Book Visit</button>' +
+      '<button class="btn btn-outline" type="button" data-close data-open="contactModal">Enquire</button></div>';
+  }
+  function renderAllProps() {
+    $('#allPropsBody').innerHTML = '<div class="prop-list">' + PROPERTIES.map(propCardHtml).join('') +
+      '</div><button class="btn btn-primary btn-block" type="button" data-close data-open="contactModal" style="margin-top:1rem">Talk to Sales</button>';
+  }
+
+  /* ── Calendar ── */
+  var nowCal = new Date();
+  var calYear = nowCal.getFullYear();
+  var calMonth = nowCal.getMonth();
+  var selectedDate = null;
+  var selectedTime = null;
+  var MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+  function toDateKey(y, m, d) {
+    return y + '-' + pad2(m + 1) + '-' + pad2(d);
+  }
+  function parseDateKey(key) {
+    if (!key) return null;
+    var p = String(key).split('-');
+    if (p.length < 3) return null;
+    var dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return isNaN(dt.getTime()) ? null : dt;
+  }
+  function formatVisitParts(dateKey, timeStr) {
+    var dt = parseDateKey(dateKey);
+    if (!dt) return null;
+    return {
+      day: DAY_NAMES[dt.getDay()],
+      dateNum: pad2(dt.getDate()),
+      month: MONTH_NAMES[dt.getMonth()],
+      year: String(dt.getFullYear()),
+      iso: toDateKey(dt.getFullYear(), dt.getMonth(), dt.getDate()),
+      time: timeStr || ''
+    };
+  }
+  function formatVisitLabel(dateKey, timeStr) {
+    var p = formatVisitParts(dateKey, timeStr);
+    if (!p) return '';
+    var label = p.day + ', ' + p.dateNum + ' ' + p.month + ' ' + p.year;
+    return p.time ? (label + ' at ' + p.time) : label;
+  }
+  function updateVisitPicked() {
+    var dayEl = $('#visitPickedDay');
+    var dateEl = $('#visitPickedDate');
+    var timeEl = $('#visitPickedTime');
+    if (!dayEl || !dateEl || !timeEl) return;
+    var p = formatVisitParts(selectedDate, selectedTime);
+    if (!p) {
+      dayEl.textContent = 'Select a date';
+      dateEl.textContent = MONTH_NAMES[calMonth] + ' ' + calYear;
+      timeEl.textContent = selectedTime ? selectedTime : 'Then choose a time';
+      return;
+    }
+    dayEl.textContent = p.day;
+    dateEl.textContent = p.dateNum + ' ' + p.month + ' ' + p.year;
+    timeEl.textContent = p.time ? p.time : 'Then choose a time';
+  }
+  function syncVisitModalFields() {
+    var vDate = $('#vDate');
+    var vTime = $('#vTime');
+    var p = formatVisitParts(selectedDate, selectedTime);
+    if (vDate && p) vDate.value = p.iso;
+    if (vTime && selectedTime) vTime.value = selectedTime;
+  }
+
+  function renderCalendar() {
+    var label = $('#calMonthLabel');
+    var grid = $('#calendar');
+    label.textContent = MONTH_NAMES[calMonth] + ' ' + calYear;
+    var first = new Date(calYear, calMonth, 1).getDay();
+    var days = new Date(calYear, calMonth + 1, 0).getDate();
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var todayKey = toDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+    var html = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(function (d) {
+      return '<div class="cal-dow">' + d + '</div>';
+    }).join('');
+    for (var i = 0; i < first; i++) html += '<div class="cal-date empty"></div>';
+    for (var d = 1; d <= days; d++) {
+      var dateObj = new Date(calYear, calMonth, d);
+      dateObj.setHours(0, 0, 0, 0);
+      var disabled = dateObj < today;
+      var key = toDateKey(calYear, calMonth, d);
+      var cls = 'cal-date';
+      if (disabled) cls += ' disabled';
+      if (key === todayKey) cls += ' today';
+      if (selectedDate === key) cls += ' selected';
+      html += '<button type="button" class="' + cls + '" data-date="' + key + '"' + (disabled ? ' disabled' : '') + '>' + d + '</button>';
+    }
+    grid.innerHTML = html;
+    $$('.cal-date:not(.empty):not(.disabled)', grid).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectedDate = btn.getAttribute('data-date');
+        renderCalendar();
+        updateVisitPicked();
+        syncVisitModalFields();
+      });
+    });
+    updateVisitPicked();
+  }
+  $('#calPrev').addEventListener('click', function () {
+    var floor = new Date();
+    if (calYear < floor.getFullYear() || (calYear === floor.getFullYear() && calMonth <= floor.getMonth())) {
+      return;
+    }
+    calMonth--;
+    if (calMonth < 0) { calMonth = 11; calYear--; }
+    renderCalendar();
+  });
+  $('#calNext').addEventListener('click', function () {
+    calMonth++;
+    if (calMonth > 11) { calMonth = 0; calYear++; }
+    renderCalendar();
+  });
+  selectedDate = toDateKey(nowCal.getFullYear(), nowCal.getMonth(), nowCal.getDate());
+  renderCalendar();
+  updateVisitPicked();
+
+  $$('#timeSlots .time-slot').forEach(function (slot) {
+    slot.addEventListener('click', function () {
+      $$('#timeSlots .time-slot').forEach(function (s) { s.classList.remove('selected'); });
+      slot.classList.add('selected');
+      selectedTime = slot.textContent.replace(/^\s+|\s+$/g, '');
+      updateVisitPicked();
+      syncVisitModalFields();
+    });
+  });
+
+  $('#bookVisitBtn').addEventListener('click', function () {
+    var conf = $('#visitConfirm');
+    if (!selectedDate || !selectedTime) {
+      conf.classList.add('show');
+      conf.style.background = '#fff5f5';
+      conf.style.borderColor = '#feb2b2';
+      conf.style.color = '#c53030';
+      conf.textContent = 'Please select a date and a time slot first.';
+      return;
+    }
+    var label = formatVisitLabel(selectedDate, selectedTime);
+    conf.style.background = '';
+    conf.style.borderColor = '';
+    conf.style.color = '';
+    conf.textContent = 'Selected visit: ' + label + '. Confirm your details to finish booking.';
+    conf.classList.add('show');
+    syncVisitModalFields();
+    openModal('visitModal');
+  });
+
+  /* ── Google Maps pinpoints ── */
+  var areaMap = null;
+  var areaMarkers = [];
+  var areaFilter = 'all';
+  var geocodeQueueBusy = false;
+  var geocodeQueuePending = false;
+
+  function matchesAreaFilter(p, f) {
+    if (!f || f === 'all') return true;
+    var hay = ((p.type || '') + ' ' + (p.tags || []).join(' ') + ' ' + (p.status || '')).toLowerCase();
+    if (f === '2bhk') return /2\s*bhk/.test(hay);
+    if (f === '3bhk') return /3\s*bhk/.test(hay);
+    if (f === 'ready') return p.ready || /ready/.test(hay);
+    return true;
+  }
+  function pinIcon(count, ready) {
+    var n = Math.max(1, count || 1);
+    var busy = n >= 5;
+    var size = busy ? 44 : 34;
+    return window.L.divIcon({
+      className: 'fp-map-pin is-cluster' + (ready ? ' is-ready' : '') + (busy ? ' is-busy' : ''),
+      html: '<span><b>' + n + '</b></span>',
+      iconSize: [size, size],
+      iconAnchor: [size / 2, size - 2],
+      popupAnchor: [0, -(size - 8)]
+    });
+  }
+  function filteredProperties() {
+    return PROPERTIES.filter(function (p) { return matchesAreaFilter(p, areaFilter); });
+  }
+  function renderPinList(groups) {
+    var box = $('#mapPinList');
+    if (!box) return;
+    if (!groups.length) {
+      box.innerHTML = '<p class="module-desc">No listings match this filter.</p>';
+      return;
+    }
+    box.innerHTML = groups.map(function (g) {
+      var c = g.coords;
+      return '<button type="button" class="map-pin-item" data-place-zoom="' + escapeHtml(g.key) + '"' +
+        (c ? ' data-map-lat="' + c.lat + '" data-map-lng="' + c.lng + '"' : '') +
+        ' data-map-loc="' + escapeHtml(c ? (c.lat + ',' + c.lng) : g.label) + '"' +
+        ' data-map-title="' + escapeHtml(g.label) + '">' +
+        '<span><strong>' + escapeHtml(g.label) + '</strong><span>' + g.count + ' flat' + (g.count === 1 ? '' : 's') + ' available here</span></span>' +
+        PIN_SVG + '</button>';
+    }).join('');
+  }
+  function ensureAreaMap() {
+    var canvas = $('#areaMapCanvas');
+    if (!canvas || !window.L) return null;
+    if (areaMap) return areaMap;
+    areaMap = window.L.map(canvas, { scrollWheelZoom: false, zoomControl: true }).setView([18.52, 73.85], 11);
+    window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(areaMap);
+    return areaMap;
+  }
+  function clearAreaMarkers() {
+    areaMarkers.forEach(function (m) {
+      if (areaMap) areaMap.removeLayer(m);
+    });
+    areaMarkers = [];
+  }
+  var placeGroups = [];
+  function zoomToPlace(key) {
+    var g = placeGroups.filter(function (x) { return x.key === key; })[0];
+    if (!g || !g.coords || !areaMap) return;
+    areaMap.setView([g.coords.lat, g.coords.lng], g.count > 3 ? 13 : 15);
+    areaMarkers.forEach(function (m) {
+      if (m._placeKey === key && m.openPopup) m.openPopup();
+    });
+    $$('.live-place-chip').forEach(function (chip) {
+      chip.classList.toggle('is-on', chip.getAttribute('data-place-zoom') === key);
+    });
+  }
+  function renderAreaMap() {
+    var list = filteredProperties();
+    var groups = spreadGroupPins(groupByPlace(list));
+    placeGroups = groups;
+    renderPinList(groups);
+    var map = ensureAreaMap();
+    var googleLink = $('#areaMapGoogleLink');
+    if (googleLink && groups[0]) {
+      googleLink.href = mapExternalUrl(groups[0].label + ', ' + groups[0].city, groups[0].coords);
+    }
+    if (!map) {
+      var wrap = $('#mapWrap');
+      if (wrap) {
+        var seed = groups[0];
+        var fallbackFrame = wrap.querySelector('iframe');
+        if (!fallbackFrame) {
+          wrap.innerHTML = '<iframe class="area-map-frame" title="Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+          fallbackFrame = wrap.querySelector('iframe');
+        }
+        if (fallbackFrame) {
+          fallbackFrame.title = 'Google Map of ' + (seed ? seed.label : 'Pune');
+          fallbackFrame.src = mapEmbedUrl(seed ? (seed.label + ', ' + seed.city) : 'Pune', seed && seed.coords);
+        }
+      }
+      renderLiveAvailability();
+      return;
+    }
+    clearAreaMarkers();
+    var bounds = [];
+    groups.forEach(function (g) {
+      var c = g.coords;
+      if (!c) return;
+      var ready = g.items.some(function (p) { return p.ready; });
+      var marker = window.L.marker([c.lat, c.lng], { icon: pinIcon(g.count, ready), title: g.label + ' · ' + g.count + ' available' });
+      marker._placeKey = g.key;
+      marker.bindPopup(
+        '<strong>' + escapeHtml(g.label) + '</strong><br>' +
+        g.count + ' flat' + (g.count === 1 ? '' : 's') + ' available in this area' +
+        '<ul class="place-pop-list">' +
+        g.items.slice(0, 6).map(function (p) {
+          return '<li><button type="button" data-open="propertyModal" data-prop="' + p.id + '"><strong>' +
+            escapeHtml(p.name) + '</strong><em>' + escapeHtml(p.priceLabel || '') +
+            (p.area ? ' · ' + escapeHtml(p.area) : '') + '</em></button></li>';
+        }).join('') + '</ul>' +
+        '<button type="button" class="chat-signup-btn" data-map-loc="' + escapeHtml(c.lat + ',' + c.lng) +
+        '" data-map-lat="' + c.lat + '" data-map-lng="' + c.lng +
+        '" data-map-title="' + escapeHtml(g.label) + '">Open ' + escapeHtml(g.label) + ' in Google Maps</button>'
+      );
+      marker.on('click', function () {
+        if (googleLink) googleLink.href = mapExternalUrl(g.label + ', ' + g.city, c);
+      });
+      marker.addTo(map);
+      areaMarkers.push(marker);
+      bounds.push([c.lat, c.lng]);
+    });
+    if (bounds.length === 1) {
+      map.setView(bounds[0], 14);
+    } else if (bounds.length > 1) {
+      map.fitBounds(bounds, { padding: [36, 36], maxZoom: 13 });
+    } else {
+      map.setView([18.5204, 73.8567], 11);
+    }
+    setTimeout(function () { map.invalidateSize(); }, 80);
+    renderLiveAvailability();
+  }
+  function geocodeMissingPins() {
+    if (geocodeQueueBusy) {
+      geocodeQueuePending = true;
+      return;
+    }
+    var groups = groupByPlace(PROPERTIES).filter(function (g) { return !g.coords; });
+    if (!groups.length) {
+      renderAreaMap();
+      return;
+    }
+    var generation = geocodeGeneration;
+    geocodeQueueBusy = true;
+    var i = 0;
+    function next() {
+      if (i >= groups.length) {
+        geocodeQueueBusy = false;
+        renderAreaMap();
+        if (geocodeQueuePending) {
+          geocodeQueuePending = false;
+          geocodeMissingPins();
+        }
+        return;
+      }
+      var g = groups[i++];
+      var firstDetails = g.items[0] && g.items[0].details || {};
+      var q = [
+        firstDetails.projectName,
+        firstDetails.address,
+        firstDetails.locality || g.label,
+        firstDetails.landmark,
+        firstDetails.city || g.city,
+        firstDetails.state,
+        firstDetails.pincode,
+        'India'
+      ].filter(Boolean).join(', ');
+      fetch('/api/geocode?q=' + encodeURIComponent(q))
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (generation === geocodeGeneration && data && data.success && data.lat && data.lng) {
+            var c = { lat: data.lat, lng: data.lng };
+            PLACE_COORDS[g.key] = c;
+            g.items.forEach(function (p) {
+              if (typeof p.lat !== 'number' || typeof p.lng !== 'number') {
+                p.lat = c.lat;
+                p.lng = c.lng;
+              }
+            });
+          }
+        })
+        .catch(function () {})
+        .then(function () { setTimeout(next, 250); });
+    }
+    next();
+  }
+
+  $$('#areaMap .map-filters .tag').forEach(function (tag) {
+    tag.addEventListener('click', function () {
+      $$('#areaMap .map-filters .tag').forEach(function (t) { t.classList.remove('active'); });
+      tag.classList.add('active');
+      areaFilter = tag.getAttribute('data-filter') || 'all';
+      renderAreaMap();
+    });
+  });
+
+  /* ── Forms ── */
+  $('#contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = ($('#cName') && $('#cName').value) || 'Valued Client';
+    var email = ($('#cEmail') && $('#cEmail').value) || '';
+    var phone = ($('#cPhone') && $('#cPhone').value) || '';
+    var msg = ($('#cMsg') && $('#cMsg').value) || '';
+
+    if (window.FinPropAuth) {
+      window.FinPropAuth.showEmailNotification({
+        to: email,
+        name: name,
+        phone: phone,
+        subject: 'Real Estate Advisory Consultation Confirmed',
+        service: 'Real Estate Portfolio & Property Advisory',
+        slot: 'Within 24 Hours',
+        message: msg || 'Thank you for reaching out to FinProp Real Estate. A property investment specialist has been assigned to your requirement.',
+        type: 'contact'
+      });
+    }
+
+    closeModal($('#contactModal'));
+    showToast('Thanks! We\'ll get in touch shortly.', true);
+    e.target.reset();
+  });
+
+  $('#visitForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = ($('#vName') && $('#vName').value) || 'Valued Client';
+    var email = ($('#vEmail') && $('#vEmail').value) || '';
+    var phone = ($('#vPhone') && $('#vPhone').value) || '';
+    var project = ($('#vProject') && $('#vProject').value) || 'Selected Property';
+    var date = ($('#vDate') && $('#vDate').value) || 'Upcoming';
+    var time = ($('#vTime') && $('#vTime').value) || '10:00 AM';
+
+    if (window.FinPropAuth) {
+      window.FinPropAuth.showEmailNotification({
+        to: email,
+        name: name,
+        phone: phone,
+        subject: 'Site Visit Confirmed: ' + project,
+        service: 'On-Site Walkthrough — ' + project,
+        slot: date + ' at ' + time,
+        message: 'Your private site walkthrough has been scheduled for ' + project + ' on ' + date + ' at ' + time + '. Our relationship manager will meet you at the project reception.',
+        type: 'schedule'
+      });
+    }
+
+    closeModal($('#visitModal'));
+    showToast('Visit request submitted. Confirmation coming soon.', true);
+    e.target.reset();
+  });
+
+  /* Default date min for visit form */
+  var vDate = $('#vDate');
+  if (vDate) {
+    var now = new Date();
+    var iso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    vDate.setAttribute('min', iso);
+    vDate.value = iso;
+  }
+
+  renderLiveAvailability();
+  renderAreaMap();
+  loadAdminListings();
+  setInterval(function () {
+    loadAdminListings();
+  }, 20000);
+})();
+</script>
+<script src="auth-sync.js?v=4.14"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Console &bull; FinProp Management Pvt. Ltd.</title>
+  <script src="session.js?v=7"></script>
+  <script>
+    (function () {
+      var api = window.FinPropAdminSession;
+      var session = api && api.load && api.load();
+      if (session && session.email && session.role) {
+        window.location.replace('/admin/dashboard.html');
+        return;
+      }
+      window.location.replace('/admin-portal/');
+    })();
+  </script>
+</head>
+<body>
+  <p>Opening the executive console…</p>
+</body>
+</html>

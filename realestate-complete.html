@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Estate – Find Your Perfect Property</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;overflow-x:hidden;}
+body{background:#f9f6f2;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  color:#1a1a1a;font-size:14px;}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:#fff;height:60px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 2rem;
+  border-bottom:1px solid #e8dfd0;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.logo img{height:40px;width:auto;}
+.logo-text{font-size:1.1rem;font-weight:800;color:#6b4423;}
+.nav-ul{display:flex;gap:1.8rem;list-style:none;align-items:center;}
+.nav-ul a{color:#4a3621;text-decoration:none;font-size:.88rem;font-weight:500;
+  transition:color .2s;}
+.nav-ul a:hover,.nav-ul a.active{color:#8b4513;}
+.nav-cta{background:#6b4423;color:#fff;border:none;padding:.5rem 1.2rem;
+  border-radius:5px;font-size:.85rem;font-weight:700;cursor:pointer;
+  transition:all .2s;}
+.nav-cta:hover{background:#8b4513;}
+
+/* ── HERO ── */
+.hero{margin-top:60px;min-height:140px;display:flex;align-items:center;
+  background:linear-gradient(to right,#faf7f3 0%,#faf7f3 48%,transparent 75%),
+             url('real estate.png') right center/52% no-repeat;
+  background-color:#faf7f3;padding:1.8rem 2rem;}
+.hero-content{max-width:540px;}
+.hero h1{font-size:2rem;font-weight:900;color:#2a1f14;line-height:1.15;
+  margin-bottom:.4rem;}
+.hero h1 span{color:#8b4513;}
+.hero-sub{font-size:.95rem;color:#4a3621;margin-bottom:.55rem;}
+.hero-sub span{color:#d2691e;}
+.hero-desc{font-size:.82rem;color:#6a5a4a;line-height:1.5;margin-bottom:1rem;}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;}
+.hero-btn{padding:.5rem 1rem;background:#fff;border:1px solid #d4c5b0;
+  border-radius:5px;font-size:.8rem;font-weight:600;cursor:pointer;
+  transition:all .2s;display:inline-flex;align-items:center;gap:.4rem;}
+.hero-btn:hover{border-color:#8b4513;background:#fffbf5;}
+.hero-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;
+  stroke-width:2;stroke-linecap:round;}
+
+/* ── STATS BAR ── */
+.stats-bar{background:#fff;border-bottom:1px solid #e8dfd0;padding:.8rem 2rem;
+  display:flex;justify-content:center;gap:3rem;}
+.stat-item{display:flex;align-items:center;gap:.5rem;}
+.stat-icon{width:32px;height:32px;display:flex;align-items:center;
+  justify-content:center;}
+.stat-icon svg{width:20px;height:20px;stroke:#8b4513;fill:none;
+  stroke-width:2;}
+.stat-text{display:flex;flex-direction:column;}
+.stat-num{font-size:1.1rem;font-weight:800;color:#2a1f14;}
+.stat-label{font-size:.72rem;color:#8a7a6a;}
+
+/* ── MODULES GRID ── */
+.modules{padding:2rem;background:#f9f6f2;}
+.modules-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  max-width:1400px;margin:0 auto;}
+
+/* ── MODULE CARD STYLES ── */
+.module{background:#fff;border:1px solid #e8dfd0;border-radius:8px;
+  padding:1.2rem;position:relative;}
+.module-header{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;}
+.module-num{width:24px;height:24px;background:#6b4423;color:#fff;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:800;}
+.module-title{font-size:.9rem;font-weight:800;color:#2a1f14;}
+.module-desc{font-size:.75rem;color:#8a7a6a;margin-bottom:1rem;line-height:1.4;}
+
+/* AI Recommendation Module */
+.rec-input{width:100%;padding:.5rem;border:1px solid #d4c5b0;border-radius:4px;
+  font-size:.8rem;margin-bottom:.5rem;}
+.rec-btn{width:100%;padding:.5rem;background:#6b4423;color:#fff;border:none;
+  border-radius:4px;font-size:.8rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:.3rem;}
+.rec-btn svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.5;}
+.rec-searches{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem;}
+.rec-tag{padding:.3rem .6rem;background:#f5ede2;border:1px solid #d4c5b0;
+  border-radius:12px;font-size:.7rem;color:#6a5a4a;cursor:pointer;}
+.rec-tag:hover{background:#ede5d8;}
+
+/* Comparison Table */
+.comp-table{width:100%;font-size:.72rem;border-collapse:collapse;}
+.comp-table th{background:#f5ede2;padding:.4rem;text-align:left;
+  font-weight:700;color:#4a3621;border-bottom:1px solid #d4c5b0;}
+.comp-table td{padding:.4rem;border-bottom:1px solid #ede5d8;}
+.comp-table tr:hover{background:#fafaf8;}
+.stars{color:#ffa500;}
+.compare-btn{width:100%;margin-top:.7rem;padding:.45rem;background:#fff;
+  border:1px solid:#6b4423;color:#6b4423;border-radius:4px;font-size:.75rem;
+  font-weight:700;cursor:pointer;}
+.compare-btn:hover{background:#6b4423;color:#fff;}
+
+/* Investment Score */
+.score-display{text-align:center;margin:1rem 0;}
+.score-value{font-size:2.5rem;font-weight:900;color:#228b22;}
+.score-label{font-size:.7rem;color:#8a7a6a;}
+.score-factors{margin-top:1rem;}
+.score-item{display:flex;justify-content:space-between;align-items:center;
+  padding:.4rem 0;font-size:.75rem;}
+.score-bar{flex:1;height:6px;background:#f0e5d5;border-radius:3px;
+  margin:0 .5rem;position:relative;overflow:hidden;}
+.score-fill{position:absolute;left:0;top:0;height:100%;background:#228b22;
+  border-radius:3px;}
+.view-full{display:inline-flex;align-items:center;gap:.3rem;color:#8b4513;
+  font-size:.75rem;font-weight:700;text-decoration:none;margin-top:.7rem;}
+.view-full svg{width:12px;height:12px;stroke:currentColor;fill:none;
+  stroke-width:2.5;}
+
+/* AI Chat */
+.chat-messages{height:140px;overflow-y:auto;background:#fafaf8;border:1px solid #ede5d8;
+  border-radius:4px;padding:.6rem;margin-bottom:.6rem;font-size:.75rem;}
+.chat-msg{margin-bottom:.6rem;display:flex;gap:.4rem;}
+.chat-q{color:#4a3621;font-weight:600;}
+.chat-a{color:#6a5a4a;line-height:1.5;}
+.chat-input-wrap{display:flex;gap:.4rem;}
+.chat-input{flex:1;padding:.45rem;border:1px solid #d4c5b0;border-radius:4px;
+  font-size:.8rem;}
+.chat-send{padding:.45rem .8rem;background:#6b4423;color:#fff;border:none;
+  border-radius:4px;cursor:pointer;}
+
+/* Live Availability */
+.prop-card{display:flex;gap:.6rem;padding:.6rem;background:#fafaf8;
+  border:1px solid #ede5d8;border-radius:4px;margin-bottom:.5rem;cursor:pointer;}
+.prop-card:hover{border-color:#8b4513;background:#fff;}
+.prop-img{width:70px;height:60px;object-fit:cover;border-radius:4px;}
+.prop-info{flex:1;}
+.prop-name{font-size:.8rem;font-weight:700;color:#2a1f14;margin-bottom:.2rem;}
+.prop-loc{font-size:.7rem;color:#8a7a6a;margin-bottom:.2rem;}
+.prop-price{font-size:.85rem;font-weight:800;color:#8b4513;}
+.prop-meta{font-size:.68rem;color:#9a8a7a;margin-top:.2rem;}
+.live-badge{position:absolute;top:.8rem;right:.8rem;background:#ff4444;
+  color:#fff;padding:.2rem .5rem;border-radius:10px;font-size:.65rem;
+  font-weight:700;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.view-all{width:100%;padding:.45rem;background:#fff;border:1px solid #8b4513;
+  color:#8b4513;border-radius:4px;font-size:.75rem;font-weight:700;
+  cursor:pointer;margin-top:.5rem;}
+
+/* Visit Scheduler */
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;
+  margin-bottom:.8rem;}
+.cal-day{text-align:center;font-size:.7rem;color:#8a7a6a;padding:.3rem;
+  font-weight:700;}
+.cal-date{text-align:center;font-size:.75rem;padding:.4rem;background:#fafaf8;
+  border:1px solid #ede5d8;border-radius:4px;cursor:pointer;}
+.cal-date:hover{background:#fff;border-color:#8b4513;}
+.cal-date.selected{background:#6b4423;color:#fff;border-color:#6b4423;}
+.time-slots{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem;
+  margin-bottom:.7rem;}
+.time-slot{padding:.4rem;text-align:center;font-size:.75rem;background:#fafaf8;
+  border:1px solid #ede5d8;border-radius:4px;cursor:pointer;}
+.time-slot:hover{background:#fff;border-color:#8b4513;}
+.book-btn{width:100%;padding:.5rem;background:#6b4423;color:#fff;border:none;
+  border-radius:4px;font-size:.8rem;font-weight:700;cursor:pointer;}
+
+/* Locality Insights */
+.locality-list{list-style:none;}
+.locality-item{display:flex;align-items:center;gap:.6rem;padding:.5rem 0;
+  border-bottom:1px solid #ede5d8;font-size:.75rem;}
+.locality-item:last-child{border-bottom:none;}
+.locality-icon{width:28px;height:28px;display:flex;align-items:center;
+  justify-content:center;background:#f5ede2;border-radius:50%;}
+.locality-icon svg{width:14px;height:14px;stroke:#8b4513;fill:none;stroke-width:2;}
+.locality-info{flex:1;}
+.locality-name{font-weight:700;color:#2a1f14;}
+.locality-dist{font-size:.7rem;color:#8a7a6a;}
+.locality-rating{color:#ffa500;font-size:.7rem;font-weight:700;}
+.explore-btn{width:100%;padding:.45rem;background:#fff;border:1px solid #8b4513;
+  color:#8b4513;border-radius:4px;font-size:.75rem;font-weight:700;
+  cursor:pointer;margin-top:.7rem;}
+
+/* Interior Designer */
+.designer-img{width:100%;height:140px;object-fit:cover;border-radius:6px;
+  margin-bottom:.8rem;}
+.style-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;
+  margin-bottom:.8rem;}
+.style-option{padding:.45rem;text-align:center;font-size:.72rem;background:#fafaf8;
+  border:1px solid #ede5d8;border-radius:4px;cursor:pointer;font-weight:600;}
+.style-option:hover,.style-option.selected{background:#6b4423;color:#fff;
+  border-color:#6b4423;}
+.view-style-btn{width:100%;padding:.5rem;background:#6b4423;color:#fff;
+  border:none;border-radius:4px;font-size:.8rem;font-weight:700;cursor:pointer;}
+
+/* Price Predictor */
+.price-chart{height:120px;background:#fafaf8;border:1px solid #ede5d8;
+  border-radius:4px;margin-bottom:.8rem;position:relative;padding:1rem;}
+.chart-line{position:absolute;bottom:1rem;left:1rem;right:1rem;height:80px;
+  background:linear-gradient(to top,rgba(34,139,34,0.1),transparent);
+  border-left:2px solid #228b22;border-bottom:2px solid #ddd;}
+.price-info{display:flex;justify-content:space-between;margin-bottom:.5rem;}
+.price-current,.price-predicted{text-align:center;}
+.price-amt{font-size:1rem;font-weight:800;color:#2a1f14;}
+.price-lbl{font-size:.7rem;color:#8a7a6a;}
+.price-change{text-align:center;padding:.5rem;background:#e8f5e9;
+  border-radius:4px;margin-bottom:.5rem;}
+.price-pct{font-size:1.2rem;font-weight:900;color:#228b22;}
+.see-trend{width:100%;padding:.45rem;background:#fff;border:1px solid #8b4513;
+  color:#8b4513;border-radius:4px;font-size:.75rem;font-weight:700;cursor:pointer;}
+
+/* Area Map */
+.map-container{height:160px;background:#f0f0f0;border-radius:6px;
+  margin-bottom:.8rem;position:relative;overflow:hidden;}
+.map-placeholder{width:100%;height:100%;border:0;}
+.map-filters{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.6rem;}
+.map-filter{padding:.3rem .6rem;background:#f5ede2;border:1px solid #d4c5b0;
+  border-radius:12px;font-size:.7rem;cursor:pointer;}
+.map-filter.active{background:#6b4423;color:#fff;border-color:#6b4423;}
+.explore-map-btn{width:100%;padding:.45rem;background:#6b4423;color:#fff;
+  border:none;border-radius:4px;font-size:.8rem;font-weight:700;cursor:pointer;}
+
+/* Market Dashboard */
+.market-stats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;
+  margin-bottom:.8rem;}
+.market-stat{text-align:center;padding:.6rem;background:#fafaf8;
+  border:1px solid #ede5d8;border-radius:4px;}
+.market-value{font-size:1.3rem;font-weight:900;color:#8b4513;}
+.market-label{font-size:.7rem;color:#8a7a6a;margin-bottom:.2rem;}
+.market-trend{font-size:.7rem;font-weight:700;}
+.trend-up{color:#228b22;}
+.trend-down{color:#ff4444;}
+.market-list{list-style:none;font-size:.75rem;}
+.market-item{display:flex;justify-content:space-between;padding:.4rem 0;
+  border-bottom:1px solid #ede5d8;}
+.market-item:last-child{border-bottom:none;}
+
+/* Grid Layouts */
+.module.span-2{grid-column:span 2;}
+.module.large{min-height:280px;}
+
+/* Responsive */
+@media(max-width:1200px){.modules-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:900px){.modules-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){
+  .modules-grid{grid-template-columns:1fr;}
+  .module.span-2{grid-column:span 1;}
+  .stats-bar{flex-direction:column;gap:1rem;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="#" class="logo">
+    <img src="Aryan logo.png" alt="FinProp">
+    <span class="logo-text">FinProp</span>
+  </a>
+  <ul class="nav-ul">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">Finance</a></li>
+    <li><a href="#" class="active">Real Estate</a></li>
+    <li><a href="#">Projects</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">Contact Us</a></li>
+  </ul>
+  <button class="nav-cta">Get In Touch →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Find Your <span>Perfect Property</span></h1>
+    <p class="hero-sub"><span>AI-Powered.</span> Smart Choices. <span>Better Investments.</span></p>
+    <p class="hero-desc">Discover properties that match your needs, compare smartly, and invest in a better tomorrow.</p>
+    <div class="hero-actions">
+      <button class="hero-btn">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-4.286 1.35-4.286-2.55-6-3m12 5v-3.5a3.5 3.5 0 0 0-7 0V16"/></svg>
+        AI Property Recommendation
+      </button>
+      <button class="hero-btn">Popular Searches: 2 BHK in Hinjewadi</button>
+      <button class="hero-btn">Under ₹80 Lakh</button>
+      <button class="hero-btn">Ready to Move</button>
+      <button class="hero-btn">High ROI Properties</button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-icon">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    </div>
+    <div class="stat-text">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Properties Listed</div>
+    </div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-icon">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+    </div>
+    <div class="stat-text">
+      <div class="stat-num">120+</div>
+      <div class="stat-label">Trusted Builders</div>
+    </div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-icon">
+      <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+    </div>
+    <div class="stat-text">
+      <div class="stat-num">91%</div>
+      <div class="stat-label">Happy Customers</div>
+    </div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-icon">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    </div>
+    <div class="stat-text">
+      <div class="stat-num">7+</div>
+      <div class="stat-label">Years of Trust</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES GRID -->
+<section class="modules">
+  <div class="modules-grid">
+    
+    <!-- 1. AI Property Recommendation -->
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">1</div>
+        <div class="module-title">AI Property Recommendation</div>
+      </div>
+      <p class="module-desc">Get smarter property suggestions</p>
+      <input type="text" class="rec-input" placeholder="I need a 2BHK near Hinjewadi under ₹80 lakh with good schools">
+      <button class="rec-btn">
+        Get AI Recommendations
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <div class="rec-searches">
+        <div class="rec-tag">2 BHK in Hinjewadi</div>
+        <div class="rec-tag">Under ₹80 Lakh</div>
+        <div class="rec-tag">Ready to Move</div>
+        <div class="rec-tag">High ROI Properties</div>
+      </div>
+    </div>
+
+    <!-- 2. Smart Property Comparison -->
+    <div class="module span-2">
+      <div class="module-header">
+        <div class="module-num">2</div>
+        <div class="module-title">Smart Property Comparison</div>
+      </div>
+      <p class="module-desc">Compare up to 4 properties side by side</p>
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Features</th>
+            <th>Property A</th>
+            <th>Property B</th>
+            <th>Property C</th>
+            <th>Property D</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Price</td>
+            <td>₹78 Lakh</td>
+            <td>₹85 Lakh</td>
+            <td>₹92 Lakh</td>
+            <td>₹65 Lakh</td>
+          </tr>
+          <tr>
+            <td>Carpet Area</td>
+            <td>680 sq.ft.</td>
+            <td>850 sq.ft.</td>
+            <td>700 sq.ft.</td>
+            <td>720 sq.ft.</td>
+          </tr>
+          <tr>
+            <td>Amenities</td>
+            <td><span class="stars">★★★★☆</span></td>
+            <td><span class="stars">★★★★★</span></td>
+            <td><span class="stars">★★★☆☆</span></td>
+            <td><span class="stars">★★★★☆</span></td>
+          </tr>
+          <tr>
+            <td>Distance from Work</td>
+            <td>13 km</td>
+            <td>1.8 km</td>
+            <td>3.1 km</td>
+            <td>0.9 km</td>
+          </tr>
+          <tr>
+            <td>Builder Rating</td>
+            <td>4.5/5</td>
+            <td>4.2/5</td>
+            <td>4.7/5</td>
+            <td>4.0/5</td>
+          </tr>
+          <tr>
+            <td>EMI (20Y @ 8%)</td>
+            <td>₹65,242</td>
+            <td>₹71,082</td>
+            <td>₹76,913</td>
+            <td>₹54,332</td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="compare-btn">Compare More Properties →</button>
+    </div>
+
+    <!-- 3. Investment Score -->
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">3</div>
+        <div class="module-title">Investment Score</div>
+      </div>
+      <p class="module-desc">AI analyzes key factors and gives a property investment score</p>
+      <div class="score-display">
+        <div class="score-value">91<span style="font-size:1.2rem;color:#8a7a6a">/100</span></div>
+        <div class="score-label">Investment Score</div>
+      </div>
+      <div class="score-factors">
+        <div class="score-item">
+          <span>Location Growth</span>
+          <div class="score-bar"><div class="score-fill" style="width:93%"></div></div>
+          <span>93/10</span>
+        </div>
+        <div class="score-item">
+          <span>Rental Demand</span>
+          <div class="score-bar"><div class="score-fill" style="width:87%"></div></div>
+          <span>87/10</span>
+        </div>
+        <div class="score-item">
+          <span>Future Projects</span>
+          <div class="score-bar"><div class="score-fill" style="width:95%"></div></div>
+          <span>95/10</span>
+        </div>
+        <div class="score-item">
+          <span>Builder Reputation</span>
+          <div class="score-bar"><div class="score-fill" style="width:92%"></div></div>
+          <span>92/10</span>
+        </div>
+        <div class="score-item">
+          <span>Price Appreciation</span>
+          <div class="score-bar"><div class="score-fill" style="width:92%"></div></div>
+          <span>92/10</span>
+        </div>
+        <div class="score-item">
+          <span>Connectivity</span>
+          <div class="score-bar"><div class="score-fill" style="width:94%"></div></div>
+          <span>94/10</span>
+        </div>
+      </div>
+      <a href="#" class="view-full">View Full Analysis →</a>
+    </div>
+
+    <!-- 4. AI Chat Assistant -->
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">4</div>
+        <div class="module-title">AI Chat Assistant</div>
+      </div>
+      <p class="module-desc">Ask anything about properties, market trends, or loan options</p>
+      <div class="chat-messages">
+        <div class="chat-msg">
+          <div class="chat-q">Q:</div>
+          <div class="chat-a">Which flat should I buy?</div>
+        </div>
+        <div class="chat-msg">
+          <div class="chat-q">A:</div>
+          <div class="chat-a">Based on your budget and requirements, I recommend Property B. It has the best amenities and is closest to your workplace.</div>
+        </div>
+        <div class="chat-msg">
+          <div class="chat-q">Q:</div>
+          <div class="chat-a">Which projects are ready to move?</div>
+        </div>
+        <div class="chat-msg">
+          <div class="chat-q">A:</div>
+          <div class="chat-a">There are 23 ready-to-move properties in your preferred area. Would you like to see the top 5?</div>
+        </div>
+        <div class="chat-msg">
+          <div class="chat-q">Q:</div>
+          <div class="chat-a">What are stamp duty charges?</div>
+        </div>
+      </div>
+      <div class="chat-input-wrap">
+        <input type="text" class="chat-input" placeholder="Ask me anything...">
+        <button class="chat-send">Send</button>
+      </div>
+    </div>
+
+    <!-- 7. Live Availability -->
+    <div class="module large">
+      <span class="live-badge">LIVE</span>
+      <div class="module-header">
+        <div class="module-num">7</div>
+        <div class="module-title">Live Availability</div>
+      </div>
+      <p class="module-desc">Real-time updates on property availability</p>
+      
+      <div class="prop-card">
+        <img src="images/HS-001.png" alt="Property" class="prop-img">
+        <div class="prop-info">
+          <div class="prop-name">2 BHK Apartment</div>
+          <div class="prop-loc">Hinjewadi Phase 1</div>
+          <div class="prop-price">₹75 Lakh</div>
+          <div class="prop-meta">2 units left · Last updated 4 min ago</div>
+        </div>
+      </div>
+      
+      <div class="prop-card">
+        <img src="images/HS-002.png" alt="Property" class="prop-img">
+        <div class="prop-info">
+          <div class="prop-name">3 BHK Apartment</div>
+          <div class="prop-loc">Wakad</div>
+          <div class="prop-price">₹1.05 Cr</div>
+          <div class="prop-meta">4 units left · Last updated 11 min ago</div>
+        </div>
+      </div>
+      
+      <div class="prop-card">
+        <img src="images/HS-003.png" alt="Property" class="prop-img">
+        <div class="prop-info">
+          <div class="prop-name">2 BHK Apartment</div>
+          <div class="prop-loc">Baner</div>
+          <div class="prop-price">₹72 Lakh</div>
+          <div class="prop-meta">1 unit left · Last updated 8 min ago</div>
+        </div>
+      </div>
+      
+      <button class="view-all">View All Properties →</button>
+    </div>
+
+    <!-- 15. Visit Scheduler -->
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">15</div>
+        <div class="module-title">Visit Scheduler</div>
+      </div>
+      <p class="module-desc">Book site visits at your convenience</p>
+      <div class="calendar">
+        <div class="cal-day">Mon</div>
+        <div class="cal-day">Tue</div>
+        <div class="cal-day">Wed</div>
+        <div class="cal-day">Thu</div>
+        <div class="cal-day">Fri</div>
+        <div class="cal-day">Sat</div>
+        <div class="cal-day">Sun</div>
+        <div class="cal-date">18</div>
+        <div class="cal-date">19</div>
+        <div class="cal-date">20</div>
+        <div class="cal-date">21</div>
+        <div class="cal-date">22</div>
+        <div class="cal-date selected">23</div>
+        <div class="cal-date">24</div>
+        <div class="cal-date">25</div>
+        <div class="cal-date">26</div>
+        <div class="cal-date">27</div>
+        <div class="cal-date">28</div>
+        <div class="cal-date">29</div>
+        <div class="cal-date">30</div>
+        <div class="cal-date">31</div>
+      </div>
+      <div class="time-slots">
+        <div class="time-slot">10:00 AM</div>
+        <div class="time-slot">12:00 PM</div>
+        <div class="time-slot">2:00 PM</div>
+        <div class="time-slot">4:00 PM</div>
+      </div>
+      <button class="book-btn">Book Visit →</button>
+    </div>
+
+    <!-- 8. Locality Insights -->
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">8</div>
+        <div class="module-title">Locality Insights</div>
+      </div>
+      <p class="module-desc">Key insights about the locality</p>
+      <ul class="locality-list">
+        <li class="locality-item">
+          <div class="locality-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 10.5c0-1.5-.5-3-2-4s-4-1.5-6-1.5-4.5.5-6 1.5-2 2.5-2 4"/></svg>
+          </div>
+          <div class="locality-info">
+            <div class="locality-name">Schools</div>
+            <div class="locality-dist">8 schools within 2 km</div>
+          </div>
+          <div class="locality-rating">Good (9/10)</div>
+        </li>
+        <li class="locality-item">
+          <div class="locality-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+          <div class="locality-info">
+            <div class="locality-name">Hospitals</div>
+            <div class="locality-dist">3 hospitals within 3 km</div>
+          </div>
+          <div class="locality-rating">Excellent</div>
+        </li>
+        <li class="locality-item">
+          <div class="locality-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/></svg>
+          </div>
+          <div class="locality-info">
+            <div class="locality-name">Restaurants</div>
+            <div class="locality-dist">20+ eateries within 2 km</div>
+          </div>
+          <div class="locality-rating">Moderate (7.5/10)</div>
+        </li>
+        <li class="locality-item">
+          <div class="locality-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+          </div>
+          <div class="locality-info">
+            <div class="locality-name">Malls/Stations</div>
+            <div class="locality-dist">17 km to Metro Station</div>
+          </div>
+          <div class="locality-rating">Moderate (7/10)</div>
+        </li>
+        <li class="locality-item">
+          <div class="locality-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg>
+          </div>
+          <div class="locality-info">
+            <div class="locality-name">Traffic Rating</div>
+            <div class="locality-dist">Moderate traffic</div>
+          </div>
+          <div class="locality-rating">Moderate (7/10)</div>
+        </li>
+        <li class="locality-item">
+          <div class="locality-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/></svg>
+          </div>
+          <div class="locality-info">
+            <div class="locality-name">Air Quality</div>
+            <div class="locality-dist">Good AQI: 92</div>
+          </div>
+          <div class="locality-rating">Good (8/10)</div>
+        </li>
+        <li class="locality-item">
+          <div class="locality-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+          </div>
+          <div class="locality-info">
+            <div class="locality-name">Future Infrastructure</div>
+            <div class="locality-dist">Metro, Flyover planned</div>
+          </div>
+          <div class="locality-rating">Miles Lane: 1,020(ft)</div>
+        </li>
+      </ul>
+      <button class="explore-btn">Explore Locality →</button>
+    </div>
+
+    <!-- 9. Virtual Interior Designer -->
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">9</div>
+        <div class="module-title">Virtual Interior Designer</div>
+      </div>
+      <p class="module-desc">Choose a style and see your future home</p>
+      <img src="images/intd 1.png" alt="Interior Design" class="designer-img">
+      <div class="style-grid">
+        <div class="style-option selected">Modern</div>
+        <div class="style-option">Minimal</div>
+        <div class="style-option">Scandinavian</div>
+        <div class="style-option">Contemporary</div>
+        <div class="style-option">Rustic</div>
+        <div class="style-option">Industrial</div>
+      </div>
+      <button class="view-style-btn">View in This Style →</button>
+    </div>
+
+    <!-- 10. AI Price Predictor -->
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">10</div>
+        <div class="module-title">AI Price Predictor</div>
+      </div>
+      <p class="module-desc">AI predicts future property value</p>
+      <div class="price-chart">
+        <svg style="position:absolute;bottom:1rem;left:1rem;right:1rem;height:80px;width:calc(100% - 2rem)">
+          <polyline points="0,60 40,45 80,50 120,30 160,35 200,15 240,20" 
+            fill="none" stroke="#228b22" stroke-width="2"/>
+          <circle cx="0" cy="60" r="3" fill="#228b22"/>
+          <circle cx="240" cy="20" r="4" fill="#228b22"/>
+        </svg>
+      </div>
+      <div class="price-info">
+        <div class="price-current">
+          <div class="price-lbl">Current Price</div>
+          <div class="price-amt">₹75 Lakh</div>
+        </div>
+        <div class="price-predicted">
+          <div class="price-lbl">Expected in 5 Years</div>
+          <div class="price-amt">₹96 Lakh</div>
+        </div>
+      </div>
+      <div class="price-change">
+        <div class="price-pct">+28%</div>
+        <div class="price-lbl">Price Appreciation</div>
+      </div>
+      <button class="see-trend">See Price Trend →</button>
+    </div>
+
+    <!-- 11. Interactive Area Map -->
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">11</div>
+        <div class="module-title">Interactive Area Map</div>
+      </div>
+      <p class="module-desc">Explore properties & nearby places</p>
+      <div class="map-container">
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=73.8067%2C18.4704%2C73.9067%2C18.5704&amp;layer=mapnik&amp;marker=18.5204%2C73.8567" class="map-placeholder" title="Map showing Pune, Maharashtra" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="map-filters">
+        <div class="map-filter active">Properties</div>
+        <div class="map-filter">Schools</div>
+        <div class="map-filter">Hospitals</div>
+        <div class="map-filter">Malls</div>
+        <div class="map-filter">Metro</div>
+        <div class="map-filter">Restaurants</div>
+      </div>
+      <button class="explore-map-btn">Explore on Map →</button>
+    </div>
+
+    <!-- 12. Real-Time Market Dashboard -->
+    <div class="module">
+      <div class="module-header">
+        <div class="module-num">12</div>
+        <div class="module-title">Real-Time Market Dashboard</div>
+      </div>
+      <p class="module-desc">Stay updated with real-time market data</p>
+      <div class="market-stats">
+        <div class="market-stat">
+          <div class="market-label">Avg. Price / sq.ft.</div>
+          <div class="market-value">₹7,850</div>
+          <div class="market-trend trend-up">+4.2%</div>
+          <div class="market-label" style="font-size:.65rem;margin-top:.2rem">vs last month</div>
+        </div>
+        <div class="market-stat">
+          <div class="market-label">Demand Index</div>
+          <div class="market-value">High</div>
+          <div class="market-trend trend-up">+12%</div>
+          <div class="market-label" style="font-size:.65rem;margin-top:.2rem">vs last month</div>
+        </div>
+      </div>
+      <ul class="market-list">
+        <li class="market-item">
+          <span>New Launches</span>
+          <span style="font-weight:800">24</span>
+        </li>
+        <li class="market-item">
+          <span>Price Changes</span>
+          <span style="font-weight:800;color:#228b22">Up 18 | <span style="color:#ff4444">Down 6</span></span>
+        </li>
+      </ul>
+      <a href="#" class="view-full">View Full Report →</a>
+    </div>
+
+  </div>
+</section>
+
+<script>
+// Interactive functionality
+document.querySelectorAll('.rec-tag').forEach(tag=>{
+  tag.addEventListener('click',()=>{
+    document.querySelector('.rec-input').value=tag.textContent;
+  });
+});
+
+document.querySelectorAll('.cal-date').forEach(date=>{
+  date.addEventListener('click',function(){
+    document.querySelectorAll('.cal-date').forEach(d=>d.classList.remove('selected'));
+    this.classList.add('selected');
+  });
+});
+
+document.querySelectorAll('.style-option').forEach(option=>{
+  option.addEventListener('click',function(){
+    document.querySelectorAll('.style-option').forEach(o=>o.classList.remove('selected'));
+    this.classList.add('selected');
+  });
+});
+
+document.querySelectorAll('.map-filter').forEach(filter=>{
+  filter.addEventListener('click',function(){
+    document.querySelectorAll('.map-filter').forEach(f=>f.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+document.querySelectorAll('.prop-card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    alert('Opening property details...');
+  });
+});
+</script>
+</body>
+</html>

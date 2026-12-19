@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.env
+.env.local
+debug.log
+data/*.db
+data/submissions.json
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm

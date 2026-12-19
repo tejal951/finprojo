@@ -1,0 +1,7 @@
+name = "soft-mode-2fa0"
+main = "cloudflare-worker/index.js"
+compatibility_date = "2026-12-13"
+workers_dev = true
+
+[vars]
+DJANGO_ORIGIN = "https://finprop-backend.onrender.com"

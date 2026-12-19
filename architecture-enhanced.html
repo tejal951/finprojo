@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture - FinProp</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f0;
+            color: #2c2c2c;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #8B4513;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #2c2c2c;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #8B4513;
+        }
+
+        .cta-button {
+            padding: 10px 20px;
+            background: #8B4513;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #A0522D;
+        }
+
+        .hero {
+            padding: 120px 50px 80px;
+            background: linear-gradient(135deg, #f5f5f0 0%, #e8e8dc 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #2c2c2c;
+        }
+
+        .hero-content h1 span {
+            color: #8B4513;
+        }
+
+        .hero-content .subtitle {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-feature-icon {
+            width: 40px;
+            height: 40px;
+            background: #8B4513;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .hero-image {
+            flex: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .services-section {
+            padding: 80px 50px;
+            background: #fff;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #8B4513;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            color: #2c2c2c;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: #f9f9f9;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card-icon {
+            width: 60px;
+            height: 60px;
+            background: #8B4513;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 24px;
+            margin: 30px auto 20px;
+        }
+
+        .service-card-content {
+            padding: 0 30px 30px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .learn-more-btn {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            background: transparent;
+            border: 2px solid #8B4513;
+            color: #8B4513;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .learn-more-btn:hover {
+            background: #8B4513;
+            color: #fff;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            color: #2c2c2c;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 30px;
+            height: 30px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .modal-content h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #8B4513;
+        }
+
+        .modal-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .modal-content ul {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .modal-content ul li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .quote-section {
+            padding: 80px 50px;
+            background: #2c2c2c;
+            color: #fff;
+        }
+
+        .quote-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .quote-info h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .quote-info p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .quote-benefits {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .quote-benefits li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .quote-benefits li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #8B4513;
+            font-weight: bold;
+        }
+
+        .quote-form {
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            color: #2c2c2c;
+        }
+
+        .quote-form h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #f9f9f9;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #8B4513;
+        }
+
+        .submit-button {
+            padding: 12px;
+            background: #8B4513;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .submit-button:hover {
+            background: #A0522D;
+        }
+
+        .stats-section {
+            padding: 60px 50px;
+            background: #8B4513;
+            color: #fff;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 60px 50px 30px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #8B4513;
+        }
+
+        .footer-section p, .footer-section a {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer-section a:hover {
+            color: #8B4513;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #888;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                padding: 100px 20px 50px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quote-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">FinProp</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="architecture-enhanced.html" class="active">Architecture</a></li>
+            <li><a href="finance-page.html">Finance</a></li>
+            <li><a href="interior-design-enhanced.html">Interior Design</a></li>
+        </ul>
+        <a href="#contact" class="cta-button">Get In Touch</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Architectural Solutions</h1>
+            <p class="subtitle">Designing Spaces, <span>Building Dreams</span></p>
+            <p>From concept to construction, we create functional, aesthetic and sustainable spaces tailored to your needs.</p>
+            
+            <div class="hero-features">
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">✓</div>
+                    <span>Innovative Designs</span>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">✓</div>
+                    <span>Client Focused</span>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">✓</div>
+                    <span>Sustainable Solutions</span>
+                </div>
+                <div class="hero-feature">
+                    <div class="hero-feature-icon">✓</div>
+                    <span>Timely Delivery</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-image">
+            <img src="architecture.png" alt="Modern Architecture">
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="section-header">
+            <div class="label">OUR ARCHITECTURAL SERVICES</div>
+            <h2>End-to-End Architectural Support</h2>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-card-icon">A</div>
+                <div class="service-card-content">
+                    <h3>Architectural Services</h3>
+                    <p>General architectural design and planning services offered to clients.</p>
+                    <img src="images/arc 1.png" alt="Architectural Services">
+                    <a href="#" class="learn-more-btn" onclick="openModal('architectural'); return false;">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-card-icon">2D</div>
+                <div class="service-card-content">
+                    <h3>2D / 3D Plans</h3>
+                    <p>Creation of floor plans and layouts in both 2D drafts and 3D visualizations.</p>
+                    <img src="images/arc 2.png" alt="2D 3D Plans">
+                    <a href="#" class="learn-more-btn" onclick="openModal('plans'); return false;">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-card-icon">C</div>
+                <div class="service-card-content">
+                    <h3>Project Consultation</h3>
+                    <p>One-on-one consultation with architects to discuss requirements and design goals.</p>
+                    <img src="images/arc 3.png" alt="Project Consultation">
+                    <a href="#" class="learn-more-btn" onclick="openModal('consultation'); return false;">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-card-icon">$</div>
+                <div class="service-card-content">
+                    <h3>Cost Estimation</h3>
+                    <p>Estimated project cost based on design scope, materials, and area.</p>
+                    <img src="images/arc 4.png" alt="Cost Estimation">
+                    <a href="#" class="learn-more-btn" onclick="openModal('cost'); return false;">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-card-icon">Q</div>
+                <div class="service-card-content">
+                    <h3>Request Quote</h3>
+                    <p>Submit a request to get a formal quote from the architecture team.</p>
+                    <img src="images/arc 5.png" alt="Request Quote">
+                    <a href="#contact" class="learn-more-btn">Request Quote →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section" id="contact">
+        <div class="quote-content">
+            <div class="quote-info">
+                <h2>Get a Quote for Your Project</h2>
+                <p>Submit your project details and our architecture team will provide you with a comprehensive quote and consultation.</p>
+                
+                <ul class="quote-benefits">
+                    <li>Free Initial Consultation</li>
+                    <li>Detailed Cost Breakdown</li>
+                    <li>3D Visualization Included</li>
+                    <li>Flexible Design Options</li>
+                </ul>
+            </div>
+            
+            <div class="quote-form">
+                <h3>Request a Quote</h3>
+                <form id="quoteForm" onsubmit="submitQuoteForm(event)">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" required placeholder="Enter your phone">
+                    </div>
+                    <div class="form-group">
+                        <label>Project Type *</label>
+                        <select required>
+                            <option value="">Select project type</option>
+                            <option>Residential</option>
+                            <option>Commercial</option>
+                            <option>Industrial</option>
+                            <option>Renovation</option>
+                            <option>Consultation Only</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Project Details</label>
+                        <textarea placeholder="Tell us about your project requirements"></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Submit Request →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Projects Completed</p>
+            </div>
+            <div class="stat-item">
+                <h3>120+</h3>
+                <p>Happy Clients</p>
+            </div>
+            <div class="stat-item">
+                <h3>10+</h3>
+                <p>Years of Experience</p>
+            </div>
+            <div class="stat-item">
+                <h3>Expert</h3>
+                <p>Architecture Team</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="architecturalModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('architectural')">×</button>
+            <h2>Architectural Services</h2>
+            <p>Our comprehensive architectural services cover every aspect of building design, from initial concept through final construction documentation.</p>
+            
+            <h3 style="margin-top: 30px; font-size: 20px; color: #8B4513;">Services Include:</h3>
+            <ul>
+                <li>Site analysis and feasibility studies</li>
+                <li>Conceptual design development</li>
+                <li>Detailed architectural drawings</li>
+                <li>Building permit assistance</li>
+                <li>Construction supervision and support</li>
+                <li>Sustainable design integration</li>
+                <li>Building code compliance review</li>
+            </ul>
+            
+            <h3 style="margin-top: 30px; font-size: 20px; color: #8B4513;">Our Approach:</h3>
+            <p>We believe in creating spaces that are not just visually stunning but also functional, sustainable, and tailored to your specific needs. Our team works closely with you throughout the entire design process to ensure your vision becomes reality.</p>
+            
+            <h3 style="margin-top: 30px; font-size: 20px; color: #8B4513;">Project Types:</h3>
+            <ul>
+                <li>Residential homes and villas</li>
+                <li>Commercial buildings and offices</li>
+                <li>Industrial facilities</li>
+                <li>Mixed-use developments</li>
+                <li>Renovation and restoration projects</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="plansModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('plans')">×</button>
+            <h2>2D / 3D Plans</h2>
+            <p>Transform your ideas into detailed visual representations with our advanced 2D drafting and 3D visualization services.</p>
+            
+            <h3 style="margin-top: 30px; font-size: 20px; color: #8B4513;">2D Plan Services:</h3>
+            <ul>
+                <li>Floor plans with accurate dimensions</li>
+                <li>Elevation drawings</li>
+                <li>Section drawings</li>
+                <li>Site plans and layouts</li>
+                <li>Construction detail drawings</li>
+                <li>Electrical and plumbing layouts</li>
+            </ul>
+            
+            <h3 style="margin-top: 30px; font-size: 20px; color: #8B4513;">3D Visualization Services:</h3>
+            <ul>
+                <li>Photorealistic 3D renders</li>
+                <li>Interior and exterior walkthroughs</li>
+                <li>Virtual reality presentations</li>
+                <li>Material and texture visualization</li>
+                <li>Lighting simulation</li>
+                <li>Landscape and environment design</li>
+            </ul>
+            
+            <h3 style="margin-top: 30px; font-size: 20px; color: #8B4513;">Benefits:</h3>
+            <p>Our 3D visualizations help you see exactly how your project will look before construction begins, allowing for design refinements and ensuring you're completely satisfied with the final design. This reduces costly changes during construction and gives you confidence in your investment.</p>
+        </div>
+    </div>
+
+    <div id="consultationModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('consultation')">×</button>
+            <h2>Project Consultation</h2>
+            <p>Expert architectural consultation to help you define your project requirements, explore design possibilities, and create a roadmap for successful execution.</p>
+            
+            <h3 style="margin-top: 30px; font-size: 20px; color: #8B4513;">What We Cover:</h3>
+            <ul>
+                <li>Project goals and vision discussion</li>
+                <li>Site evaluation and constraints</li>
+                <li>Budget planning and cost optimization</li>
+                <li>Timeline and phasing strategy</li>
+                <li>Material selection guidance</li>
+                <li>Regulatory and compliance requirements</li>
+                <li>Sustainability and energy efficiency options</li>
+            </ul>
+            
+            <h3 style="margin-top: 30px; font-size: 20px; color: #8B4513;">Consultation Process:</h3>
+            <ul>
+                <li>Initial meeting to understand your needs</li>
+                <li>Site visit and assessment (if applicable)</li>
+                <li>Preliminary design concepts presentation</li>
+                <li>Budget and timeline discussion</li>
+                <li>Detailed proposal with scope of work</li>
+            </ul>
+            
+            <p style="margin-top: 30px;">First consultation is free. Schedule your meeting today to get started on your dream project.</p>
+        </div>
+    </div>
+
+    <div id="costModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('cost')">×</button>
+            <h2>Cost Estimation</h2>
+            <p>Accurate and transparent cost estimation services to help you plan your budget and make informed decisions about your architectural project.</p>
+            
+            <h3 style="margin-top: 30px; font-size: 20px; color: #8B4513;">What's Included:</h3>
+            <ul>
+                <li>Detailed material cost breakdown</li>
+                <li>Labor and contractor estimates</li>
+                <li>Professional fees and permits</li>
+                <li>Timeline-based cost phasing</li>
+                <li>Contingency planning recommendations</li>
+                <li>Value engineering suggestions</li>
+            </ul>
+            
+            <h3 style="margin-top: 30px; font-size: 20px; color: #8B4513;">Estimation Factors:</h3>
+            <ul>
+                <li>Total built-up area and floor levels</li>
+                <li>Quality of materials and finishes</li>
+                <li>Structural complexity and design features</li>
+                <li>Site conditions and accessibility</li>
+                <li>Local market rates and availability</li>
+                <li>Regulatory and compliance costs</li>
+            </ul>
+            
+            <h3 style="margin-top: 30px; font-size: 20px; color: #8B4513;">Sample Cost Ranges:</h3>
+            <ul>
+                <li>Basic Design Package: ₹500 - ₹800 per sq.ft</li>
+                <li>Standard Design Package: ₹800 - ₹1,200 per sq.ft</li>
+                <li>Premium Design Package: ₹1,200 - ₹1,800 per sq.ft</li>
+                <li>Luxury Design Package: ₹1,800+ per sq.ft</li>
+            </ul>
+            
+            <p style="margin-top: 30px;">Costs vary based on project scope, location, and specifications. Contact us for a detailed estimate tailored to your specific project.</p>
+        </div>
+    </div>
+
+    <script>
+        function openModal(modalName) {
+            document.getElementById(modalName + 'Modal').classList.add('active');
+        }
+        
+        function closeModal(modalName) {
+            document.getElementById(modalName + 'Modal').classList.remove('active');
+        }
+        
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+        
+        function submitQuoteForm(event) {
+            event.preventDefault();
+            alert('Thank you for your request! Our architecture team will review your requirements and contact you within 24-48 hours with a detailed quote.');
+            document.getElementById('quoteForm').reset();
+        }
+    </script>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>FinProp</h3>
+                <p>Your trusted partner in financial planning, architecture, and interior design solutions.</p>
+                <p>Building dreams, securing futures.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="architecture-enhanced.html">Architecture</a>
+                <a href="finance-page.html">Finance</a>
+                <a href="interior-design-enhanced.html">Interior Design</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Services</h3>
+                <a href="finance-page.html">Home Loans</a>
+                <a href="architecture-enhanced.html">Architectural Design</a>
+                <a href="interior-design-enhanced.html">Interior Design</a>
+                <a href="finance-page.html#contact">Consultation</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: info@finprop.com</p>
+                <p>Phone: +91 1234567890</p>
+                <p>Address: Mumbai, Maharashtra</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 FinProp Management Pvt. Ltd. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

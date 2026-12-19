@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Loan Solutions – FinProp Management Pvt. Ltd.</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;overflow-x:hidden;}
+body{background:#f5f0ea;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a1a;}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:#fff;height:64px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;
+  border-bottom:1px solid #e8e0d5;box-shadow:0 2px 10px rgba(0,0,0,.07);}
+.logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;}
+.logo img{height:44px;width:auto;}
+.logo-name{font-size:.98rem;font-weight:800;color:#b86c1e;letter-spacing:.3px;}
+.logo-tag{font-size:.56rem;color:rgba(184,108,30,.65);letter-spacing:1.2px;text-transform:uppercase;}
+.nav-ul{display:flex;gap:2rem;list-style:none;}
+.nav-ul a{color:#333;text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;}
+.nav-ul a:hover{color:#b86c1e;}
+.nav-ul a.active{color:#b86c1e;font-weight:700;}
+.nav-cta{background:#4a1500;color:#fff;border:none;padding:.55rem 1.5rem;border-radius:5px;
+  font-size:.85rem;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.nav-cta:hover{background:#6a2500;}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hbg span{width:22px;height:2px;background:#444;border-radius:2px;}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{margin-top:64px;background:#fff;border-bottom:1px solid #ede5d8;padding:.65rem 2.5rem;}
+.breadcrumb-inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:.5rem;
+  font-size:.75rem;color:#aaa;}
+.breadcrumb a{color:#b86c1e;text-decoration:none;}
+.breadcrumb a:hover{text-decoration:underline;}
+.breadcrumb svg{width:12px;height:12px;flex-shrink:0;fill:none;stroke:#ccc;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ── HERO ── */
+.hero{background:#f5f0ea;min-height:400px;display:flex;align-items:center;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,#f5f0ea 0%,#f5f0ea 44%,rgba(245,240,234,.4) 62%,transparent 85%),
+             url('images/HS-001.png') right center/50% no-repeat;
+  background-color:#f5f0ea;pointer-events:none;}
+.hero-inner{max-width:1240px;margin:0 auto;width:100%;padding:3rem 2.5rem;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(184,108,30,.1);
+  border:1px solid rgba(184,108,30,.25);border-radius:30px;padding:.3rem .85rem;
+  font-size:.7rem;font-weight:700;color:#b86c1e;letter-spacing:.8px;text-transform:uppercase;margin-bottom:1rem;}
+.hero h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:900;color:#111;line-height:1.1;
+  margin-bottom:.4rem;letter-spacing:-.5px;}
+.hero h1 span{color:#b86c1e;}
+.hero-sub{font-size:1.05rem;font-weight:600;color:#444;margin-bottom:.8rem;}
+.hero-desc{font-size:.88rem;color:#666;line-height:1.75;max-width:480px;margin-bottom:1.8rem;}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn-primary{background:#4a1500;color:#fff;border:none;padding:.72rem 1.6rem;
+  border-radius:6px;font-size:.88rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.btn-primary:hover{background:#6a2500;transform:translateY(-1px);}
+.btn-outline{background:transparent;color:#4a1500;border:2px solid #4a1500;padding:.7rem 1.5rem;
+  border-radius:6px;font-size:.88rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.btn-outline:hover{background:#4a1500;color:#fff;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2rem;}
+.hstat{display:flex;flex-direction:column;}
+.hstat-num{font-size:1.5rem;font-weight:900;color:#4a1500;}
+.hstat-lbl{font-size:.72rem;color:#888;margin-top:.1rem;}
+
+/* ── HIGHLIGHTS STRIP ── */
+.highlights{background:#4a1500;padding:1.4rem 2.5rem;}
+.hl-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center;}
+.hl-item{display:flex;flex-direction:column;align-items:center;gap:.3rem;}
+.hl-icon{width:36px;height:36px;background:rgba(255,255,255,.1);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;}
+.hl-icon svg{width:18px;height:18px;fill:none;stroke:#d4a06a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.hl-val{font-size:1.1rem;font-weight:800;color:#d4a06a;}
+.hl-lbl{font-size:.7rem;color:rgba(255,255,255,.7);}
+
+/* ── SECTION COMMONS ── */
+.section{padding:4rem 2.5rem;}
+.section.alt{background:#fff;}
+.sec-inner{max-width:1240px;margin:0 auto;}
+.sec-eye{font-size:.7rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:#b86c1e;margin-bottom:.3rem;}
+.sec-title{font-size:1.7rem;font-weight:800;color:#111;margin-bottom:.5rem;}
+.sec-title span{color:#b86c1e;}
+.sec-sub{font-size:.88rem;color:#777;line-height:1.7;max-width:580px;margin-bottom:2rem;}
+.divider{display:flex;align-items:center;gap:.7rem;margin-bottom:.4rem;}
+.divider::before,.divider::after{content:'';flex:1;max-width:55px;height:1px;background:#c9a47a;}
+</style>
+
+/* ── LOAN TYPES CARDS ── */
+.loan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.loan-card{background:#f5f0ea;border:1px solid #e4d8c8;border-radius:12px;padding:1.5rem;
+  transition:all .25s;}
+.loan-card:hover{border-color:#b86c1e;box-shadow:0 6px 20px rgba(0,0,0,.08);transform:translateY(-3px);}
+.loan-card-icon{width:44px;height:44px;background:linear-gradient(135deg,#b86c1e,#4a1500);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:.9rem;}
+.loan-card-icon svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.loan-card h3{font-size:.95rem;font-weight:700;color:#111;margin-bottom:.35rem;}
+.loan-card p{font-size:.78rem;color:#777;line-height:1.6;margin-bottom:.8rem;}
+.loan-rate{display:inline-block;background:rgba(184,108,30,.1);border:1px solid rgba(184,108,30,.25);
+  color:#b86c1e;font-size:.72rem;font-weight:700;padding:.25rem .65rem;border-radius:4px;}
+
+/* ── RATES TABLE ── */
+.rates-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+.rates-table thead tr{background:#4a1500;}
+.rates-table thead th{padding:.85rem 1rem;color:#fff;text-align:left;font-weight:600;font-size:.8rem;letter-spacing:.3px;}
+.rates-table tbody tr{border-bottom:1px solid #f0e8df;}
+.rates-table tbody tr:nth-child(even){background:#faf6f0;}
+.rates-table tbody tr:hover{background:#f5ede0;}
+.rates-table tbody td{padding:.78rem 1rem;color:#444;font-size:.82rem;}
+.rates-table tbody td:first-child{font-weight:600;color:#222;}
+.rates-table tbody td .rate-badge{display:inline-block;background:rgba(74,21,0,.08);color:#4a1500;
+  font-weight:700;padding:.18rem .5rem;border-radius:4px;font-size:.79rem;}
+.rate-note{font-size:.72rem;color:#aaa;margin-top:.8rem;font-style:italic;}
+
+/* ── CALCULATORS ── */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.calc-box{background:#f5f0ea;border:1px solid #e4d8c8;border-radius:12px;padding:1.8rem;}
+.calc-box.full{grid-column:1/-1;}
+.calc-title{font-size:1rem;font-weight:800;color:#111;margin-bottom:.25rem;
+  display:flex;align-items:center;gap:.6rem;}
+.calc-title svg{width:20px;height:20px;fill:none;stroke:#b86c1e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.calc-sub{font-size:.75rem;color:#aaa;margin-bottom:1.2rem;}
+.cf{display:flex;flex-direction:column;gap:.7rem;}
+.cr{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;}
+.fl label{display:block;font-size:.72rem;color:#888;margin-bottom:.22rem;font-weight:500;}
+.fl input,.fl select{width:100%;padding:.52rem .7rem;border:1px solid #ddd2be;border-radius:6px;
+  font-size:.8rem;background:#fff;font-family:inherit;color:#222;transition:border-color .2s;}
+.fl input:focus,.fl select:focus{outline:none;border-color:#b86c1e;}
+.fl input::placeholder{color:#c0b8af;}
+.cbtn{width:100%;padding:.65rem;background:#4a1500;color:#fff;border:none;border-radius:6px;
+  font-size:.83rem;font-weight:700;cursor:pointer;transition:background .2s;
+  display:flex;align-items:center;justify-content:center;gap:.4rem;}
+.cbtn:hover{background:#6a2500;}
+.cbtn svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+
+/* result boxes */
+.result-strip{margin-top:1rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;}
+.res-item{background:#fff;border:1px solid #e4d8c8;border-radius:8px;padding:.8rem;text-align:center;}
+.res-label{font-size:.68rem;color:#aaa;margin-bottom:.2rem;}
+.res-val{font-size:1.1rem;font-weight:800;color:#4a1500;}
+.eli-result{display:none;margin-top:.9rem;padding:1rem;background:#fff;
+  border:1px solid #b86c1e;border-radius:8px;text-align:center;}
+.eli-result .er-val{font-size:1.5rem;font-weight:900;color:#4a1500;}
+.eli-result .er-lbl{font-size:.74rem;color:#888;margin-top:.15rem;}
+.eli-result .er-note{font-size:.7rem;color:#b86c1e;margin-top:.2rem;font-weight:600;}
+
+/* ── PROCESS STEPS ── */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;}
+.steps::before{content:'';position:absolute;top:28px;left:calc(10% + 14px);right:calc(10% + 14px);
+  height:2px;background:linear-gradient(to right,#b86c1e,#4a1500);z-index:0;}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6rem;position:relative;z-index:1;}
+.step-num{width:56px;height:56px;background:linear-gradient(135deg,#b86c1e,#4a1500);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(74,21,0,.25);flex-shrink:0;}
+.step-title{font-size:.82rem;font-weight:700;color:#111;}
+.step-desc{font-size:.72rem;color:#888;line-height:1.55;max-width:130px;}
+
+/* ── DOCUMENTS CHECKLIST ── */
+.docs-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.doc-group{background:#f5f0ea;border:1px solid #e4d8c8;border-radius:10px;padding:1.4rem;}
+.doc-group h4{font-size:.88rem;font-weight:700;color:#111;margin-bottom:.9rem;
+  display:flex;align-items:center;gap:.5rem;}
+.doc-group h4 svg{width:16px;height:16px;fill:none;stroke:#b86c1e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.doc-list{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.doc-list li{font-size:.78rem;color:#555;display:flex;align-items:flex-start;gap:.5rem;line-height:1.5;}
+.doc-list li::before{content:'';width:16px;height:16px;flex-shrink:0;margin-top:1px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b86c1e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/contain no-repeat;}
+
+/* ── FAQ ── */
+.faq-list{display:flex;flex-direction:column;gap:.7rem;}
+.faq-item{background:#fff;border:1px solid #e4d8c8;border-radius:10px;overflow:hidden;transition:border-color .2s;}
+.faq-item.open{border-color:#b86c1e;}
+.faq-q{width:100%;background:none;border:none;padding:1.1rem 1.3rem;text-align:left;
+  display:flex;justify-content:space-between;align-items:center;cursor:pointer;
+  font-size:.88rem;font-weight:600;color:#111;gap:1rem;}
+.faq-q .arrow{width:18px;height:18px;flex-shrink:0;fill:none;stroke:#b86c1e;stroke-width:2.5;
+  stroke-linecap:round;stroke-linejoin:round;transition:transform .25s;}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg);}
+.faq-a{display:none;padding:0 1.3rem 1.1rem;font-size:.82rem;color:#666;line-height:1.75;}
+.faq-item.open .faq-a{display:block;}
+
+/* ── CTA BANNER ── */
+.cta-banner{background:linear-gradient(135deg,#4a1500 0%,#7a2a00 50%,#4a1500 100%);
+  padding:4rem 2.5rem;text-align:center;}
+.cta-banner h2{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;color:#fff;margin-bottom:.7rem;}
+.cta-banner h2 span{color:#d4a06a;}
+.cta-banner p{font-size:.92rem;color:rgba(255,255,255,.75);max-width:500px;margin:0 auto 1.8rem;line-height:1.7;}
+.cta-btns{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;}
+.cta-btn-gold{background:#d4a06a;color:#111;border:none;padding:.82rem 2rem;border-radius:6px;
+  font-size:.9rem;font-weight:800;cursor:pointer;transition:all .2s;}
+.cta-btn-gold:hover{background:#e8b87a;transform:translateY(-2px);}
+.cta-btn-white{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);
+  padding:.8rem 2rem;border-radius:6px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.cta-btn-white:hover{border-color:#fff;background:rgba(255,255,255,.08);}
+
+/* ── FOOTER ── */
+.footer{background:#fff;border-top:1px solid #e8e0d5;padding:3rem 2.5rem 1.5rem;}
+.ft-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.1fr;gap:2.5rem;margin-bottom:1.8rem;}
+.ft-logo{display:flex;align-items:center;gap:.55rem;margin-bottom:.75rem;}
+.ft-logo img{height:36px;}
+.ft-about{font-size:.8rem;color:#888;line-height:1.65;max-width:255px;margin-bottom:.9rem;}
+.soc-row{display:flex;gap:.5rem;}
+.soc-a{width:30px;height:30px;border-radius:50%;border:1px solid #ddd5c5;
+  display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;
+  color:#888;text-decoration:none;transition:all .2s;}
+.soc-a:hover{background:#b86c1e;border-color:#b86c1e;color:#fff;}
+.fc h4{font-size:.84rem;font-weight:700;color:#222;margin-bottom:.8rem;}
+.fc a,.fc p{display:block;color:#888;font-size:.79rem;text-decoration:none;margin-bottom:.4rem;line-height:1.5;transition:color .2s;}
+.fc a:hover{color:#b86c1e;}
+.fc-ci{display:flex;align-items:flex-start;gap:.5rem;margin-bottom:.55rem;}
+.fc-ci svg{width:14px;height:14px;flex-shrink:0;margin-top:2px;fill:none;stroke:#b86c1e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.ft-bottom{max-width:1240px;margin:0 auto;border-top:1px solid #ede5d8;padding-top:1.1rem;
+  display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:#bbb;flex-wrap:wrap;gap:.4rem;}
+
+/* ── MODAL ── */
+.mbg{display:none;position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.55);
+  backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1rem;}
+.mbg.show{display:flex;}
+.mbox{background:#fff;border-radius:14px;padding:2.3rem;max-width:470px;width:100%;
+  position:relative;box-shadow:0 20px 60px rgba(0,0,0,.15);animation:mpop .28s ease;}
+@keyframes mpop{from{transform:scale(.93);opacity:0}to{transform:scale(1);opacity:1}}
+.mx{position:absolute;top:.9rem;right:.9rem;background:#f5ede2;border:none;width:28px;height:28px;
+  border-radius:50%;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#666;transition:all .2s;}
+.mx:hover{background:#b86c1e;color:#fff;}
+.mt{font-size:1.35rem;font-weight:800;color:#4a1500;margin-bottom:.2rem;}
+.ms{font-size:.78rem;color:#aaa;margin-bottom:1.2rem;}
+.mfg{margin-bottom:.85rem;}
+.mfg label{display:block;font-size:.74rem;color:#4a1500;font-weight:600;margin-bottom:.22rem;}
+.mfg input,.mfg textarea,.mfg select{width:100%;padding:.65rem;border:1px solid #ddd2be;
+  border-radius:6px;font-size:.85rem;background:#faf8f5;font-family:inherit;transition:border-color .2s;}
+.mfg input:focus,.mfg textarea:focus,.mfg select:focus{outline:none;border-color:#b86c1e;background:#fff;}
+.mfg textarea{resize:vertical;min-height:78px;}
+.msub{width:100%;padding:.72rem;background:linear-gradient(135deg,#b86c1e,#4a1500);
+  color:#fff;border:none;border-radius:6px;font-size:.88rem;font-weight:700;cursor:pointer;transition:transform .2s;}
+.msub:hover{transform:translateY(-2px);}
+.toast{position:fixed;bottom:1.8rem;left:50%;transform:translateX(-50%) translateY(60px);
+  background:#4a1500;color:#fff;padding:.7rem 1.8rem;border-radius:30px;
+  font-size:.83rem;font-weight:600;z-index:9999;opacity:0;transition:all .4s;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1000px){.loan-grid{grid-template-columns:1fr 1fr;}.steps{grid-template-columns:1fr 1fr;}.steps::before{display:none;}}
+@media(max-width:768px){
+  .nav-ul{display:none;}.hbg{display:flex;}
+  .nav-ul.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;
+    background:#fff;padding:1rem 2rem;gap:.9rem;border-bottom:1px solid #e8e0d5;z-index:999;}
+  .hero::after{background:linear-gradient(#f5f0ea,#f5f0ea) !important;background-color:#f5f0ea !important;}
+  .hero-inner{padding:2rem 1.5rem;}
+  .hl-grid{grid-template-columns:1fr 1fr;}
+  .calc-grid{grid-template-columns:1fr;}
+  .calc-box.full{grid-column:1;}
+  .cr{grid-template-columns:1fr;}
+  .result-strip{grid-template-columns:1fr;}
+  .docs-grid{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr 1fr;}
+  .ft-grid{grid-template-columns:1fr 1fr;}
+  .loan-grid{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .ft-grid{grid-template-columns:1fr;}
+  .hl-grid{grid-template-columns:1fr 1fr;}
+  .steps{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <img src="images/Aryan%20logo.png" alt="FinProp Logo">
+    <div><div class="logo-name">FinProp</div><div class="logo-tag">Management Pvt. Ltd.</div></div>
+  </a>
+  <div class="hbg" onclick="toggleNav()"><span></span><span></span><span></span></div>
+  <ul class="nav-ul" id="navUl">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="finance-page.html">Finance</a></li>
+    <li><a href="real-estate.html">Real Estate</a></li>
+    <li><a href="architecture.html">Architecture</a></li>
+    <li><a href="interior-design.html">Interior Design</a></li>
+    <li><a href="home-loan.html" class="active" aria-current="page">Home Loans</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openM()">Get In Touch &rarr;</button>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="index.html">Home</a>
+    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    <a href="finance-page.html">Finance</a>
+    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    <span>Home Loan</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home Loan Solutions
+    </div>
+    <h1>Make Your Dream Home<br><span>a Reality Today</span></h1>
+    <p class="hero-sub">Competitive rates starting at 8.00% per annum</p>
+    <p class="hero-desc">Get the best home loan with minimal paperwork, quick approval, and flexible repayment options. FinProp guides you through every step — from eligibility to disbursement.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('calculators').scrollIntoView({behavior:'smooth'})">Check EMI &amp; Eligibility</button>
+      <button class="btn-outline" onclick="openM()">Apply Now &rarr;</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-num">8.00%</span><span class="hstat-lbl">Starting Interest Rate</span></div>
+      <div class="hstat"><span class="hstat-num">&#8377;5 Cr+</span><span class="hstat-lbl">Max Loan Amount</span></div>
+      <div class="hstat"><span class="hstat-num">30 Yrs</span><span class="hstat-lbl">Max Tenure</span></div>
+      <div class="hstat"><span class="hstat-num">72 Hrs</span><span class="hstat-lbl">Quick Approval</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS STRIP -->
+<section class="highlights">
+  <div class="hl-grid">
+    <div class="hl-item">
+      <div class="hl-icon"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+      <div class="hl-val">8.00% – 10.50%</div>
+      <div class="hl-lbl">Interest Rate p.a.</div>
+    </div>
+    <div class="hl-item">
+      <div class="hl-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+      <div class="hl-val">Up to &#8377;5 Crore</div>
+      <div class="hl-lbl">Loan Amount</div>
+    </div>
+    <div class="hl-item">
+      <div class="hl-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div class="hl-val">Up to 30 Years</div>
+      <div class="hl-lbl">Repayment Tenure</div>
+    </div>
+    <div class="hl-item">
+      <div class="hl-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <div class="hl-val">90% Financing</div>
+      <div class="hl-lbl">of Property Value</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOAN TYPES -->
+<section class="section alt">
+  <div class="sec-inner">
+    <div class="sec-eye">LOAN CATEGORIES</div>
+    <div class="divider"></div>
+    <h2 class="sec-title">Home Loan <span>Types We Offer</span></h2>
+    <p class="sec-sub">Choose the right loan type based on your need — whether buying, constructing, renovating, or transferring an existing loan.</p>
+    <div class="loan-grid">
+      <div class="loan-card">
+        <div class="loan-card-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <h3>Home Purchase Loan</h3>
+        <p>Buy your dream home — ready-to-move, resale, or under-construction — with up to 90% financing of the property value.</p>
+        <span class="loan-rate">8.00% – 9.50% p.a.</span>
+      </div>
+      <div class="loan-card">
+        <div class="loan-card-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <h3>Home Construction Loan</h3>
+        <p>Build your home from the ground up on your own plot. Funds disbursed in stages based on construction progress.</p>
+        <span class="loan-rate">8.25% – 10.00% p.a.</span>
+      </div>
+      <div class="loan-card">
+        <div class="loan-card-icon"><svg viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 0 0 1 1h3m10-11l2 2m-2-2v10a1 1 0 0 1-1 1h-3m-6 0a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1m-6 0h6"/></svg></div>
+        <h3>Home Renovation Loan</h3>
+        <p>Upgrade, renovate, or repair your existing home with flexible loan options at attractive interest rates.</p>
+        <span class="loan-rate">8.50% – 10.50% p.a.</span>
+      </div>
+      <div class="loan-card">
+        <div class="loan-card-icon"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+        <h3>Home Loan Balance Transfer</h3>
+        <p>Transfer your existing high-interest home loan to FinProp and save significantly on EMIs with lower rates.</p>
+        <span class="loan-rate">8.00% – 9.00% p.a.</span>
+      </div>
+      <div class="loan-card">
+        <div class="loan-card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg></div>
+        <h3>Plot Purchase + Construction</h3>
+        <p>Get a combined loan for purchasing a plot and constructing a house on it, in a single seamless transaction.</p>
+        <span class="loan-rate">8.50% – 10.00% p.a.</span>
+      </div>
+      <div class="loan-card">
+        <div class="loan-card-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>NRI Home Loan</h3>
+        <p>Specially designed for Non-Resident Indians to purchase or construct property in India with easy documentation.</p>
+        <span class="loan-rate">8.25% – 10.50% p.a.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEREST RATES TABLE -->
+<section class="section" id="rates">
+  <div class="sec-inner">
+    <div class="sec-eye">CURRENT RATES</div>
+    <div class="divider"></div>
+    <h2 class="sec-title">Home Loan <span>Interest Rates 2026</span></h2>
+    <p class="sec-sub">Indicative rates from leading banks and NBFCs. Actual rates may vary based on credit profile, loan amount, and tenure.</p>
+    <table class="rates-table">
+      <thead>
+        <tr>
+          <th>Lender / Scheme</th>
+          <th>Interest Rate (p.a.)</th>
+          <th>Max Loan Amount</th>
+          <th>Max Tenure</th>
+          <th>Processing Fee</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>SBI Home Loan</td>
+          <td><span class="rate-badge">8.00% – 8.90%</span></td>
+          <td>No upper limit</td>
+          <td>30 Years</td>
+          <td>0.35% (min &#8377;2,000)</td>
+        </tr>
+        <tr>
+          <td>HDFC Bank Home Loan</td>
+          <td><span class="rate-badge">8.40% – 9.40%</span></td>
+          <td>&#8377;10 Crore</td>
+          <td>30 Years</td>
+          <td>0.50% (min &#8377;3,000)</td>
+        </tr>
+        <tr>
+          <td>ICICI Bank Home Loan</td>
+          <td><span class="rate-badge">8.40% – 9.45%</span></td>
+          <td>&#8377;5 Crore</td>
+          <td>30 Years</td>
+          <td>0.50% (min &#8377;3,000)</td>
+        </tr>
+        <tr>
+          <td>LIC Housing Finance</td>
+          <td><span class="rate-badge">8.35% – 10.00%</span></td>
+          <td>&#8377;15 Crore</td>
+          <td>30 Years</td>
+          <td>0.25% + GST</td>
+        </tr>
+        <tr>
+          <td>Axis Bank Home Loan</td>
+          <td><span class="rate-badge">8.75% – 9.65%</span></td>
+          <td>&#8377;5 Crore</td>
+          <td>30 Years</td>
+          <td>1% (min &#8377;10,000)</td>
+        </tr>
+        <tr>
+          <td>Kotak Mahindra Bank</td>
+          <td><span class="rate-badge">8.70% – 9.60%</span></td>
+          <td>&#8377;10 Crore</td>
+          <td>20 Years</td>
+          <td>0.50%</td>
+        </tr>
+        <tr>
+          <td>PNB Housing Finance</td>
+          <td><span class="rate-badge">8.50% – 10.25%</span></td>
+          <td>&#8377;5 Crore</td>
+          <td>30 Years</td>
+          <td>0.50% + GST</td>
+        </tr>
+        <tr>
+          <td>FinProp Partner Rate</td>
+          <td><span class="rate-badge" style="background:rgba(184,108,30,.15);color:#7a2800;">8.00% – 9.00%</span></td>
+          <td>&#8377;5 Crore</td>
+          <td>30 Years</td>
+          <td>Negotiable</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="rate-note">* Rates are indicative and subject to change. Contact FinProp for the best negotiated rates.</p>
+  </div>
+</section>
+
+<!-- CALCULATORS -->
+<section class="section alt" id="calculators">
+  <div class="sec-inner">
+    <div class="sec-eye">CALCULATORS</div>
+    <div class="divider"></div>
+    <h2 class="sec-title">Plan Your <span>Home Loan</span></h2>
+    <p class="sec-sub">Use our tools to instantly calculate your monthly EMI and check how much loan you are eligible for.</p>
+
+    <div class="calc-grid">
+
+      <!-- EMI CALCULATOR -->
+      <div class="calc-box">
+        <div class="calc-title">
+          <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+          EMI Calculator
+        </div>
+        <p class="calc-sub">Calculate your monthly instalment, total interest, and total repayment amount.</p>
+        <div class="cf">
+          <div class="cr">
+            <div class="fl"><label>Loan Amount (&#8377;)</label><input type="number" id="emiAmt" placeholder="e.g. 5000000" min="0"></div>
+            <div class="fl"><label>Interest Rate (% p.a.)</label><input type="number" id="emiRate" placeholder="e.g. 8.5" min="0" step="0.05"></div>
+          </div>
+          <div class="fl">
+            <label>Loan Tenure</label>
+            <select id="emiTen">
+              <option value="">Select tenure</option>
+              <option value="5">5 Years</option>
+              <option value="10">10 Years</option>
+              <option value="15">15 Years</option>
+              <option value="20">20 Years</option>
+              <option value="25">25 Years</option>
+              <option value="30">30 Years</option>
+            </select>
+          </div>
+          <button class="cbtn" onclick="calcEMI()">
+            <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+            Calculate EMI
+          </button>
+          <div class="result-strip">
+            <div class="res-item"><div class="res-label">Monthly EMI</div><div class="res-val" id="rEmi">&#8377;0</div></div>
+            <div class="res-item"><div class="res-label">Total Interest</div><div class="res-val" id="rInt">&#8377;0</div></div>
+            <div class="res-item"><div class="res-label">Total Amount</div><div class="res-val" id="rTot">&#8377;0</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ELIGIBILITY CALCULATOR -->
+      <div class="calc-box">
+        <div class="calc-title">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Eligibility Calculator
+        </div>
+        <p class="calc-sub">Find out the maximum home loan amount you are eligible for based on your income and profile.</p>
+        <div class="cf">
+          <div class="cr">
+            <div class="fl"><label>Monthly Income (&#8377;)</label><input type="number" id="eliInc" placeholder="e.g. 80000" min="0"></div>
+            <div class="fl"><label>Age (Years)</label><input type="number" id="eliAge" placeholder="e.g. 30" min="21" max="65"></div>
+          </div>
+          <div class="cr">
+            <div class="fl">
+              <label>Employment Type</label>
+              <select id="eliEmp">
+                <option value="">Select type</option>
+                <option value="salaried">Salaried</option>
+                <option value="self">Self Employed</option>
+                <option value="business">Business Owner</option>
+              </select>
+            </div>
+            <div class="fl">
+              <label>Credit Score</label>
+              <select id="eliCred">
+                <option value="">Select score</option>
+                <option value="750">Excellent (750+)</option>
+                <option value="700">Good (700–749)</option>
+                <option value="650">Fair (650–699)</option>
+                <option value="600">Average (600–649)</option>
+                <option value="0">Below 600</option>
+              </select>
+            </div>
+          </div>
+          <button class="cbtn" onclick="calcEli()">
+            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Check Eligibility
+          </button>
+          <div class="eli-result" id="eliRes">
+            <div class="er-val" id="eliVal">&#8377;0</div>
+            <div class="er-lbl">Maximum Eligible Home Loan Amount</div>
+            <div class="er-note" id="eliNote"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS STEPS -->
+<section class="section">
+  <div class="sec-inner">
+    <div class="sec-eye">HOW IT WORKS</div>
+    <div class="divider"></div>
+    <h2 class="sec-title">Simple 5-Step <span>Loan Process</span></h2>
+    <p class="sec-sub">From application to disbursement, FinProp makes your home loan journey smooth and transparent.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Check Eligibility</div>
+        <div class="step-desc">Use our calculator or speak to our advisor to confirm your loan eligibility instantly.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Submit Documents</div>
+        <div class="step-desc">Provide KYC, income proof, and property documents. We handle the rest.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Loan Processing</div>
+        <div class="step-desc">Our team verifies your application and coordinates with the lender for fast processing.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-title">Sanction Letter</div>
+        <div class="step-desc">Receive your official sanction letter with approved loan amount, rate, and terms.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-title">Disbursement</div>
+        <div class="step-desc">Funds are directly transferred to the seller or builder. Move into your dream home!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCUMENTS REQUIRED -->
+<section class="section alt">
+  <div class="sec-inner">
+    <div class="sec-eye">DOCUMENTS</div>
+    <div class="divider"></div>
+    <h2 class="sec-title">Documents <span>Required</span></h2>
+    <p class="sec-sub">Prepare these documents in advance for a quick and smooth loan approval process.</p>
+    <div class="docs-grid">
+      <div class="doc-group">
+        <h4><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> KYC Documents</h4>
+        <ul class="doc-list">
+          <li>PAN Card (mandatory)</li>
+          <li>Aadhaar Card / Passport / Voter ID</li>
+          <li>Passport-size photographs (2–4)</li>
+          <li>Signature proof</li>
+        </ul>
+      </div>
+      <div class="doc-group">
+        <h4><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Income Documents — Salaried</h4>
+        <ul class="doc-list">
+          <li>Latest 3 months salary slips</li>
+          <li>Form 16 / ITR for last 2 years</li>
+          <li>Bank statements for last 6 months</li>
+          <li>Employment certificate / appointment letter</li>
+        </ul>
+      </div>
+      <div class="doc-group">
+        <h4><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Income Documents — Self Employed</h4>
+        <ul class="doc-list">
+          <li>ITR with computation for last 3 years</li>
+          <li>Profit &amp; Loss statement, Balance Sheet</li>
+          <li>Bank statements for last 12 months</li>
+          <li>Business registration / GST certificate</li>
+        </ul>
+      </div>
+      <div class="doc-group">
+        <h4><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Property Documents</h4>
+        <ul class="doc-list">
+          <li>Sale agreement / allotment letter</li>
+          <li>Title deed / chain of documents</li>
+          <li>Approved building plan</li>
+          <li>Property tax receipts</li>
+          <li>NOC from society / builder</li>
+          <li>Encumbrance certificate</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="sec-inner">
+    <div class="sec-eye">FAQ</div>
+    <div class="divider"></div>
+    <h2 class="sec-title">Frequently Asked <span>Questions</span></h2>
+    <p class="sec-sub" style="margin-bottom:1.5rem;">Everything you need to know about home loans before you apply.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What is the minimum salary required to get a home loan?
+          <svg class="arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">Most lenders require a minimum net monthly income of &#8377;25,000 – &#8377;30,000 for salaried applicants. For self-employed, annual profit should typically be &#8377;3–4 lakhs or more. FinProp helps you find lenders that match your specific income profile.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How much home loan can I get on my salary?
+          <svg class="arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">Generally, banks offer home loans up to 60–65 times your monthly net income (FOIR below 50%). For example, with a &#8377;50,000 monthly income you can typically be eligible for &#8377;30–35 lakhs. Use our Eligibility Calculator above for a personalised estimate.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What is the maximum tenure for a home loan?
+          <svg class="arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">Most banks offer home loan tenures up to 30 years. The maximum tenure depends on your age at the time of loan — typically (65 minus your current age). A longer tenure reduces your monthly EMI but increases total interest paid.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What is the difference between fixed and floating interest rates?
+          <svg class="arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">A fixed rate stays constant for the entire loan tenure — good for budgeting. A floating rate changes with market conditions (repo rate changes), which can be lower initially but may fluctuate. Most borrowers prefer floating rates as they tend to be lower overall. FinProp advisors help you choose the right option.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can I get a home loan with a low CIBIL score?
+          <svg class="arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">A CIBIL score above 750 is ideal for the best rates. Scores between 650–749 may still qualify but at higher rates. Below 650 makes approval difficult. FinProp can advise you on improving your credit score and finding lenders with flexible norms.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What are the tax benefits on a home loan?
+          <svg class="arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">Under the Income Tax Act: Section 80C allows deduction up to &#8377;1.5 lakh on principal repayment. Section 24(b) allows deduction up to &#8377;2 lakh on interest paid (for self-occupied property). First-time buyers may also claim additional &#8377;50,000 under Section 80EEA.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How long does home loan approval take?
+          <svg class="arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">With complete documents, initial in-principle approval can come within 24–72 hours. Full sanction and disbursement typically takes 7–15 working days depending on the lender and property verification. FinProp streamlines this process to save you time.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can I prepay or foreclose my home loan?
+          <svg class="arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">Yes. For floating rate loans from banks, RBI guidelines prohibit prepayment/foreclosure penalties. For fixed rate loans or NBFCs, a prepayment charge of 2–4% may apply. Partial prepayment reduces your principal and can shorten your loan tenure or lower your EMI.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <h2>Ready to Buy Your <span>Dream Home?</span></h2>
+  <p>Talk to our home loan experts today. We compare 20+ lenders and get you the best rate — at no extra cost to you.</p>
+  <div class="cta-btns">
+    <button class="cta-btn-gold" onclick="openM()">Apply for Home Loan &rarr;</button>
+    <button class="cta-btn-white" onclick="document.getElementById('calculators').scrollIntoView({behavior:'smooth'})">Calculate EMI First</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="ft-grid">
+    <div>
+      <div class="ft-logo"><img src="images/Aryan%20logo.png" alt="FinProp">
+        <div><div class="logo-name">FinProp</div><div class="logo-tag">Management Pvt. Ltd.</div></div>
+      </div>
+      <p class="ft-about">Comprehensive financial solutions and real estate services to help you grow and secure your future.</p>
+      <div class="soc-row">
+        <a class="soc-a" href="#">f</a><a class="soc-a" href="#">in</a>
+        <a class="soc-a" href="#">X</a><a class="soc-a" href="#">Li</a>
+      </div>
+    </div>
+    <div class="fc">
+      <h4>Finance Services</h4>
+      <a href="home-loan.html">Home Loan</a>
+      <a href="finance-page.html">Business Loan</a>
+      <a href="finance-page.html">Investment Planning</a>
+      <a href="finance-page.html">Insurance Advisory</a>
+      <a href="finance-page.html">Tax Consulting</a>
+    </div>
+    <div class="fc">
+      <h4>Our World</h4>
+      <a href="index.html#about">About Us</a>
+      <a href="real-estate.html">Real Estate</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="interior-design.html">Interior Design</a>
+      <a href="index.html#testimonials">Testimonials</a>
+    </div>
+    <div class="fc">
+      <h4>Contact</h4>
+      <div class="fc-ci">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <a href="mailto:finprop.support@gmail.com">finprop.support@gmail.com</a>
+      </div>
+      <div class="fc-ci">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <p>Pune, Maharashtra</p>
+      </div>
+      <div class="fc-ci">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.09a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16l.19.92z"/></svg>
+        <p>+91 98765 43210</p>
+      </div>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span>&copy; 2026 FinProp Management Pvt. Ltd. All rights reserved.</span>
+    <span><a href="terms-and-conditions.html">Terms &amp; Conditions</a> &nbsp;|&nbsp; <a href="privacy-policy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="refund-cancellation-policy.html">Refund &amp; Cancellation</a> &nbsp;|&nbsp; <a href="disclaimer.html">Disclaimer</a> &nbsp;|&nbsp; <a href="cookie-policy.html">Cookie Policy</a></span>
+  </div>
+</footer>
+
+<!-- CONTACT MODAL -->
+<div class="mbg" id="mBg">
+  <div class="mbox">
+    <button class="mx" onclick="closeM()">&#x2715;</button>
+    <div class="mt">Apply for Home Loan</div>
+    <div class="ms">Our expert will call you back within 2 hours.</div>
+    <form onsubmit="sendM(event)">
+      <div class="mfg"><label>Full Name *</label><input type="text" id="mN" required placeholder="Your full name"></div>
+      <div class="mfg"><label>Phone *</label><input type="tel" id="mP" required placeholder="+91 XXXXX XXXXX"></div>
+      <div class="mfg"><label>Email</label><input type="email" id="mE" placeholder="you@example.com"></div>
+      <div class="mfg">
+        <label>Loan Type</label>
+        <select id="mS">
+          <option value="Home Purchase Loan">Home Purchase Loan</option>
+          <option value="Home Construction Loan">Home Construction Loan</option>
+          <option value="Home Renovation Loan">Home Renovation Loan</option>
+          <option value="Balance Transfer">Balance Transfer</option>
+          <option value="NRI Home Loan">NRI Home Loan</option>
+        </select>
+      </div>
+      <div class="mfg"><label>Loan Amount Required (&#8377;)</label><input type="number" id="mAmt" placeholder="e.g. 5000000"></div>
+      <div class="mfg"><label>Message</label><textarea id="mM" placeholder="Any specific requirements?"></textarea></div>
+      <button type="submit" class="msub">Submit Application &rarr;</button>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast">Application submitted! We will call you within 2 hours.</div>
+
+<script>
+/* NAV */
+function toggleNav(){document.getElementById('navUl').classList.toggle('open');}
+document.addEventListener('click',function(e){
+  var ul=document.getElementById('navUl');
+  if(ul.classList.contains('open')&&!e.target.closest('.navbar'))ul.classList.remove('open');
+});
+
+/* MODAL */
+var mBg=document.getElementById('mBg');
+function openM(){mBg.classList.add('show');document.body.style.overflow='hidden';}
+function closeM(){mBg.classList.remove('show');document.body.style.overflow='';}
+mBg.addEventListener('click',function(e){if(e.target===mBg)closeM();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});
+
+function sendM(e){
+  e.preventDefault();
+  var n=document.getElementById('mN').value, p=document.getElementById('mP').value,
+      em=document.getElementById('mE').value, s=document.getElementById('mS').value,
+      amt=document.getElementById('mAmt').value, m=document.getElementById('mM').value;
+  var sub=encodeURIComponent('Home Loan Application – '+s+' | '+n);
+  var body=encodeURIComponent('Name: '+n+'\nPhone: '+p+'\nEmail: '+em+'\nLoan Type: '+s+'\nAmount: ₹'+amt+'\n\n'+m);
+  window.location.href='mailto:finprop.support@gmail.com?subject='+sub+'&body='+body;
+  closeM(); e.target.reset();
+  var t=document.getElementById('toast'); t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},3500);
+}
+
+/* FORMAT */
+function fmt(n){
+  if(n>=10000000)return '&#8377;'+(n/10000000).toFixed(2)+' Cr';
+  if(n>=100000)return '&#8377;'+(n/100000).toFixed(2)+' L';
+  return '&#8377;'+Math.round(n).toLocaleString('en-IN');
+}
+function fmtPlain(n){
+  if(n>=10000000)return '₹'+(n/10000000).toFixed(2)+' Cr';
+  if(n>=100000)return '₹'+(n/100000).toFixed(2)+' L';
+  return '₹'+Math.round(n).toLocaleString('en-IN');
+}
+
+/* EMI CALCULATOR */
+function calcEMI(){
+  var P=parseFloat(document.getElementById('emiAmt').value)||0;
+  var r=parseFloat(document.getElementById('emiRate').value)||0;
+  var y=parseInt(document.getElementById('emiTen').value)||0;
+  if(!P||!r||!y){
+    document.getElementById('rEmi').textContent='₹0';
+    document.getElementById('rInt').textContent='₹0';
+    document.getElementById('rTot').textContent='₹0'; return;
+  }
+  var mr=r/1200, n=y*12;
+  var emi=(P*mr*Math.pow(1+mr,n))/(Math.pow(1+mr,n)-1);
+  var tot=emi*n, int=tot-P;
+  document.getElementById('rEmi').textContent=fmtPlain(Math.round(emi));
+  document.getElementById('rInt').textContent=fmtPlain(Math.round(int));
+  document.getElementById('rTot').textContent=fmtPlain(Math.round(tot));
+}
+
+/* ELIGIBILITY CALCULATOR */
+function calcEli(){
+  var inc=parseFloat(document.getElementById('eliInc').value)||0;
+  var age=parseInt(document.getElementById('eliAge').value)||0;
+  var emp=document.getElementById('eliEmp').value;
+  var cred=parseInt(document.getElementById('eliCred').value);
+  var res=document.getElementById('eliRes');
+  if(!inc||!age||!emp||isNaN(cred)){res.style.display='none';return;}
+  var m=60;
+  if(emp==='salaried')m=65; else if(emp==='business')m=55;
+  if(cred>=750)m+=5; else if(cred>=700)m+=2; else if(cred<650)m-=10;
+  var yl=60-age;
+  if(yl<10)m=Math.min(m,30); else if(yl<20)m=Math.min(m,50);
+  if(m<0)m=0;
+  var el=inc*m;
+  document.getElementById('eliVal').textContent=fmtPlain(Math.round(el));
+  document.getElementById('eliNote').textContent=
+    cred>=750?'Excellent profile – very high approval chance':
+    cred>=700?'Good profile – strong eligibility':
+    cred>=650?'Fair profile – moderate eligibility':
+    'Low credit score – consider improving before applying';
+  res.style.display='block';
+}
+
+/* FAQ ACCORDION */
+function toggleFaq(btn){
+  var item=btn.closest('.faq-item');
+  var isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});
+  if(!isOpen)item.classList.add('open');
+}
+</script>
+</body>
+</html>

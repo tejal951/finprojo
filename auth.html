@@ -1,0 +1,2586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Portal &bull; Sign In & Sign Up &bull; FinProp Management Pvt. Ltd.</title>
+  <link rel="icon" type="image/png" href="images/finprop-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth-sync.css?v=4.7">
+  <script src="admin/session.js?v=7"></script>
+  <style>
+    :root {
+      --bg: transparent;
+      --card-bg: rgba(20, 14, 10, 0.42);
+      --card-border: rgba(255, 255, 255, 0.26);
+      --gold: #D4AF6A;
+      --gold-light: #F2D69B;
+      --gold-dark: #A37E58;
+      --text: #F7EFE6;
+      --text-muted: rgba(255, 255, 255, 0.72);
+      --font-serif: "Cinzel", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --rake: -14deg;
+      --sweep: -130%;
+      --blade-w: 120%;
+    }
+
+    /* Strictly suppress any mailbox modal or toast popups on the auth page */
+    #fpMailboxModal,
+    .fp-mailbox-modal-bg,
+    .fp-mailbox-card,
+    .fp-email-toast,
+    [class*="fp-mailbox"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      overflow: hidden !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: #0D0907;
+    }
+
+    body {
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .auth-site-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: #0D0907;
+    }
+    .auth-site-bg iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      transform: scale(1.03);
+      transform-origin: center top;
+      filter: brightness(0.92);
+    }
+    .auth-glass-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: rgba(13, 9, 7, 0.16);
+      -webkit-backdrop-filter: blur(8px) saturate(140%);
+      backdrop-filter: blur(8px) saturate(140%);
+    }
+
+    /* Ambient noise & grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      background: radial-gradient(rgba(212, 175, 106, 0.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+
+    html.fp-auth-embed,
+    html.fp-auth-embed body {
+      background: transparent !important;
+    }
+    html.fp-auth-embed .auth-site-bg,
+    html.fp-auth-embed .auth-glass-veil,
+    html.fp-auth-embed .auth-header,
+    html.fp-auth-embed footer,
+    html.fp-auth-embed .back-home-link {
+      display: none !important;
+    }
+    html.fp-auth-embed .auth-main {
+      min-height: 100vh;
+      padding-top: 2.2rem;
+    }
+    html.fp-auth-embed .auth-card {
+      background: rgba(20, 14, 10, 0.55);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      backdrop-filter: blur(22px) saturate(160%);
+    }
+
+    /* ── Top Header ── */
+    .auth-header {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.5rem clamp(1.25rem, 4vw, 3rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 10;
+    }
+
+    .auth-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .auth-logo img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+    }
+
+    .back-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(20, 14, 10, 0.38);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      backdrop-filter: blur(16px) saturate(150%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: all 0.25s;
+    }
+
+    .back-home-link:hover {
+      background: rgba(212, 175, 106, 0.18);
+      border-color: var(--gold);
+      color: #FFF;
+      transform: translateX(-3px);
+    }
+
+    .back-home-link svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* ── Main Container ── */
+    .auth-main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 3rem;
+      position: relative;
+      z-index: 5;
+      cursor: pointer;
+    }
+
+    .auth-card-wrap {
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+      cursor: auto;
+    }
+
+    .auth-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      box-shadow:
+        0 22px 50px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      backdrop-filter: blur(22px) saturate(160%);
+      position: relative;
+      overflow: hidden;
+      transition: height 0.35s ease, border-color 0.3s ease;
+    }
+
+    .auth-card:hover {
+      border-color: rgba(212, 175, 106, 0.45);
+    }
+
+    /* ── Blade Sweep Elements (as seen in user snippet) ── */
+    .auth__band {
+      position: absolute;
+      inset: -20px -25%;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+      transform: skewX(var(--rake)) translateX(var(--sweep));
+      will-change: transform;
+      background: linear-gradient(135deg, rgba(20, 14, 10, 0.98), rgba(8, 5, 4, 0.99));
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.95);
+      opacity: 0;
+    }
+
+    .auth-card.is-sweeping .auth__band {
+      opacity: 1;
+    }
+
+    .band__edge {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, #F5DEB3, #D4AF6A 40%, #B8860B 80%, #F5DEB3);
+      box-shadow:
+        0 0 18px rgba(212, 175, 106, 0.9),
+        0 0 35px rgba(212, 175, 106, 0.6),
+        0 0 60px rgba(212, 175, 106, 0.35);
+    }
+
+    .band__edge--lead {
+      left: 0;
+    }
+
+    .band__edge--trail {
+      right: 0;
+    }
+
+    .band__inner {
+      position: absolute;
+      inset: 20px 20%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transform: translateX(calc(-1 * var(--sweep))) skewX(calc(-1 * var(--rake)));
+      will-change: transform;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .band__page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .band__page .auth-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .welcome_title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 4vw, 2.2rem);
+      font-weight: 700;
+      color: #FFF;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .welcome_title em {
+      color: var(--gold-light);
+      font-style: italic;
+      font-family: Georgia, serif;
+    }
+
+    /* ── Panes (Login vs Signup) ── */
+    .auth-panes {
+      position: relative;
+      width: 100%;
+    }
+
+    .auth__pane {
+      padding: 2.25rem 2rem 2rem;
+      opacity: 0;
+      transform: scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      display: none;
+    }
+
+    .auth__pane.is-on {
+      display: block;
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .fp-admin-auth #signupPane,
+    .fp-admin-auth #loginPane .pane-toggle-row {
+      display: none !important;
+    }
+
+    .pane-header {
+      text-align: center;
+      margin-bottom: 1.6rem;
+    }
+
+    .pane-kicker {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .pane-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #FFF;
+      line-height: 1.2;
+    }
+
+    .pane-title em {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .pane-sub {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin-top: 0.4rem;
+      line-height: 1.5;
+    }
+
+    /* ── Google Interactive Button ── */
+    .google-auth-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: #1F1F1F;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .google-auth-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+
+    .google-auth-btn:hover {
+      background: #F8FAFC;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .google-auth-btn:hover::after {
+      transform: translateX(100%);
+    }
+
+    .google-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Divider */
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.4rem 0;
+      color: rgba(255, 255, 255, 0.35);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(212, 175, 106, 0.18);
+    }
+
+    /* ── Form Controls ── */
+    .form-group {
+      margin-bottom: 1.1rem;
+      text-align: left;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 0.45rem;
+      letter-spacing: 0.02em;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-input {
+      width: 100%;
+      background: rgba(15, 10, 8, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 0.8rem 1rem 0.8rem 2.5rem;
+      color: #FFF;
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: all 0.22s ease;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.2), 0 4px 12px rgba(0, 0, 0, 0.3);
+      background: rgba(22, 15, 12, 0.62);
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 0.85rem;
+      width: 17px;
+      height: 17px;
+      stroke: rgba(212, 175, 106, 0.7);
+      fill: none;
+      stroke-width: 2;
+      pointer-events: none;
+    }
+
+    .toggle-pwd {
+      position: absolute;
+      right: 0.85rem;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      padding: 0.2rem;
+      display: grid;
+      place-items: center;
+      transition: color 0.2s;
+    }
+
+    .toggle-pwd:hover {
+      color: var(--gold);
+    }
+
+    .toggle-pwd svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* ── OTP Verification Styles ── */
+    #suEmail {
+      padding-right: 112px;
+    }
+
+    .otp-send-inline-btn {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(135deg, rgba(212, 175, 106, 0.3), rgba(184, 142, 74, 0.45));
+      border: 1px solid var(--gold);
+      color: #FFF;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .otp-send-inline-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #E2C485, #D4AF6A);
+      color: #140E0A;
+      box-shadow: 0 2px 12px rgba(212, 175, 106, 0.5);
+    }
+
+    .otp-send-inline-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      border-color: rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .otp-boxes {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .otp-digit {
+      width: 100%;
+      height: 52px;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(15, 10, 8, 0.85);
+      border: 1px solid rgba(212, 175, 106, 0.3);
+      border-radius: 10px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .otp-digit:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.25), 0 4px 12px rgba(0, 0, 0, 0.4);
+      background: rgba(25, 18, 14, 0.98);
+      transform: translateY(-2px);
+    }
+
+    .otp-digit.is-filled {
+      border-color: rgba(212, 175, 106, 0.6);
+      background: rgba(30, 22, 17, 0.9);
+    }
+
+    .otp-status-row {
+      margin-top: 0.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .otp-status-text {
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .otp-status-text.is-processing {
+      color: #facc15;
+      font-weight: 600;
+    }
+
+    .otp-status-text.sent,
+    .otp-status-text.is-success {
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    .otp-status-text.is-error {
+      color: #ef4444;
+      font-weight: 600;
+    }
+
+    /* Row options (Remember me, Forgot pwd) */
+    .form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      font-size: 0.8rem;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      accent-color: var(--gold);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .forgot-link:hover {
+      color: var(--gold-light);
+      text-decoration: underline;
+    }
+
+    /* ── Form alerts: red = missing info, yellow = processing, green = success ── */
+    .form-alert {
+      display: none;
+      align-items: center;
+      gap: 0.65rem;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.75rem 1rem;
+      border-radius: 9px;
+      margin-bottom: 1.15rem;
+      line-height: 1.4;
+      animation: fpFadeIn 0.22s ease;
+    }
+
+    .form-alert.is-visible {
+      display: flex;
+    }
+
+    .form-alert svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+    }
+
+    .form-alert.is-processing {
+      background: rgba(234, 179, 8, 0.16);
+      border-color: rgba(250, 204, 21, 0.55);
+      color: #fde68a;
+    }
+
+    .form-alert.is-success {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+    }
+
+    .form-input.is-invalid {
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25), 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+      background: rgba(36, 16, 16, 0.95) !important;
+    }
+
+    .otp-digit.is-invalid {
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25) !important;
+      background: rgba(36, 16, 16, 0.95) !important;
+    }
+
+    .field-error-msg {
+      display: none;
+      color: #ef4444;
+      font-size: 0.74rem;
+      font-weight: 600;
+      margin-top: 0.38rem;
+      line-height: 1.35;
+      align-items: center;
+      gap: 0.35rem;
+      animation: fpFadeIn 0.2s ease;
+    }
+
+    .field-error-msg.is-processing {
+      color: #facc15;
+    }
+
+    .field-error-msg.is-success {
+      color: #4ade80;
+    }
+
+    .field-hint {
+      margin-top: 0.38rem;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      line-height: 1.4;
+    }
+
+    .field-error-msg.is-visible {
+      display: flex;
+    }
+
+    .field-error-msg svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    .checkbox-label.is-invalid span {
+      color: #ef4444 !important;
+      font-weight: 600;
+    }
+
+    @keyframes fpShake {
+      0%, 100% { transform: translateX(0); }
+      15%, 55%, 85% { transform: translateX(-6px); }
+      35%, 70% { transform: translateX(6px); }
+    }
+
+    .fp-shake {
+      animation: fpShake 0.4s ease !important;
+    }
+
+    @keyframes fpFadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Submit Button ── */
+    .auth-submit-btn {
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 11px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #E2C485 0%, #D4AF6A 40%, #A87D43 100%);
+      color: #140E0A;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(212, 175, 106, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .auth-submit-btn:hover {
+      background: linear-gradient(135deg, #F0D59D 0%, #E2C485 40%, #B88E4A 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(212, 175, 106, 0.5);
+    }
+
+    .auth-submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .auth-submit-btn.is-loading {
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(20, 14, 10, 0.3);
+      border-top-color: #140E0A;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: none;
+    }
+
+    .auth-submit-btn.is-loading .spinner {
+      display: block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ── Footer Switch Trigger (Slices with blade) ── */
+    .pane-toggle-row {
+      text-align: center;
+      margin-top: 1.4rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .pane-toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--gold);
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 0.3rem;
+      font-size: 0.85rem;
+      text-decoration: underline;
+      transition: color 0.2s;
+    }
+
+    .pane-toggle-btn:hover {
+      color: var(--gold-light);
+    }
+
+    /* ── Google Simulated Interactive Modal ── */
+    .g-modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 7, 5, 0.82);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      z-index: 10010;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .g-modal-bg.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .g-card {
+      background: #FFFFFF;
+      color: #1F1F1F;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 20px;
+      padding: 2.2rem 2rem 2rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      position: relative;
+      transform: scale(0.92);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .g-modal-bg.is-open .g-card {
+      transform: scale(1);
+    }
+
+    .g-card-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .g-card-logo {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 0.75rem;
+    }
+
+    .g-card-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #1F1F1F;
+      margin-bottom: 0.25rem;
+    }
+
+    .g-card-sub {
+      font-size: 0.86rem;
+      color: #5F6368;
+    }
+
+    .g-account-list {
+      list-style: none;
+      border: 1px solid #E0E0E0;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .g-account-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid #EFEFEF;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .g-account-item:last-child {
+      border-bottom: none;
+    }
+
+    .g-account-item:hover {
+      background: #F8F9FA;
+    }
+
+    .g-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #1A73E8;
+      color: #FFF;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .g-avatar.priya {
+      background: #E37400;
+    }
+
+    .g-account-info {
+      flex: 1;
+      text-align: left;
+      line-height: 1.25;
+    }
+
+    .g-account-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #202124;
+    }
+
+    .g-account-email {
+      font-size: 0.78rem;
+      color: #5F6368;
+    }
+
+    .g-custom-email-input {
+      display: none;
+      margin-bottom: 1rem;
+    }
+
+    .g-custom-email-input.is-visible {
+      display: block;
+    }
+
+    .g-input {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid #DADCE0;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .g-input:focus {
+      border-color: #1A73E8;
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+    }
+
+    .g-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: #5F6368;
+    }
+
+    .g-cancel-btn {
+      background: transparent;
+      border: none;
+      color: #1A73E8;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.5rem 0.8rem;
+      border-radius: 6px;
+    }
+
+    .g-cancel-btn:hover {
+      background: #F1F3F4;
+    }
+
+    .terms-consent-overlay[hidden] {
+      display: none !important;
+    }
+
+    .terms-consent-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20000;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(5, 4, 3, 0.82);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .terms-consent-card {
+      width: min(560px, 100%);
+      max-height: min(90vh, 760px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: clamp(1.25rem, 5vw, 2rem);
+      border: 1px solid rgba(212, 175, 106, 0.48);
+      border-radius: 18px;
+      background: #17110d;
+      color: var(--text);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+    }
+
+    .terms-consent-card h2 {
+      margin: 0.35rem 0 0.6rem;
+      font: 700 1.5rem/1.25 var(--font-serif);
+      color: var(--gold-light);
+    }
+
+    .terms-consent-card p {
+      margin: 0.5rem 0 1rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .terms-consent-body {
+      max-height: min(42vh, 360px);
+      min-height: 170px;
+      overflow-y: auto;
+      padding: 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.22);
+      overscroll-behavior: contain;
+    }
+
+    .terms-consent-body h3 {
+      margin: 0.85rem 0 0.25rem;
+      color: var(--gold-light);
+      font: 700 0.9rem/1.35 var(--font-sans);
+    }
+
+    .terms-consent-body h3:first-child { margin-top: 0; }
+
+    .terms-consent-body p,
+    .terms-consent-body li {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.78rem;
+      line-height: 1.55;
+    }
+
+    .terms-consent-body p { margin: 0.35rem 0; }
+    .terms-consent-body ul { margin: 0.25rem 0 0.55rem; padding-left: 1.1rem; }
+    .terms-consent-body li { margin: 0.2rem 0; }
+
+    .terms-consent-approval {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin: 1.2rem 0;
+      color: var(--text);
+      font-size: 0.86rem;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    .terms-consent-approval input {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.1rem;
+      flex: 0 0 auto;
+      accent-color: var(--gold);
+    }
+
+    .terms-consent-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.7rem;
+      margin-top: 1.25rem;
+    }
+
+    .terms-consent-actions button {
+      min-height: 42px;
+      padding: 0.65rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      color: var(--text);
+      background: transparent;
+      font: 600 0.82rem var(--font-sans);
+      cursor: pointer;
+    }
+
+    .terms-consent-actions .terms-consent-continue {
+      border-color: transparent;
+      color: #2a1a12;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    }
+
+    .terms-consent-actions .terms-consent-continue:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    .auth-legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem 0.9rem;
+      margin-top: 0.7rem;
+    }
+
+    .auth-legal-links a {
+      color: var(--gold-light);
+      font-size: 0.74rem;
+      text-decoration: none;
+    }
+
+    .auth-legal-links a:hover { text-decoration: underline; }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .auth-card {
+        border-radius: 18px;
+      }
+      .auth__pane {
+        padding: 1.75rem 1.25rem 1.5rem;
+      }
+      .pane-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .otp-boxes {
+        gap: 0.35rem;
+      }
+      .otp-digit {
+        height: 44px;
+        font-size: 1.15rem;
+        border-radius: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-site-bg" aria-hidden="true">
+    <iframe id="authBgFrame" title="FinProp website background" tabindex="-1" loading="eager" sandbox="allow-scripts allow-same-origin"></iframe>
+  </div>
+  <div class="auth-glass-veil" aria-hidden="true"></div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var embed = params.get('embed') === '1';
+      var nextAdmin = params.get('next') === 'admin';
+      if (!embed && !nextAdmin) {
+        window.location.replace('index.html');
+        return;
+      }
+      if (nextAdmin) document.documentElement.classList.add('fp-admin-auth');
+      if (!nextAdmin && document.referrer) {
+        try {
+          var refPath = new URL(document.referrer);
+          if (refPath.origin === window.location.origin && /\/admin(\/|$)/i.test(refPath.pathname)) {
+            nextAdmin = true;
+          }
+        } catch (e) {}
+      }
+
+      if (params.get('embed') !== '1' && params.get('out') !== '1') {
+        try {
+          var adminSess = window.FinPropAdminSession && window.FinPropAdminSession.load();
+          if (adminSess && adminSess.email) {
+            var dest = '/admin/dashboard.html?stay=1';
+            try {
+              if (window.top && window.top !== window) {
+                window.top.location.replace(dest);
+                return;
+              }
+            } catch (e) {}
+            window.location.replace(dest);
+            return;
+          }
+        } catch (e) {}
+      }
+
+      var allowed = ['index.html', 'finance-page.html', 'real-estate.html', 'architecture.html', 'interior-design.html'];
+      var from = params.get('from') || '';
+      if (allowed.indexOf(from) === -1) {
+        try {
+          var ret = JSON.parse(sessionStorage.getItem('finprop_auth_return') || '{}');
+          from = ret.page || '';
+        } catch (e) { from = ''; }
+      }
+      if (allowed.indexOf(from) === -1 && document.referrer) {
+        try {
+          var ref = new URL(document.referrer);
+          if (ref.origin === window.location.origin) {
+            from = decodeURIComponent((ref.pathname.split('/').pop() || ''));
+          }
+        } catch (e) {}
+      }
+      if (nextAdmin) from = 'admin/dashboard.html';
+      else if (allowed.indexOf(from) === -1) from = 'index.html';
+      window.fpAuthReturnPage = from;
+
+      function leaveAuth() {
+        if (window.parent !== window && params.get('embed') === '1') {
+          try {
+            window.parent.postMessage({ type: 'fp-auth-dismiss' }, window.location.origin);
+          } catch (e) {}
+          return;
+        }
+        if (nextAdmin) {
+          try {
+            var stayAdmin = window.FinPropAdminSession && window.FinPropAdminSession.load();
+            if (stayAdmin && stayAdmin.email) {
+              window.location.replace('/admin/dashboard.html?stay=1');
+              return;
+            }
+          } catch (e) {}
+          return;
+        }
+        if (from && from !== 'auth.html') {
+          window.location.href = from;
+          return;
+        }
+        if (window.history.length > 1) window.history.back();
+      }
+      window.fpLeaveAuth = leaveAuth;
+
+      if (params.get('embed') === '1') {
+        document.documentElement.classList.add('fp-auth-embed');
+      } else {
+        var frame = document.getElementById('authBgFrame');
+        if (frame) {
+          var bgPage = (nextAdmin || (from && from.indexOf('admin/') === 0)) ? 'index.html' : from;
+          frame.src = bgPage + (bgPage.indexOf('?') >= 0 ? '&' : '?') + 'embedbg=1';
+        }
+      }
+
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('.auth-card, .g-modal-bg, .g-card, .google-auth-btn, #termsConsentModal')) return;
+        if (e.target.closest('input, select, textarea, label, button, a, .otp-digit, .otp-send-inline-btn')) return;
+        leaveAuth();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') leaveAuth();
+      });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var logo = document.getElementById('authLogoLink');
+        if (logo && from) logo.setAttribute('href', from);
+      });
+    })();
+  </script>
+
+  <!-- Top Navigation -->
+  <header class="auth-header">
+    <a class="auth-logo" href="index.html" id="authLogoLink" aria-label="FinProp Home">
+      <img src="images/finprop-logo-light.png" alt="FinProp Management Pvt. Ltd." width="605" height="293">
+    </a>
+  </header>
+
+  <!-- Auth Center Stage -->
+  <main class="auth-main">
+    <div class="auth-card-wrap">
+      <div class="auth-card" id="authCard" data-mode="signup">
+
+        <!-- ── THE BLADE SWEEP OVERLAY (from user's code screenshot) ── -->
+        <div class="auth__band" id="authBand">
+          <span class="band__edge band__edge--lead"></span>
+          <div class="band__inner">
+            <div class="band__page">
+              <span class="auth-kicker">FinProp Private Client Portal</span>
+              <h3 class="welcome_title" id="welcomeTitle">Create an <em>account.</em></h3>
+            </div>
+          </div>
+          <span class="band__edge band__edge--trail"></span>
+        </div>
+
+        <div class="auth-panes">
+          <!-- ── PANE 1: SIGN UP ── -->
+          <section class="auth__pane auth__pane--signup is-on" id="signupPane" aria-label="Create FinProp Account">
+            <div class="pane-header">
+              <span class="pane-kicker">Create Client Account</span>
+              <h1 class="pane-title">Begin Your <em>Journey.</em></h1>
+              <p class="pane-sub">Email, mobile number, and OTP verification are required before you can view private tools.</p>
+            </div>
+
+            <!-- Google Sign Up -->
+            <button type="button" class="google-auth-btn" id="googleSignupBtn">
+              <svg class="google-icon" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+              </svg>
+              <span>Continue with Google</span>
+            </button>
+
+            <div class="auth-divider">or create with email, phone &amp; OTP</div>
+
+            <form id="signupForm" novalidate>
+              <div class="form-alert" id="suFormAlert" role="alert">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span id="suFormAlertText">Please fill in all required details to create your account.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="suName">Full Name *</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <input type="text" id="suName" class="form-input" required placeholder="e.g. Vikramaditya Joshi" autocomplete="name">
+                </div>
+                <div class="field-error-msg" id="suNameError"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="suEmail">Email Address *</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <input type="email" id="suEmail" class="form-input" required placeholder="you@example.com" autocomplete="email">
+                  <button type="button" class="otp-send-inline-btn" id="sendOtpBtn">Send Code</button>
+                </div>
+                <div class="field-error-msg" id="suEmailError"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="suPhone">Phone Number *</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <input type="tel" id="suPhone" class="form-input" required placeholder="+91 98765 43210" autocomplete="tel">
+                </div>
+                <div class="field-error-msg" id="suPhoneError"></div>
+                <p class="field-hint">Required. A 6-digit OTP is sent to your email to verify both email and mobile.</p>
+              </div>
+
+              <div class="form-group" id="otpGroup">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+                  <label class="form-label" style="margin-bottom:0;">Email &amp; Phone Verification OTP *</label>
+                </div>
+                <div class="otp-boxes" id="otpBoxes">
+                  <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="Digit 1">
+                  <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 2">
+                  <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 3">
+                  <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 4">
+                  <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 5">
+                  <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]*" aria-label="Digit 6">
+                </div>
+                <div class="field-error-msg" id="suOtpError"></div>
+                <div class="otp-status-row">
+                  <span class="otp-status-text" id="otpStatusText">Enter name, email, and phone, then click Send Code to receive your 6-digit OTP</span>
+                </div>
+              </div>
+
+              <div class="form-options">
+                <label class="checkbox-label" id="suTermsLabel">
+                  <input type="checkbox" id="suTerms" required>
+                  <span>I agree to the Terms &amp; Conditions *</span>
+                </label>
+              </div>
+              <div class="field-error-msg" id="suTermsError" style="margin-top:-0.75rem; margin-bottom:1rem;"></div>
+
+              <button type="submit" class="auth-submit-btn" id="suSubmitBtn">
+                <span class="spinner"></span>
+                <span>Verify OTP &amp; Create Account &rarr;</span>
+              </button>
+            </form>
+
+          </section>
+
+          <!-- ── PANE 2: LOGIN ── -->
+          <section class="auth__pane auth__pane--login" id="loginPane" aria-label="Authorized Sign In" inert>
+            <div class="pane-header">
+              <span class="pane-kicker">Authorized Sign In</span>
+              <h2 class="pane-title">Portal <em>Access.</em></h2>
+              <p class="pane-sub">Sign in with the authorized email and password to open the control dashboard.</p>
+            </div>
+
+            <form id="loginForm" novalidate>
+              <div class="form-alert" id="liFormAlert" role="alert">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span id="liFormAlertText">Please enter your email and password.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="liEmail">Email Address *</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <input type="email" id="liEmail" class="form-input" required placeholder="Enter authorized email" autocomplete="username">
+                </div>
+                <div class="field-error-msg" id="liEmailError"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="liPassword">Password *</label>
+                <div class="input-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <input type="password" id="liPassword" class="form-input" required placeholder="Enter password" autocomplete="current-password">
+                  <button type="button" class="toggle-pwd" data-target="liPassword" aria-label="Show password">
+                    <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <div class="field-error-msg" id="liPasswordError"></div>
+              </div>
+
+              <button type="submit" class="auth-submit-btn" id="liSubmitBtn">
+                <span class="spinner"></span>
+                <span>Sign In &rarr;</span>
+              </button>
+            </form>
+
+            <div class="pane-toggle-row">
+              <span>New client?</span>
+              <button type="button" class="pane-toggle-btn" id="toSignupBtn">Create Account &rarr;</button>
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer style="text-align:center; padding:1.5rem 1rem 2.5rem; font-size:0.78rem; color:rgba(255,255,255,0.45); z-index:10; position:relative;">
+    <span>&copy; 2026 FinProp Management Pvt. Ltd.</span>
+    <nav class="auth-legal-links" aria-label="Legal policies">
+      <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="refund-cancellation-policy.html">Refund &amp; Cancellation</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="cookie-policy.html">Cookie Policy</a>
+      <a href="cookie-policy.html">Cookie Policy</a>
+    </nav>
+  </footer>
+
+  <div class="terms-consent-overlay" id="termsConsentModal" role="dialog" aria-modal="true" aria-labelledby="termsConsentTitle" aria-describedby="termsConsentDescription" hidden>
+    <div class="terms-consent-card">
+      <span class="pane-kicker" id="termsConsentKicker">Before you continue</span>
+      <h2 id="termsConsentTitle">Terms &amp; Conditions</h2>
+      <p id="termsConsentDescription">Read the terms below. Scroll to the end, tick the agreement, and continue.</p>
+      <div class="terms-consent-body" id="termsConsentBody" tabindex="0" role="document" aria-label="FinProp Terms and Conditions">
+        <h3>1. Acceptance and website information</h3>
+        <p>These terms apply when you access or use the FinProp Management Pvt. Ltd. (“FinProp”) website, create an account, submit an enquiry, or request a service. By continuing, you agree to these terms. Website content is for information only; it is not a final offer, booking confirmation, lender sanction, legal opinion, or service contract. A paid service or transaction requires the applicable written agreement.</p>
+        <p>Prices, property details, specifications, images, offers, and availability may change without notice and must be reconfirmed. Images, videos, renders, floor plans, sample finishes, and visualisations are illustrative and may differ from actual property or completed work.</p>
+        <h3>2. Acceptable use and intellectual property</h3>
+        <p>Provide accurate details. Do not misuse the website, submit false information, impersonate another person, interfere with the website, or attempt unauthorised access. FinProp’s logo, text, images, videos, and designs may not be copied, scraped, republished, distributed, or commercially reused without written permission, except where law permits.</p>
+        <h3>3. Finance and loans</h3>
+        <p>Loan or finance approval is subject to the relevant bank or NBFC’s verification, eligibility assessment, credit decision, and document requirements; FinProp cannot guarantee approval. Lenders set interest rates, EMI, tenure, fees, charges, and loan terms, which may change. Website calculators, estimates, examples, and projections are approximate, not a sanction or personalised financial advice. FinProp does not guarantee returns or assured advice unless a written agreement expressly provides it. You must provide correct KYC, income, identity, and property documents.</p>
+        <h3>4. Real estate</h3>
+        <p>Property availability, prices, specifications, incentives, and offers are subject to developer or owner confirmation. A booking is confirmed only under the applicable written agreement and after payment is acknowledged by an authorised recipient in a receipt. Token or booking amounts, brokerage or commission, taxes, cancellation charges, and refund terms must be disclosed in writing before payment.</p>
+        <p>Buyers should independently verify applicable RERA registration, approvals, title, encumbrances, plans, and legal documents with qualified professionals. Site visits are subject to access and confirmation; cancellation or rescheduling rules will be communicated when arranged. To the extent permitted by law and unless agreed in writing, FinProp is not responsible for developer delays, title matters, or third-party commitments.</p>
+        <h3>5. Architecture and interior design</h3>
+        <p>The written proposal should define scope, deliverables, revisions, fees, and timeline. Unless agreed otherwise in writing, designs, drawings, plans, renders, and original work remain FinProp’s intellectual property until all agreed fees are paid; any licence or transfer is governed by the agreement. Client approval is required before execution. Changes after approval may cost extra. Materials, colours, brands, finishes, and site results may vary from samples or renders. Any warranty, maintenance, or defect-rectification period applies only if written. Timelines depend on approvals, site readiness, materials, and third parties.</p>
+        <h3>6. Third parties and events beyond control</h3>
+        <p>Lenders, developers, owners, vendors, payment providers, and service partners operate independently and are not controlled by FinProp. FinProp is not responsible for delay or non-performance caused by events beyond reasonable control, including natural events, public emergencies, utility or network failures, government action, or third-party disruption.</p>
+      </div>
+      <label class="terms-consent-approval">
+        <input type="checkbox" id="termsConsentApproval" disabled>
+        <span>I have read and agree to the Terms &amp; Conditions.</span>
+      </label>
+      <p id="termsConsentHint" role="status">Scroll to the end of the terms to enable the agreement checkbox.</p>
+      <div class="terms-consent-actions">
+        <button type="button" id="termsConsentCancel">Not now</button>
+        <button type="button" class="terms-consent-continue" id="termsConsentContinue" disabled>Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── GOOGLE INTERACTIVE ACCOUNT PICKER MODAL ── -->
+  <div class="g-modal-bg" id="gModal" role="dialog" aria-modal="true">
+    <div class="g-card">
+      <div class="g-card-header">
+        <svg class="g-card-logo" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+        </svg>
+        <h3 class="g-card-title">Choose an account</h3>
+        <p class="g-card-sub">to continue to <strong>FinProp Management Pvt. Ltd.</strong></p>
+      </div>
+
+      <ul class="g-account-list">
+        <li class="g-account-item" data-name="Alex Morgan" data-email="alex.investor@gmail.com">
+          <div class="g-avatar">A</div>
+          <div class="g-account-info">
+            <div class="g-account-name">Alex Morgan</div>
+            <div class="g-account-email">alex.investor@gmail.com</div>
+          </div>
+        </li>
+        <li class="g-account-item" data-name="Priya Sharma" data-email="priya.wealth@gmail.com">
+          <div class="g-avatar priya">P</div>
+          <div class="g-account-info">
+            <div class="g-account-name">Priya Sharma</div>
+            <div class="g-account-email">priya.wealth@gmail.com</div>
+          </div>
+        </li>
+        <li class="g-account-item" id="gUseCustomItem">
+          <div class="g-avatar" style="background:#5F6368;">+</div>
+          <div class="g-account-info">
+            <div class="g-account-name">Use another Google account</div>
+            <div class="g-account-email">Enter any Google email address</div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="g-custom-email-input" id="gCustomWrap">
+        <input type="email" class="g-input" id="gCustomEmail" placeholder="Enter your google email...">
+        <button type="button" class="auth-submit-btn" id="gCustomSubmit" style="margin-top:0.6rem; padding:0.6rem;">Continue with this account</button>
+      </div>
+
+      <div class="g-card-footer">
+        <span>To continue, Google will share your name and email with FinProp.</span>
+        <button type="button" class="g-cancel-btn" id="gCancelBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth-sync.js?v=4.14"></script>
+  <script>
+    (function () {
+      // Proactively destroy any legacy mailbox modals or toasts if injected
+      const eradicatePopups = () => {
+        document.querySelectorAll('#fpMailboxModal, .fp-mailbox-modal-bg, .fp-email-toast, .fp-mailbox-card, [class*="fp-mailbox"]').forEach(el => el.remove());
+      };
+      eradicatePopups();
+      document.addEventListener('DOMContentLoaded', eradicatePopups);
+      window.addEventListener('load', eradicatePopups);
+
+      const auth = document.getElementById('authCard');
+      const band = document.getElementById('authBand');
+      const welcomeTitle = document.getElementById('welcomeTitle');
+
+      const panes = {
+        signup: document.getElementById('signupPane'),
+        login: document.getElementById('loginPane')
+      };
+
+      const T = {
+        cover: 320,
+        full: 650
+      };
+
+      let isTransitioning = false;
+      const termsConsentAccepted = { signin: false, signup: false };
+      let pendingTermsContinuation = null;
+      let pendingTermsAction = '';
+      let termsConsentReturnFocus = null;
+      let termsReadToEnd = false;
+      const termsConsentModal = document.getElementById('termsConsentModal');
+      const termsConsentBody = document.getElementById('termsConsentBody');
+      const termsConsentApproval = document.getElementById('termsConsentApproval');
+      const termsConsentContinue = document.getElementById('termsConsentContinue');
+      const termsConsentHint = document.getElementById('termsConsentHint');
+
+      function updateTermsConsentReadState() {
+        termsReadToEnd = termsConsentBody.scrollTop + termsConsentBody.clientHeight >= termsConsentBody.scrollHeight - 4;
+        termsConsentApproval.disabled = !termsReadToEnd;
+        if (!termsReadToEnd) {
+          termsConsentApproval.checked = false;
+          termsConsentHint.textContent = 'Scroll to the end of the terms to enable the agreement checkbox.';
+        } else {
+          termsConsentHint.textContent = 'You reached the end. Tick the checkbox to continue.';
+        }
+        termsConsentContinue.disabled = !termsReadToEnd || !termsConsentApproval.checked;
+      }
+
+      function closeTermsConsent() {
+        termsConsentModal.hidden = true;
+        pendingTermsContinuation = null;
+        pendingTermsAction = '';
+        if (termsConsentReturnFocus && typeof termsConsentReturnFocus.focus === 'function') {
+          termsConsentReturnFocus.focus();
+        }
+      }
+
+      function requestTermsConsent(continuation, action) {
+        if (termsConsentAccepted[action]) {
+          continuation();
+          return;
+        }
+        pendingTermsContinuation = continuation;
+        pendingTermsAction = action;
+        termsConsentReturnFocus = document.activeElement;
+        termsReadToEnd = false;
+        termsConsentApproval.checked = false;
+        termsConsentApproval.disabled = true;
+        termsConsentContinue.disabled = true;
+        document.getElementById('termsConsentKicker').textContent =
+          action === 'signup' ? 'Before you sign up' : 'Before you sign in';
+        document.getElementById('termsConsentDescription').textContent =
+          'Read the terms below. Scroll to the end, tick the agreement, and continue.';
+        termsConsentModal.hidden = false;
+        termsConsentBody.scrollTop = 0;
+        termsConsentBody.focus();
+        setTimeout(updateTermsConsentReadState, 0);
+      }
+
+      termsConsentBody.addEventListener('scroll', updateTermsConsentReadState);
+      termsConsentApproval.addEventListener('change', () => {
+        termsConsentContinue.disabled = !termsReadToEnd || !termsConsentApproval.checked;
+      });
+
+      termsConsentContinue.addEventListener('click', () => {
+        if (!termsReadToEnd || !termsConsentApproval.checked || !pendingTermsAction) return;
+        termsConsentAccepted[pendingTermsAction] = true;
+        const action = pendingTermsAction;
+        const continuation = pendingTermsContinuation;
+        if (action === 'signup') {
+          const signupAgreement = document.getElementById('suTerms');
+          signupAgreement.checked = true;
+          signupAgreement.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        closeTermsConsent();
+        if (continuation) continuation();
+      });
+
+      document.getElementById('termsConsentCancel').addEventListener('click', closeTermsConsent);
+      termsConsentModal.addEventListener('click', (event) => {
+        if (event.target === termsConsentModal) closeTermsConsent();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (!termsConsentModal.hidden && event.key === 'Escape') {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          closeTermsConsent();
+        }
+      });
+
+      /* ── The Blade Sweep Transition (reproducing user screenshot mechanism) ── */
+      function transitionTo(next) {
+        if (isTransitioning || auth.dataset.mode === next) return;
+        isTransitioning = true;
+        auth.classList.add('is-sweeping');
+
+        const other = next === 'login' ? 'signup' : 'login';
+
+        // Title update inside the blade inner counter-transform
+        welcomeTitle.innerHTML = next === 'login'
+          ? 'Welcome <em>back.</em>'
+          : 'Create an <em>account.</em>';
+
+        // Animate blade across card
+        const sweepStart = next === 'login' ? '-130%' : '130%';
+        const sweepMid = '0%';
+        const sweepEnd = next === 'login' ? '130%' : '-130%';
+
+        auth.style.setProperty('--sweep', sweepStart);
+
+        // Frame 1: start sweep to middle
+        requestAnimationFrame(() => {
+          band.style.transition = `transform ${T.full}ms cubic-bezier(0.16, 1, 0.3, 1)`;
+          auth.style.setProperty('--sweep', sweepEnd);
+        });
+
+        // Trade places under the dark skewed blade
+        setTimeout(() => {
+          auth.dataset.mode = next;
+          panes[other].classList.remove('is-on');
+          panes[next].classList.add('is-on');
+          panes[other].inert = true;
+          panes[next].inert = false;
+        }, T.cover);
+
+        // Cleanup after travel completes
+        setTimeout(() => {
+          band.style.transition = 'none';
+          auth.classList.remove('is-sweeping');
+          isTransitioning = false;
+        }, T.full + 50);
+      }
+
+      document.getElementById('toSignupBtn').addEventListener('click', () => {
+        requestTermsConsent(() => transitionTo('signup'), 'signup');
+      });
+
+      const adminLogin = document.documentElement.classList.contains('fp-admin-auth');
+      if (adminLogin) {
+        auth.dataset.mode = 'login';
+        panes.signup.classList.remove('is-on');
+        panes.signup.inert = true;
+        panes.login.classList.add('is-on');
+        panes.login.inert = false;
+        welcomeTitle.innerHTML = 'Welcome <em>back.</em>';
+      } else if (window.location.hash === '#login') {
+        transitionTo('login');
+      }
+      if (!adminLogin && new URLSearchParams(window.location.search).get('embed') === '1' && window.location.hash !== '#login') {
+        requestTermsConsent(() => {}, 'signup');
+      }
+
+      /* ── Password show/hide ── */
+      document.querySelectorAll('.toggle-pwd').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-target');
+          const input = document.getElementById(id);
+          if (input.type === 'password') {
+            input.type = 'text';
+            btn.style.color = '#D4AF6A';
+          } else {
+            input.type = 'password';
+            btn.style.color = '';
+          }
+        });
+      });
+
+      /* ── Form validation helpers: error=red, processing=yellow, success=green ── */
+      function toneClass(tone) {
+        if (tone === 'processing') return 'is-processing';
+        if (tone === 'success') return 'is-success';
+        return 'is-error';
+      }
+
+      function setFieldError(inputEl, errorEl, message, tone) {
+        const kind = tone || 'error';
+        if (inputEl) {
+          if (kind === 'error') {
+            inputEl.classList.add('is-invalid');
+            inputEl.classList.remove('fp-shake');
+            void inputEl.offsetWidth;
+            inputEl.classList.add('fp-shake');
+          } else {
+            inputEl.classList.remove('is-invalid', 'fp-shake');
+          }
+        }
+        if (errorEl) {
+          errorEl.innerHTML = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>${message}</span>`;
+          errorEl.classList.add('is-visible');
+          errorEl.classList.remove('is-error', 'is-processing', 'is-success');
+          errorEl.classList.add(toneClass(kind));
+        }
+      }
+
+      function clearFieldError(inputEl, errorEl) {
+        if (inputEl) {
+          inputEl.classList.remove('is-invalid', 'fp-shake');
+        }
+        if (errorEl) {
+          errorEl.textContent = '';
+          errorEl.classList.remove('is-visible', 'is-error', 'is-processing', 'is-success');
+        }
+      }
+
+      function showFormAlert(alertEl, textEl, message, tone) {
+        if (alertEl && textEl) {
+          textEl.textContent = message;
+          alertEl.classList.add('is-visible');
+          alertEl.classList.remove('is-error', 'is-processing', 'is-success', 'fp-shake');
+          alertEl.classList.add(toneClass(tone || 'error'));
+          if ((tone || 'error') === 'error') {
+            void alertEl.offsetWidth;
+            alertEl.classList.add('fp-shake');
+          }
+        }
+      }
+
+      function hideFormAlert(alertEl) {
+        if (alertEl) {
+          alertEl.classList.remove('is-visible', 'is-error', 'is-processing', 'is-success', 'fp-shake');
+        }
+      }
+
+      function setOtpStatus(messageHtml, tone) {
+        const statusEl = document.getElementById('otpStatusText');
+        if (!statusEl) return;
+        statusEl.className = 'otp-status-text ' + toneClass(tone || 'error');
+        if (tone === 'success') statusEl.classList.add('sent');
+        statusEl.innerHTML = messageHtml;
+      }
+
+      /* ── OTP Verification Logic for Sign Up ── */
+      let generatedOtp = null;
+      let otpCountdownTimer = null;
+      const otpDigits = Array.from(document.querySelectorAll('.otp-digit'));
+      const sendOtpBtn = document.getElementById('sendOtpBtn');
+      const otpStatusText = document.getElementById('otpStatusText');
+      const otpAutofillBtn = document.getElementById('otpAutofillBtn');
+
+      const suNameInput = document.getElementById('suName');
+      const suEmailInput = document.getElementById('suEmail');
+      const suPhoneInput = document.getElementById('suPhone');
+      const suTermsInput = document.getElementById('suTerms');
+      const suTermsLabel = document.getElementById('suTermsLabel');
+
+      const suFormAlert = document.getElementById('suFormAlert');
+      const suFormAlertText = document.getElementById('suFormAlertText');
+      const suNameError = document.getElementById('suNameError');
+      const suEmailError = document.getElementById('suEmailError');
+      const suPhoneError = document.getElementById('suPhoneError');
+      const suOtpError = document.getElementById('suOtpError');
+      const suTermsError = document.getElementById('suTermsError');
+
+      // Live validation on user typing
+      if (suNameInput) {
+        suNameInput.addEventListener('input', () => {
+          if (suNameInput.value.trim().length >= 2) {
+            clearFieldError(suNameInput, suNameError);
+            if (isSignupFormValid(false)) hideFormAlert(suFormAlert);
+          }
+        });
+        suNameInput.addEventListener('blur', () => {
+          const val = suNameInput.value.trim();
+          if (!val) {
+            setFieldError(suNameInput, suNameError, 'Full name is required.');
+          } else if (val.length < 2) {
+            setFieldError(suNameInput, suNameError, 'Full name must be at least 2 characters.');
+          }
+        });
+      }
+
+      if (suEmailInput) {
+        suEmailInput.addEventListener('input', () => {
+          const val = suEmailInput.value.trim();
+          if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+            clearFieldError(suEmailInput, suEmailError);
+            if (isSignupFormValid(false)) hideFormAlert(suFormAlert);
+          }
+        });
+        suEmailInput.addEventListener('blur', () => {
+          const val = suEmailInput.value.trim();
+          if (!val) {
+            setFieldError(suEmailInput, suEmailError, 'Email address is required.');
+          } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+            setFieldError(suEmailInput, suEmailError, 'Please enter a valid email address.');
+          }
+        });
+      }
+
+      if (suPhoneInput) {
+        suPhoneInput.addEventListener('input', () => {
+          const digits = suPhoneInput.value.replace(/\D/g, '');
+          if (digits.length >= 10) {
+            clearFieldError(suPhoneInput, suPhoneError);
+            if (isSignupFormValid(false)) hideFormAlert(suFormAlert);
+          }
+        });
+        suPhoneInput.addEventListener('blur', () => {
+          const digits = suPhoneInput.value.replace(/\D/g, '');
+          if (!suPhoneInput.value.trim()) {
+            setFieldError(suPhoneInput, suPhoneError, 'Phone number is required.');
+          } else if (digits.length < 10) {
+            setFieldError(suPhoneInput, suPhoneError, 'Please enter a valid 10-digit mobile number.');
+          }
+        });
+      }
+
+      if (suTermsInput) {
+        suTermsInput.addEventListener('change', () => {
+          if (suTermsInput.checked) {
+            suTermsLabel.classList.remove('is-invalid');
+            clearFieldError(null, suTermsError);
+            if (isSignupFormValid(false)) hideFormAlert(suFormAlert);
+          } else {
+            termsConsentAccepted.signup = false;
+            suTermsLabel.classList.add('is-invalid');
+            setFieldError(null, suTermsError, 'You must agree to the Terms & Privacy Policy to sign up.');
+          }
+        });
+      }
+
+      // Quick validation checker
+      function isSignupFormValid(checkOtp = true) {
+        const nameOk = suNameInput && suNameInput.value.trim().length >= 2;
+        const emailOk = suEmailInput && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(suEmailInput.value.trim());
+        const phoneDigits = suPhoneInput ? suPhoneInput.value.replace(/\D/g, '') : '';
+        const phoneOk = phoneDigits.length >= 10;
+        const termsOk = suTermsInput ? suTermsInput.checked : false;
+        if (!nameOk || !emailOk || !phoneOk || !termsOk) return false;
+        if (checkOtp) {
+          const otpOk = otpDigits.every(d => Boolean(d.value.trim()));
+          if (!otpOk) return false;
+        }
+        return true;
+      }
+
+      // OTP digits navigation & input handling
+      otpDigits.forEach((input, index) => {
+        input.addEventListener('input', (e) => {
+          const val = e.target.value.replace(/[^0-9]/g, '');
+          e.target.value = val ? val.slice(-1) : '';
+          input.classList.toggle('is-filled', Boolean(e.target.value));
+          if (e.target.value) {
+            input.classList.remove('is-invalid');
+            if (index < otpDigits.length - 1) {
+              otpDigits[index + 1].focus();
+            }
+          }
+          if (otpDigits.every(d => Boolean(d.value.trim()))) {
+            clearFieldError(null, suOtpError);
+            otpDigits.forEach(d => d.classList.remove('is-invalid'));
+            if (isSignupFormValid(true)) hideFormAlert(suFormAlert);
+          }
+        });
+
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !input.value && index > 0) {
+            otpDigits[index - 1].focus();
+          }
+        });
+
+        input.addEventListener('paste', (e) => {
+          e.preventDefault();
+          const pasteData = (e.clipboardData || window.clipboardData).getData('text');
+          const digits = pasteData.replace(/[^0-9]/g, '').slice(0, 6);
+          fillOtp(digits);
+        });
+      });
+
+      function fillOtp(code) {
+        const str = String(code);
+        otpDigits.forEach((digit, i) => {
+          digit.value = str[i] || '';
+          digit.classList.toggle('is-filled', Boolean(str[i]));
+          if (str[i]) digit.classList.remove('is-invalid');
+        });
+        if (str.length >= 6) {
+          clearFieldError(null, suOtpError);
+          otpDigits.forEach(d => d.classList.remove('is-invalid'));
+        }
+        const nextIndex = Math.min(str.length, otpDigits.length - 1);
+        otpDigits[nextIndex].focus();
+      }
+
+      /* ── Send Verification OTP to the user's email ── */
+      let hasOtpBeenSent = false;
+      let lastSentEmail = '';
+      let lastSentPhone = '';
+
+      async function sendVerificationOtp() {
+        const name = suNameInput ? suNameInput.value.trim() : '';
+        const email = suEmailInput ? suEmailInput.value.trim() : '';
+        const phone = suPhoneInput ? suPhoneInput.value.trim() : '';
+        const phoneDigits = phone.replace(/\D/g, '');
+
+        if (!termsConsentAccepted.signup || !suTermsInput.checked) {
+          requestTermsConsent(() => sendVerificationOtp(), 'signup');
+          return false;
+        }
+
+        // Check if full name is filled before sending code
+        if (!name || name.length < 2) {
+          setFieldError(suNameInput, suNameError, 'Please enter your full name before requesting a verification code.');
+          showFormAlert(suFormAlert, suFormAlertText, 'Please enter your full name first.');
+          if (suNameInput) suNameInput.focus();
+          return false;
+        }
+
+        // Check if email is filled before sending code
+        if (!email) {
+          setFieldError(suEmailInput, suEmailError, 'Email address is required to receive verification OTP.');
+          showFormAlert(suFormAlert, suFormAlertText, 'Please enter your email address to receive the verification code.');
+          if (suEmailInput) suEmailInput.focus();
+          return false;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setFieldError(suEmailInput, suEmailError, 'Please enter a valid email address (e.g. name@domain.com).');
+          showFormAlert(suFormAlert, suFormAlertText, 'Please enter a valid email address before sending verification code.');
+          if (suEmailInput) suEmailInput.focus();
+          return false;
+        }
+
+        if (email.toLowerCase() === 'admin.finprop@gmail.com') {
+          setFieldError(suEmailInput, suEmailError, 'This email is reserved for staff. Sign in at /admin-portal/.');
+          showFormAlert(suFormAlert, suFormAlertText, 'This email is reserved for staff. Sign in at /admin-portal/.');
+          if (suEmailInput) suEmailInput.focus();
+          return false;
+        }
+
+        if (!phone) {
+          setFieldError(suPhoneInput, suPhoneError, 'Phone number is required before requesting OTP.');
+          showFormAlert(suFormAlert, suFormAlertText, 'Please enter your mobile number, then request the OTP.');
+          if (suPhoneInput) suPhoneInput.focus();
+          return false;
+        }
+
+        if (phoneDigits.length < 10) {
+          setFieldError(suPhoneInput, suPhoneError, 'Please enter a valid 10-digit mobile number.');
+          showFormAlert(suFormAlert, suFormAlertText, 'Please enter a valid 10-digit mobile number before requesting OTP.');
+          if (suPhoneInput) suPhoneInput.focus();
+          return false;
+        }
+
+        clearFieldError(suEmailInput, suEmailError);
+        clearFieldError(suNameInput, suNameError);
+        clearFieldError(suPhoneInput, suPhoneError);
+
+        sendOtpBtn.disabled = true;
+        sendOtpBtn.textContent = 'Sending...';
+        showFormAlert(suFormAlert, suFormAlertText, 'Sending verification code to your email…', 'processing');
+        setOtpStatus(`Sending 6-digit verification code to <strong>${email}</strong>…`, 'processing');
+        setFieldError(null, suOtpError, 'Sending verification code…', 'processing');
+
+        try {
+          const resp = await fetch('/api/send-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, name, phone })
+          });
+          const data = await resp.json();
+
+          if (data.success) {
+            hasOtpBeenSent = true;
+            lastSentEmail = email;
+            lastSentPhone = phoneDigits;
+            setOtpStatus(`✓ 6-digit OTP sent to <strong>${email}</strong>. Check your inbox.`, 'success');
+            setFieldError(null, suOtpError, 'Verification code sent. Enter the 6 digits below.', 'success');
+            showFormAlert(suFormAlert, suFormAlertText, 'Verification code sent to your email.', 'success');
+          } else {
+            hasOtpBeenSent = false;
+            setOtpStatus(data.message || 'Could not send OTP. Please try again.', 'error');
+            sendOtpBtn.disabled = false;
+            sendOtpBtn.textContent = 'Send Code';
+            showFormAlert(suFormAlert, suFormAlertText, data.message || 'Could not send OTP. Please try again.');
+            return false;
+          }
+        } catch (err) {
+          hasOtpBeenSent = false;
+          setOtpStatus('Could not send OTP. Please check your connection and try again.', 'error');
+          sendOtpBtn.disabled = false;
+          sendOtpBtn.textContent = 'Send Code';
+          showFormAlert(suFormAlert, suFormAlertText, 'Could not send OTP. Please try again.');
+          return false;
+        }
+
+        // Start 30s cooldown timer
+        let countdown = 30;
+        sendOtpBtn.textContent = `Resend (${countdown}s)`;
+        clearInterval(otpCountdownTimer);
+        otpCountdownTimer = setInterval(() => {
+          countdown--;
+          if (countdown <= 0) {
+            clearInterval(otpCountdownTimer);
+            sendOtpBtn.disabled = false;
+            sendOtpBtn.textContent = 'Resend Code';
+          } else {
+            sendOtpBtn.textContent = `Resend (${countdown}s)`;
+          }
+        }, 1000);
+
+        otpDigits[0].focus();
+        return true;
+      }
+
+      if (sendOtpBtn) {
+        sendOtpBtn.addEventListener('click', sendVerificationOtp);
+      }
+
+      // If user presses Enter in email or phone field, trigger Send Code
+      if (suEmailInput) {
+        suEmailInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            sendVerificationOtp();
+          }
+        });
+      }
+      if (suPhoneInput) {
+        suPhoneInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            sendVerificationOtp();
+          }
+        });
+      }
+
+      /* ── Helper: Successful Auth Flow & Real Welcome Email Dispatched ── */
+      function finalizeAuth(userData, type) {
+        FinPropAuth.setUser(userData);
+
+        try {
+          fetch('/api/users/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: userData.name || '',
+              email: userData.email || '',
+              phone: userData.phone || '',
+              method: userData.method || 'otp'
+            })
+          }).catch(function () {});
+        } catch (e) {}
+
+        const mailData = {
+          to: userData.email,
+          name: userData.name,
+          phone: userData.phone,
+          subject: type === 'welcome'
+            ? 'Welcome to FinProp — Account Activated'
+            : 'Security Notice: New Login to FinProp',
+          service: 'Private Client Membership',
+          slot: 'Active',
+          message: type === 'welcome'
+            ? `Your FinProp account has been created successfully after email, phone, and OTP verification.`
+            : `You have successfully signed in to your FinProp account from Pune, Maharashtra. If this wasn't you, reply to finprop.support@gmail.com immediately.`,
+          type: type
+        };
+
+        // Dispatch real Welcome/Login email quietly to recipient's Gmail inbox via Google SMTP (NO on-screen popup)
+        fetch('/api/send-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(mailData)
+        }).catch(() => {});
+
+        // Direct inline confirmation — NO mail popup!
+        const suBtn = document.getElementById('suSubmitBtn');
+        if (suBtn) {
+          suBtn.classList.remove('is-loading');
+          suBtn.innerHTML = '<span class="btn-text" style="color:#10b981; font-weight:700;">✓ Account Verified &amp; Created</span>';
+          suBtn.style.borderColor = 'rgba(16, 185, 129, 0.7)';
+          suBtn.style.boxShadow = '0 0 25px rgba(16, 185, 129, 0.25)';
+          suBtn.disabled = true;
+        }
+
+        showFormAlert(suFormAlert, suFormAlertText, 'Account created successfully. Redirecting…', 'success');
+        setOtpStatus('✓ Verification complete. Setting up your profile…', 'success');
+        setFieldError(null, suOtpError, 'Account verified successfully.', 'success');
+
+        const liBtn = document.getElementById('liSubmitBtn');
+        if (liBtn && type === 'login') {
+          liBtn.classList.remove('is-loading');
+          liBtn.innerHTML = '<span class="btn-text" style="color:#10b981; font-weight:700;">✓ Signed In Successfully</span>';
+          liBtn.style.borderColor = 'rgba(16, 185, 129, 0.7)';
+          liBtn.disabled = true;
+        }
+
+        // Return to the page they came from, or notify the overlay parent
+        setTimeout(() => {
+          var params = new URLSearchParams(window.location.search);
+          if (window.parent !== window && params.get('embed') === '1') {
+            try {
+              window.parent.postMessage({ type: 'fp-auth-complete' }, window.location.origin);
+            } catch (e) {}
+            return;
+          }
+          var dest = 'index.html';
+          try {
+            var ret = JSON.parse(sessionStorage.getItem('finprop_auth_return') || 'null');
+            if (ret && ret.href) {
+              var next = new URL(ret.href, window.location.href);
+              if (next.origin === window.location.origin) dest = next.href;
+            } else if (params.get('from')) {
+              var allowedFrom = ['index.html', 'finance-page.html', 'real-estate.html', 'architecture.html', 'interior-design.html'];
+              if (allowedFrom.indexOf(params.get('from')) >= 0) dest = params.get('from');
+            }
+          } catch (e) {}
+          try { sessionStorage.setItem('finprop_auth_resume', '1'); } catch (e) {}
+          window.location.href = dest;
+        }, 1200);
+      }
+
+      /* ── Sign Up Submission with Strict Validation ── */
+      document.getElementById('signupForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!termsConsentAccepted.signup || !suTermsInput.checked) {
+          requestTermsConsent(() => document.getElementById('signupForm').requestSubmit(), 'signup');
+          return false;
+        }
+
+        const name = suNameInput ? suNameInput.value.trim() : '';
+        const email = suEmailInput ? suEmailInput.value.trim() : '';
+        const phone = suPhoneInput ? suPhoneInput.value.trim() : '';
+        const phoneDigits = phone.replace(/\D/g, '');
+        const enteredOtp = otpDigits.map(d => d.value.trim()).join('');
+
+        let hasError = false;
+        let firstInvalidField = null;
+
+        // 1. Full Name Validation
+        if (!name) {
+          setFieldError(suNameInput, suNameError, 'Please enter your full name.');
+          hasError = true;
+          if (!firstInvalidField) firstInvalidField = suNameInput;
+        } else if (name.length < 2) {
+          setFieldError(suNameInput, suNameError, 'Full name must be at least 2 characters.');
+          hasError = true;
+          if (!firstInvalidField) firstInvalidField = suNameInput;
+        } else {
+          clearFieldError(suNameInput, suNameError);
+        }
+
+        // 2. Email Address Validation
+        if (!email) {
+          setFieldError(suEmailInput, suEmailError, 'Email address is required.');
+          hasError = true;
+          if (!firstInvalidField) firstInvalidField = suEmailInput;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setFieldError(suEmailInput, suEmailError, 'Please enter a valid email address (e.g. name@domain.com).');
+          hasError = true;
+          if (!firstInvalidField) firstInvalidField = suEmailInput;
+        } else if (email.toLowerCase() === 'admin.finprop@gmail.com') {
+          setFieldError(suEmailInput, suEmailError, 'This email is reserved for staff. Sign in at /admin-portal/.');
+          hasError = true;
+          if (!firstInvalidField) firstInvalidField = suEmailInput;
+        } else {
+          clearFieldError(suEmailInput, suEmailError);
+        }
+
+        // 3. Phone Number Validation
+        if (!phone) {
+          setFieldError(suPhoneInput, suPhoneError, 'Phone number is required.');
+          hasError = true;
+          if (!firstInvalidField) firstInvalidField = suPhoneInput;
+        } else if (phoneDigits.length < 10) {
+          setFieldError(suPhoneInput, suPhoneError, 'Please enter a valid 10-digit mobile number.');
+          hasError = true;
+          if (!firstInvalidField) firstInvalidField = suPhoneInput;
+        } else {
+          clearFieldError(suPhoneInput, suPhoneError);
+        }
+
+        // 4. Terms Agreement Validation
+        if (!suTermsInput || !suTermsInput.checked) {
+          if (suTermsLabel) suTermsLabel.classList.add('is-invalid');
+          setFieldError(null, suTermsError, 'You must agree to the Terms & Privacy Policy to sign up.');
+          hasError = true;
+          if (!firstInvalidField && suTermsInput) firstInvalidField = suTermsInput;
+        } else {
+          if (suTermsLabel) suTermsLabel.classList.remove('is-invalid');
+          clearFieldError(null, suTermsError);
+        }
+
+        // If basic details are missing, block signup immediately!
+        if (hasError) {
+          showFormAlert(
+            suFormAlert,
+            suFormAlertText,
+            'Please fill in all required details correctly before signing up.'
+          );
+          if (firstInvalidField) {
+            firstInvalidField.focus();
+            if (typeof firstInvalidField.scrollIntoView === 'function') {
+              firstInvalidField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }
+          return false;
+        }
+
+        // 5. OTP Code Validation
+        // If OTP has not been sent yet or email changed:
+        if (!hasOtpBeenSent || lastSentEmail !== email || lastSentPhone !== phoneDigits) {
+          showFormAlert(
+            suFormAlert,
+            suFormAlertText,
+            'Sending verification code to your email inbox…',
+            'processing'
+          );
+          const sent = await sendVerificationOtp();
+          if (sent) {
+            otpDigits.forEach(d => { if (!d.value) d.classList.add('is-invalid'); });
+            setFieldError(null, suOtpError, 'Verification code sent. Enter the 6 digits below.', 'success');
+            showFormAlert(
+              suFormAlert,
+              suFormAlertText,
+              'Verification code sent. Enter all 6 digits to complete signup.',
+              'success'
+            );
+            otpDigits[0].focus();
+          }
+          return false;
+        }
+
+        // If OTP was sent but not all 6 digits entered:
+        if (enteredOtp.length < 6) {
+          otpDigits.forEach(d => {
+            if (!d.value) d.classList.add('is-invalid');
+          });
+          setFieldError(null, suOtpError, 'Please enter all 6 digits of the verification code received in your email.');
+          showFormAlert(
+            suFormAlert,
+            suFormAlertText,
+            'Please enter the complete 6-digit verification code sent to your email.'
+          );
+          const emptyBox = otpDigits.find(d => !d.value) || otpDigits[0];
+          if (emptyBox) emptyBox.focus();
+          return false;
+        }
+
+        otpDigits.forEach(d => d.classList.remove('is-invalid'));
+        const btn = document.getElementById('suSubmitBtn');
+        btn.classList.add('is-loading');
+        showFormAlert(suFormAlert, suFormAlertText, 'Verifying your code…', 'processing');
+        setFieldError(null, suOtpError, 'Verifying your code…', 'processing');
+        setOtpStatus('Verifying your 6-digit code…', 'processing');
+
+        try {
+          const vResp = await fetch('/api/verify-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, otp: enteredOtp, name, phone })
+          });
+          const vData = await vResp.json();
+
+          if (vData.success) {
+            btn.classList.remove('is-loading');
+            finalizeAuth({
+              name: name,
+              email: email,
+              phone: phone,
+              method: 'otp',
+              verified: true,
+              emailVerified: true,
+              phoneVerified: true,
+              public_id: (vData.user && vData.user.public_id) || '',
+              createdAt: new Date().toISOString()
+            }, 'welcome');
+            return;
+          } else {
+            btn.classList.remove('is-loading');
+            otpDigits.forEach(d => d.classList.add('is-invalid'));
+            setFieldError(null, suOtpError, vData.message || 'Incorrect verification code. Please check your email and try again.');
+            showFormAlert(
+              suFormAlert,
+              suFormAlertText,
+              vData.message || 'Incorrect verification code. Please enter the valid code sent to your email.'
+            );
+            setOtpStatus(vData.message || 'Incorrect verification code. Please try again.', 'error');
+            otpDigits[0].focus();
+            return;
+          }
+        } catch (err) {
+          btn.classList.remove('is-loading');
+          setFieldError(null, suOtpError, 'Verification server error. Please try again.');
+          showFormAlert(
+            suFormAlert,
+            suFormAlertText,
+            'Verification server error. Please check your internet or retry.'
+          );
+        }
+      });
+
+      /* ── Login Submission with Strict Validation ── */
+      const liEmailInput = document.getElementById('liEmail');
+      const liPasswordInput = document.getElementById('liPassword');
+      const liFormAlert = document.getElementById('liFormAlert');
+      const liFormAlertText = document.getElementById('liFormAlertText');
+      const liEmailError = document.getElementById('liEmailError');
+      const liPasswordError = document.getElementById('liPasswordError');
+
+      if (liEmailInput) {
+        liEmailInput.addEventListener('input', () => {
+          if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(liEmailInput.value.trim())) {
+            clearFieldError(liEmailInput, liEmailError);
+            if (liPasswordInput && liPasswordInput.value) hideFormAlert(liFormAlert);
+          }
+        });
+        liEmailInput.addEventListener('blur', () => {
+          const val = liEmailInput.value.trim();
+          if (!val) {
+            setFieldError(liEmailInput, liEmailError, 'Email address is required.');
+          } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+            setFieldError(liEmailInput, liEmailError, 'Please enter a valid email address.');
+          }
+        });
+      }
+
+      if (liPasswordInput) {
+        liPasswordInput.addEventListener('input', () => {
+          if (liPasswordInput.value) {
+            clearFieldError(liPasswordInput, liPasswordError);
+            if (liEmailInput && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(liEmailInput.value.trim())) {
+              hideFormAlert(liFormAlert);
+            }
+          }
+        });
+        liPasswordInput.addEventListener('blur', () => {
+          if (!liPasswordInput.value) {
+            setFieldError(liPasswordInput, liPasswordError, 'Password is required.');
+          }
+        });
+      }
+
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = liEmailInput ? liEmailInput.value.trim() : '';
+        const pwd = liPasswordInput ? liPasswordInput.value : '';
+
+        let hasError = false;
+        let firstInvalid = null;
+
+        if (!email) {
+          setFieldError(liEmailInput, liEmailError, 'Email address is required.');
+          hasError = true;
+          if (!firstInvalid) firstInvalid = liEmailInput;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setFieldError(liEmailInput, liEmailError, 'Please enter a valid email address.');
+          hasError = true;
+          if (!firstInvalid) firstInvalid = liEmailInput;
+        } else {
+          clearFieldError(liEmailInput, liEmailError);
+        }
+
+        if (!pwd) {
+          setFieldError(liPasswordInput, liPasswordError, 'Password is required.');
+          hasError = true;
+          if (!firstInvalid) firstInvalid = liPasswordInput;
+        } else {
+          clearFieldError(liPasswordInput, liPasswordError);
+        }
+
+        if (hasError) {
+          showFormAlert(liFormAlert, liFormAlertText, 'Please enter your email and password to sign in.');
+          if (firstInvalid) firstInvalid.focus();
+          return false;
+        }
+
+        if (!termsConsentAccepted.signin) {
+          requestTermsConsent(() => document.getElementById('loginForm').requestSubmit(), 'signin');
+          return false;
+        }
+
+        showFormAlert(liFormAlert, liFormAlertText, 'Signing you in…', 'processing');
+
+        const btn = document.getElementById('liSubmitBtn');
+        btn.classList.add('is-loading');
+
+        function goAdminDashboard() {
+          var dest = '/admin/dashboard.html?stay=1';
+          try {
+            if (window.top && window.top !== window) {
+              window.top.location.replace(dest);
+              return;
+            }
+          } catch (e) {}
+          window.location.replace(dest);
+        }
+
+        function enterAdminPortal() {
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({ type: 'fp-admin-enter', href: '/admin/dashboard.html?stay=1' }, window.location.origin);
+            }
+          } catch (e) {}
+          goAdminDashboard();
+        }
+
+        try {
+          const resp = await fetch('/api/admin/login', {
+            method: 'POST',
+            credentials: 'include',
+            headers: window.FinPropAdminSession.authHeaders(),
+            body: JSON.stringify({
+              email: email,
+              password: pwd
+            })
+          });
+          const data = await resp.json().catch(function () { return {}; });
+          if (data && data.success && data.admin) {
+            enterAdminPortal();
+            return;
+          }
+          showFormAlert(
+            liFormAlert,
+            liFormAlertText,
+            data.message || 'Invalid email or password.'
+          );
+        } catch (err) {
+          showFormAlert(liFormAlert, liFormAlertText, 'Unable to reach the secure sign-in service.');
+        }
+
+        btn.classList.remove('is-loading');
+        if (liPasswordInput) liPasswordInput.focus();
+      });
+
+      /* ── Google Interactive Sign In Modal ── */
+      const gModal = document.getElementById('gModal');
+      const openGoogle = () => gModal.classList.add('is-open');
+      const closeGoogle = () => {
+        gModal.classList.remove('is-open');
+        document.getElementById('gCustomWrap').classList.remove('is-visible');
+      };
+
+      function applyGooglePrefill(name, email) {
+        closeGoogle();
+        if (suNameInput && name) {
+          suNameInput.value = name;
+          clearFieldError(suNameInput, suNameError);
+        }
+        if (suEmailInput && email) {
+          suEmailInput.value = email;
+          clearFieldError(suEmailInput, suEmailError);
+        }
+        hasOtpBeenSent = false;
+        lastSentEmail = '';
+        lastSentPhone = '';
+        showFormAlert(
+          suFormAlert,
+          suFormAlertText,
+          'Google email saved. Enter your phone number and verify the OTP to create your account.',
+          'processing'
+        );
+        if (suPhoneInput) {
+          suPhoneInput.focus();
+          if (typeof suPhoneInput.scrollIntoView === 'function') {
+            suPhoneInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }
+
+      function redirectToAdminPortal() {
+        const href = '/admin-portal/';
+        if (window.parent !== window) {
+          window.parent.postMessage({ type: 'fp-admin-enter', href }, window.location.origin);
+          return;
+        }
+        window.location.assign(href);
+      }
+
+      document.getElementById('googleSignupBtn').addEventListener('click', () => {
+        requestTermsConsent(() => openGoogle(), 'signup');
+      });
+      document.getElementById('gCancelBtn').addEventListener('click', closeGoogle);
+      gModal.addEventListener('click', (e) => {
+        if (e.target === gModal) closeGoogle();
+      });
+
+      // Google Accounts Click
+      document.querySelectorAll('.g-account-item[data-email]').forEach(item => {
+        item.addEventListener('click', () => {
+          const name = item.getAttribute('data-name');
+          const email = item.getAttribute('data-email');
+          if ((email || '').toLowerCase() === 'admin.finprop@gmail.com') {
+            closeGoogle();
+            requestTermsConsent(redirectToAdminPortal, 'signin');
+            return;
+          }
+          closeGoogle();
+          applyGooglePrefill(name, email);
+        });
+      });
+
+      // Custom Google email option
+      const customItem = document.getElementById('gUseCustomItem');
+      const customWrap = document.getElementById('gCustomWrap');
+      customItem.addEventListener('click', () => {
+        customWrap.classList.toggle('is-visible');
+        document.getElementById('gCustomEmail').focus();
+      });
+
+      document.getElementById('gCustomSubmit').addEventListener('click', () => {
+        const email = document.getElementById('gCustomEmail').value.trim();
+        if (!email || !email.includes('@')) {
+          alert('Please enter a valid Google email.');
+          return;
+        }
+        if (email.toLowerCase() === 'admin.finprop@gmail.com') {
+          closeGoogle();
+          requestTermsConsent(redirectToAdminPortal, 'signin');
+          return;
+        }
+        closeGoogle();
+        applyGooglePrefill(email.split('@')[0], email);
+      });
+
+    })();
+  </script>
+</body>
+</html>

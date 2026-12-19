@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Solutions - FinProp Management Pvt. Ltd.</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; overflow-x: hidden; }
+        body {
+            background: #f5f1ed;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #333;
+        }
+
+        /* NAVIGATION */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: #fff; padding: 1rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #e8e8e8; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .logo { display: flex; align-items: center; gap: 0.75rem; }
+        .logo img { height: 45px; width: auto; }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-main { font-size: 1.1rem; font-weight: 700; color: #d4a574; letter-spacing: 0.5px; }
+        .logo-sub { font-size: 0.7rem; color: rgba(212, 165, 116, 0.8); letter-spacing: 1.2px; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: #333; text-decoration: none; font-size: 0.95rem; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #d4a574; font-weight: 600; }
+        .cta-button {
+            background: linear-gradient(135deg, #d4a574, #8b5a2b); color: #fff; border: none;
+            padding: 0.7rem 1.4rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .cta-button:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(212, 165, 116, 0.3); }
+
+        /* HERO SECTION */
+        .hero {
+            margin-top: 60px; display: flex; align-items: center; min-height: 550px; padding: 3rem 2rem;
+            background: linear-gradient(135deg, #f5f1ed 0%, #e8dcc6 100%);
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 50%; height: 100%;
+            background: url('finance.jpg') center/cover no-repeat; opacity: 0.1; z-index: 0;
+        }
+        .hero-content { max-width: 600px; z-index: 1; position: relative; }
+        .hero-content h1 { font-size: 3rem; margin-bottom: 0.5rem; font-weight: 700; color: #000; line-height: 1.2; }
+        .hero-content h1 span { color: #d4a574; }
+        .hero-content p { font-size: 1.2rem; color: #666; margin-bottom: 0.5rem; }
+        .hero-description { font-size: 0.95rem; color: #666; margin-top: 1.5rem; line-height: 1.6; }
+        .hero-features { display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+        .feature-chip { display: flex; align-items: center; gap: 0.5rem; background: rgba(212, 165, 116, 0.1);
+            padding: 0.5rem 1rem; border-radius: 20px; color: #8b5a2b; font-weight: 600; font-size: 0.9rem; }
+        .feature-chip::before { content: "✓"; color: #d4a574; font-weight: bold; }
+
+        /* MAIN CALCULATORS SECTION */
+        .calculators-section { padding: 4rem 2rem; background: #fff; }
+        .section-container { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-title { font-size: 2rem; color: #000; font-weight: 700; margin-bottom: 0.5rem; }
+        .section-title span { color: #d4a574; }
+        .section-subtitle { color: #666; font-size: 1rem; }
+        
+        .calculators-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; }
+        .calculator-card {
+            background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: all 0.3s;
+        }
+        .calculator-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+        .card-icon { width: 60px; height: 60px; background: linear-gradient(135deg, #d4a574, #8b5a2b);
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 1rem; }
+        .card-title { font-size: 1.3rem; font-weight: 600; color: #000; margin-bottom: 0.5rem; }
+        .card-description { color: #666; margin-bottom: 1.5rem; line-height: 1.6; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; color: #333; font-weight: 500; margin-bottom: 0.3rem; font-size: 0.9rem; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 0.6rem; border: 1px solid #e8e8e8; border-radius: 6px;
+            font-size: 0.9rem; transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #d4a574; }
+        .calc-button {
+            background: linear-gradient(135deg, #8b5a2b, #6b4423); color: #fff; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 6px; font-weight: 600; cursor: pointer;
+            transition: all 0.3s; width: 100%;
+        }
+        .calc-button:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(139, 90, 43, 0.2); }
+        .result-box {
+            background: #f5f1ed; border: 1px solid #d4a574; border-radius: 6px; padding: 1rem;
+            margin-top: 1rem; text-align: center; display: none;
+        }
+        .result-amount { font-size: 1.5rem; font-weight: 700; color: #8b5a2b; }
+        .result-details { font-size: 0.9rem; color: #666; margin-top: 0.5rem; }
+        /* SERVICES SECTION */
+        .services-section { background: #f5f1ed; padding: 5rem 2rem; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .service-card {
+            background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 2rem;
+            transition: all 0.3s; cursor: pointer; position: relative; overflow: hidden;
+        }
+        .service-card:hover { border-color: #d4a574; box-shadow: 0 8px 24px rgba(0,0,0,0.1); transform: translateY(-4px); }
+        .service-card .card-image {
+            width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;
+        }
+        .service-card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.8rem; color: #000; }
+        .service-card p { color: #666; line-height: 1.6; margin-bottom: 1rem; }
+        .service-card .features-list { list-style: none; margin: 1rem 0; }
+        .service-card .features-list li { padding: 0.3rem 0; color: #666; position: relative; padding-left: 1.5rem; }
+        .service-card .features-list li::before { content: "✓"; color: #d4a574; font-weight: bold; position: absolute; left: 0; }
+        .learn-more-btn {
+            background: linear-gradient(135deg, #d4a574, #8b5a2b); color: #fff; border: none;
+            padding: 0.6rem 1.2rem; border-radius: 6px; font-weight: 600; cursor: pointer;
+            transition: all 0.3s; text-decoration: none; display: inline-block; font-size: 0.9rem;
+        }
+        .learn-more-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(212, 165, 116, 0.3); }
+
+        /* INFO MODAL STYLES */
+        .info-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px); z-index: 2000; overflow-y: auto; padding: 2rem; }
+        .info-modal.active { display: block; }
+        .modal-content {
+            max-width: 900px; margin: 2rem auto; background: linear-gradient(135deg, #fff, #f9f9f9);
+            border-radius: 20px; padding: 3rem; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s ease; position: relative;
+        }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .modal-header h2 { font-size: 2.2rem; color: #8b5a2b; margin: 0; }
+        .close-modal { background: #e8e8e8; border: none; color: #666; padding: 0.5rem 1rem;
+            border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+        .close-modal:hover { background: #d4a574; color: #fff; }
+        .modal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .modal-card { background: #f8f8f8; border: 1px solid #e8e8e8; border-radius: 12px; padding: 1.5rem; }
+        .modal-card h4 { color: #8b5a2b; font-size: 1.1rem; margin-bottom: 0.8rem; }
+        .modal-card ul { list-style: none; }
+        .modal-card li { padding: 0.3rem 0; color: #666; position: relative; padding-left: 1.2rem; }
+        .modal-card li::before { content: "•"; color: #d4a574; font-weight: bold; position: absolute; left: 0; }
+        .application-form { background: #f5f1ed; border: 1px solid #d4a574; border-radius: 12px; padding: 2rem; margin-top: 2rem; }
+        .application-form h3 { color: #8b5a2b; margin-bottom: 1.5rem; text-align: center; }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+
+        /* CONTACT MODAL */
+        .contact-modal { display: none; position: fixed; z-index: 3000; left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); align-items: center; justify-content: center; }
+        .contact-modal.show { display: flex; }
+        .contact-modal-content {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a); border: 1px solid rgba(212, 165, 116, 0.3);
+            border-radius: 16px; padding: 2.5rem; max-width: 500px; width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8); animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .contact-modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .contact-modal-header h2 { font-size: 1.8rem; color: #d4a574; margin: 0; }
+        .contact-close-btn { background: none; border: none; color: #d4a574; font-size: 1.5rem; cursor: pointer; }
+        .contact-close-btn:hover { color: #fff; }
+        .contact-form-group { margin-bottom: 1.2rem; }
+        .contact-form-group label { display: block; color: #d4a574; font-weight: 600; margin-bottom: 0.4rem; }
+        .contact-form-group input, .contact-form-group textarea {
+            width: 100%; padding: 0.8rem; background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 165, 116, 0.3); border-radius: 6px; color: #fff;
+            font-family: inherit; transition: all 0.3s;
+        }
+        .contact-form-group input:focus, .contact-form-group textarea:focus {
+            outline: none; background: rgba(255, 255, 255, 0.15); border-color: #d4a574;
+        }
+        .contact-form-button {
+            width: 100%; padding: 0.8rem; background: linear-gradient(135deg, #d4a574, #8b5a2b);
+            color: #fff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: all 0.3s;
+        }
+        .contact-form-button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(212, 165, 116, 0.3); }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2rem; }
+            .calculators-grid { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+            .modal-content { padding: 1.5rem; margin: 1rem auto; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="Aryan logo.png" alt="FinProp Logo">
+            <div class="logo-text">
+                <div class="logo-main">FinProp</div>
+                <div class="logo-sub">Management Pvt. Ltd.</div>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index-final.html">Home</a></li>
+            <li><a href="#" class="active">Finance</a></li>
+            <li><a href="realestate.html">Real Estate</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="interior.html">Interior Design</a></li>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#">Blog</a></li>
+        </ul>
+        <button class="cta-button" onclick="openContactModal()">Get In Touch →</button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Plan Today, <span>Prosper Tomorrow</span></h1>
+            <p>Smart Financial Solutions for a Secure Future</p>
+            <div class="hero-description">
+                Transform your financial goals into reality with our comprehensive financial planning services. 
+                From home loans to investment strategies, we provide personalized solutions that grow with you.
+            </div>
+            <div class="hero-features">
+                <div class="feature-chip">Trusted Advisors</div>
+                <div class="feature-chip">Smart Solutions</div>
+                <div class="feature-chip">Wealth Growth</div>
+                <div class="feature-chip">Financial Security</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CALCULATORS SECTION -->
+    <section class="calculators-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Financial <span>Calculators</span></h2>
+                <p class="section-subtitle">Smart tools to help you make informed financial decisions</p>
+            </div>
+            
+            <div class="calculators-grid">
+                <!-- EMI CALCULATOR -->
+                <div class="calculator-card">
+                    <div class="card-icon">📊</div>
+                    <h3 class="card-title">EMI Calculator</h3>
+                    <p class="card-description">Calculate your monthly EMI for home loans, personal loans, and more.</p>
+                    
+                    <div class="form-group">
+                        <label for="loanAmount">Loan Amount (₹)</label>
+                        <input type="number" id="loanAmount" placeholder="e.g., 5000000" min="100000" step="100000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interestRate">Interest Rate (% per annum)</label>
+                        <input type="number" id="interestRate" placeholder="e.g., 8.5" min="1" max="30" step="0.1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loanTenure">Loan Tenure</label>
+                        <select id="loanTenure">
+                            <option value="">Select Tenure</option>
+                            <option value="5">5 Years</option>
+                            <option value="10">10 Years</option>
+                            <option value="15">15 Years</option>
+                            <option value="20">20 Years</option>
+                            <option value="25">25 Years</option>
+                            <option value="30">30 Years</option>
+                        </select>
+                    </div>
+                    
+                    <button class="calc-button" onclick="calculateEMI()">Calculate EMI</button>
+                    
+                    <div id="emiResult" class="result-box">
+                        <div class="result-amount" id="emiAmount">₹0</div>
+                        <div class="result-details">
+                            <div>Monthly EMI</div>
+                            <div id="emiDetails"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ELIGIBILITY CALCULATOR -->
+                <div class="calculator-card">
+                    <div class="card-icon">✓</div>
+                    <h3 class="card-title">Eligibility Calculator</h3>
+                    <p class="card-description">Check your loan eligibility based on your income and expenses.</p>
+                    
+                    <div class="form-group">
+                        <label for="monthlyIncome">Monthly Income (₹)</label>
+                        <input type="number" id="monthlyIncome" placeholder="e.g., 80000" min="10000" step="5000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" placeholder="e.g., 30" min="21" max="65">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="employmentType">Employment Type</label>
+                        <select id="employmentType">
+                            <option value="">Select Type</option>
+                            <option value="salaried">Salaried</option>
+                            <option value="self-employed">Self Employed</option>
+                            <option value="business">Business Owner</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="creditScore">Credit Score</label>
+                        <select id="creditScore">
+                            <option value="">Select Score</option>
+                            <option value="excellent">Excellent (750+)</option>
+                            <option value="good">Good (650-749)</option>
+                            <option value="fair">Fair (600-649)</option>
+                            <option value="poor">Poor (Below 600)</option>
+                        </select>
+                    </div>
+                    
+                    <button class="calc-button" onclick="calculateEligibility()">Check Eligibility</button>
+                    
+                    <div id="eligibilityResult" class="result-box">
+                        <div class="result-amount" id="eligibleAmount">₹0</div>
+                        <div class="result-details">
+                            <div>Maximum Loan Amount</div>
+                            <div id="eligibilityDetails"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INTEREST RATE COMPARISON -->
+                <div class="calculator-card">
+                    <div class="card-icon">%</div>
+                    <h3 class="card-title">Rate of Interest</h3>
+                    <p class="card-description">Compare current interest rates across different loan types.</p>
+                    
+                    <table style="width: 100%; margin: 1rem 0; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #f5f1ed;">
+                                <th style="padding: 0.8rem; text-align: left; border: 1px solid #e8e8e8;">Loan Type</th>
+                                <th style="padding: 0.8rem; text-align: left; border: 1px solid #e8e8e8;">Rate Range</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.6rem; border: 1px solid #e8e8e8;">Home Loan</td>
+                                <td style="padding: 0.6rem; border: 1px solid #e8e8e8; color: #8b5a2b; font-weight: 600;">8.00% - 10.50%</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.6rem; border: 1px solid #e8e8e8;">Business Loan</td>
+                                <td style="padding: 0.6rem; border: 1px solid #e8e8e8; color: #8b5a2b; font-weight: 600;">9.00% - 14.00%</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.6rem; border: 1px solid #e8e8e8;">Personal Loan</td>
+                                <td style="padding: 0.6rem; border: 1px solid #e8e8e8; color: #8b5a2b; font-weight: 600;">10.50% - 18.00%</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.6rem; border: 1px solid #e8e8e8;">Car Loan</td>
+                                <td style="padding: 0.6rem; border: 1px solid #e8e8e8; color: #8b5a2b; font-weight: 600;">7.50% - 12.00%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <button class="learn-more-btn" onclick="showInfo('rates')">View More Rates</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- SERVICES SECTION -->
+    <section class="services-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Comprehensive <span>Financial Support</span></h2>
+                <p class="section-subtitle">End-to-end financial services tailored for your needs</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- HOME LOAN SOLUTIONS -->
+                <div class="service-card" onclick="showInfo('homeloan')">
+                    <img src="finance.jpg" alt="Home Loans" class="card-image">
+                    <h3>Home Loan Solutions</h3>
+                    <p>Get your dream home with competitive interest rates and flexible repayment options.</p>
+                    <ul class="features-list">
+                        <li>Rates starting from 8.00%</li>
+                        <li>Loan amount up to ₹5 Crore</li>
+                        <li>Tenure up to 30 years</li>
+                        <li>Quick approval process</li>
+                    </ul>
+                    <a href="#" class="learn-more-btn">Learn More</a>
+                </div>
+
+                <!-- BUSINESS LOAN SOLUTIONS -->
+                <div class="service-card" onclick="showInfo('businessloan')">
+                    <img src="finance.jpg" alt="Business Loans" class="card-image">
+                    <h3>Business Loan Solutions</h3>
+                    <p>Fuel your business growth with tailored financing solutions and expert guidance.</p>
+                    <ul class="features-list">
+                        <li>Competitive rates 9.00% - 14.00%</li>
+                        <li>Up to ₹10 Crore funding</li>
+                        <li>Minimal documentation</li>
+                        <li>Fast disbursement</li>
+                    </ul>
+                    <a href="#" class="learn-more-btn">Learn More</a>
+                </div>
+
+                <!-- INVESTMENT & WEALTH PLANNING -->
+                <div class="service-card" onclick="showInfo('investment')">
+                    <img src="finance.jpg" alt="Investment Planning" class="card-image">
+                    <h3>Investment & Wealth Planning</h3>
+                    <p>Build and protect your wealth through strategic investment planning and portfolio management.</p>
+                    <ul class="features-list">
+                        <li>Mutual Funds & SIP</li>
+                        <li>Stock market investments</li>
+                        <li>Portfolio diversification</li>
+                        <li>Risk assessment</li>
+                    </ul>
+                    <a href="#" class="learn-more-btn">Learn More</a>
+                </div>
+
+                <!-- INSURANCE ADVISORY -->
+                <div class="service-card" onclick="showInfo('insurance')">
+                    <img src="finance.jpg" alt="Insurance Advisory" class="card-image">
+                    <h3>Insurance Advisory</h3>
+                    <p>Comprehensive insurance solutions to protect you and your family's financial future.</p>
+                    <ul class="features-list">
+                        <li>Life Insurance plans</li>
+                        <li>Health Insurance coverage</li>
+                        <li>Term Insurance options</li>
+                        <li>Claims support</li>
+                    </ul>
+                    <a href="#" class="learn-more-btn">Learn More</a>
+                </div>
+                <!-- TAX & FINANCIAL CONSULTING -->
+                <div class="service-card" onclick="showInfo('taxconsulting')">
+                    <img src="finance.jpg" alt="Tax Consulting" class="card-image">
+                    <h3>Tax & Financial Consulting</h3>
+                    <p>Expert tax planning and financial consulting to optimize your savings and compliance.</p>
+                    <ul class="features-list">
+                        <li>Tax return filing</li>
+                        <li>Tax planning strategies</li>
+                        <li>Financial consulting</li>
+                        <li>Compliance support</li>
+                    </ul>
+                    <a href="#" class="learn-more-btn">Learn More</a>
+                </div>
+
+                <!-- FINANCE CONSULTANT PANEL -->
+                <div class="service-card" onclick="showInfo('consultant')" style="border: 2px solid #d4a574; background: linear-gradient(135deg, #f5f1ed, #fff);">
+                    <img src="Aryan logo.png" alt="Finance Consultant" class="card-image" style="height: 120px; object-fit: contain; background: #f5f1ed;">
+                    <h3>Finance Consultant</h3>
+                    <p>Get personalized financial advice from our certified experts to achieve your financial goals.</p>
+                    <ul class="features-list">
+                        <li>One-on-one consultation</li>
+                        <li>Personalized financial plan</li>
+                        <li>Goal-based planning</li>
+                        <li>Regular portfolio review</li>
+                    </ul>
+                    <button class="learn-more-btn" onclick="event.stopPropagation(); openContactModal()">Book Free Consultation</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTICS FOOTER -->
+    <section class="statistics-section" style="background: #8b5a2b; padding: 3rem 2rem; color: #fff; text-align: center;">
+        <div class="section-container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                <div class="stat-item">
+                    <div style="font-size: 2rem; font-weight: 700; color: #d4a574; margin-bottom: 0.5rem;">500+</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Happy Clients</div>
+                </div>
+                <div class="stat-item">
+                    <div style="font-size: 2rem; font-weight: 700; color: #d4a574; margin-bottom: 0.5rem;">120+</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Projects Completed</div>
+                </div>
+                <div class="stat-item">
+                    <div style="font-size: 2rem; font-weight: 700; color: #d4a574; margin-bottom: 0.5rem;">₹500 Cr+</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Assets Managed</div>
+                </div>
+                <div class="stat-item">
+                    <div style="font-size: 2rem; font-weight: 700; color: #d4a574; margin-bottom: 0.5rem;">98%</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Client Satisfaction</div>
+                </div>
+                <div class="stat-item">
+                    <div style="font-size: 2rem; font-weight: 700; color: #d4a574; margin-bottom: 0.5rem;">7+</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Years of Trust</div>
+                </div>
+            </div>
+        </div>
+    </section>

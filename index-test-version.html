@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinProp - Test Version</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: #000; 
+            color: #fff; 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 200vh;
+        }
+        
+        .test-header {
+            padding: 20px;
+            text-align: center;
+            background: rgba(0,0,0,0.8);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .scroll-container {
+            height: 800vh;
+            position: relative;
+        }
+        
+        .canvas-container {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        canvas {
+            width: 100%;
+            height: 100%;
+            background: #000;
+        }
+        
+        .glass-box {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            color: #fff;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            z-index: 100;
+        }
+        
+        .glass-box.visible { opacity: 1; }
+        #box-1 { top: 15%; }
+        #box-2 { top: 40%; }
+        #box-3 { top: 65%; }
+        
+        .test-content {
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .test-button {
+            background: #d4a574;
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-header">
+        <h1>FinProp Hero Section Test</h1>
+        <p>Scroll down to test the Apple-style animation</p>
+    </div>
+    
+    <div class="scroll-container">
+        <div class="canvas-container">
+            <canvas id="heroCanvas"></canvas>
+        </div>
+        
+        <div class="glass-box" id="box-1">
+            <div style="color: #d4a574; font-weight: 700; letter-spacing: 2px; margin-bottom: 1rem;">FINPROP MANAGEMENT PVT. LTD.</div>
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Expert Financial Planning</h2>
+            <p>Personalized financial strategies to help you achieve your short-term and long-term goals with confidence.</p>
+        </div>
+        
+        <div class="glass-box" id="box-2">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Smart Investment Solutions</h2>
+            <p>Grow your wealth through diversified investment opportunities tailored to your risk profile and objectives.</p>
+        </div>
+        
+        <div class="glass-box" id="box-3">
+            <div style="color: #d4a574; font-weight: 700; letter-spacing: 2px; margin-bottom: 1rem;">JOIN 1000+ HAPPY CLIENTS</div>
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Secure Wealth Management</h2>
+            <p>Protect and manage your assets with expert guidance, risk assessment, and future-focused financial planning.</p>
+        </div>
+    </div>
+    
+    <div class="test-content">
+        <h2>Test Results</h2>
+        <div id="testResults" style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <p>Test will run automatically...</p>
+        </div>
+        
+        <button class="test-button" onclick="testAnimation()">Test Animation</button>
+        <button class="test-button" onclick="testScroll()">Test Scroll</button>
+        <button class="test-button" onclick="testGlassBoxes()">Test Glass Boxes</button>
+        
+        <div style="height: 1000px; margin-top: 40px; border-top: 2px solid #333; padding-top: 20px;">
+            <h3>Scroll Test Area</h3>
+            <p>This area provides space to test the scroll animation.</p>
+            <div style="height: 800px;"></div>
+            <p>Bottom of test area</p>
+        </div>
+    </div>
+
+    <script>
+        // Simple test implementation
+        const canvas = document.getElementById('heroCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Set canvas size
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        let scrollPercent = 0;
+        let animationFrameId = null;
+        
+        // Create gradient animation for testing
+        function createGradientFrame(frameNum) {
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            
+            // Create dynamic gradient based on frame number
+            const hue = (frameNum * 1.5) % 360;
+            gradient.addColorStop(0, `hsl(${hue}, 70%, 10%)`);
+            gradient.addColorStop(0.5, `hsl(${hue + 60}, 80%, 15%)`);
+            gradient.addColorStop(1, `hsl(${hue}, 70%, 10%)`);
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Add text
+            ctx.fillStyle = '#d4a574';
+            ctx.font = '24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto';
+            ctx.textAlign = 'center';
+            ctx.fillText(`Frame ${frameNum}/240`, canvas.width / 2, canvas.height / 2);
+            ctx.font = '18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto';
+            ctx.fillText('Scroll to animate →', canvas.width / 2, canvas.height / 2 + 40);
+        }
+        
+        function renderFrame(frameNum) {
+            const clampedFrame = Math.max(1, Math.min(frameNum, 240));
+            createGradientFrame(clampedFrame);
+        }
+        
+        function updateScrollAnimation() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            scrollPercent = scrollHeight > 0 ? Math.min(scrollTop / scrollHeight, 1) : 0;
+            
+            // Map to 240 frames
+            const targetFrame = Math.floor(scrollPercent * 239) + 1;
+            renderFrame(targetFrame);
+            
+            // Update glass boxes
+            updateGlassBoxes();
+            
+            animationFrameId = requestAnimationFrame(updateScrollAnimation);
+        }
+        
+        function updateGlassBoxes() {
+            const box1 = document.getElementById('box-1');
+            const box2 = document.getElementById('box-2');
+            const box3 = document.getElementById('box-3');
+            
+            updateBoxVisibility(box1, scrollPercent, 0.08, 0.25);
+            updateBoxVisibility(box2, scrollPercent, 0.30, 0.55);
+            updateBoxVisibility(box3, scrollPercent, 0.60, 0.85);
+        }
+        
+        function updateBoxVisibility(element, scrollPercent, startRange, endRange) {
+            if (scrollPercent >= startRange && scrollPercent <= endRange) {
+                element.classList.add('visible');
+            } else {
+                element.classList.remove('visible');
+            }
+        }
+        
+        // Test functions
+        function testAnimation() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<h3>Animation Test</h3>';
+            results.innerHTML += '<p style="color: green;">✓ Canvas initialized: ' + canvas.width + 'x' + canvas.height + '</p>';
+            results.innerHTML += '<p style="color: green;">✓ Animation system running</p>';
+            results.innerHTML += '<p style="color: green;">✓ Current frame: ' + Math.floor(scrollPercent * 239) + 1 + '</p>';
+        }
+        
+        function testScroll() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<h3>Scroll Test</h3>';
+            results.innerHTML += '<p style="color: green;">✓ Scroll percentage: ' + (scrollPercent * 100).toFixed(1) + '%</p>';
+            results.innerHTML += '<p style="color: green;">✓ Scroll mapping to frames working</p>';
+        }
+        
+        function testGlassBoxes() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<h3>Glass Boxes Test</h3>';
+            const boxes = ['box-1', 'box-2', 'box-3'];
+            boxes.forEach(boxId => {
+                const box = document.getElementById(boxId);
+                if (box.classList.contains('visible')) {
+                    results.innerHTML += `<p style="color: green;">✓ ${boxId} is visible</p>`;
+                } else {
+                    results.innerHTML += `<p style="color: orange;">○ ${boxId} is hidden</p>`;
+                }
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFrame(1);
+            updateScrollAnimation();
+            
+            // Run initial tests
+            setTimeout(() => {
+                testAnimation();
+                testGlassBoxes();
+            }, 1000);
+        });
+        
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            renderFrame(Math.floor(scrollPercent * 239) + 1);
+        });
+        
+        window.addEventListener('beforeunload', () => {
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinProp Management Pvt. Ltd. | Where Vision Meets Value</title>
+  <script>
+    (function () {
+      var openingFrame = document.createElement("link");
+      openingFrame.rel = "preload";
+      openingFrame.as = "image";
+      openingFrame.fetchPriority = "high";
+      openingFrame.href = window.innerWidth < 700
+        ? "mobile/IMG_9414.WEBP"
+        : "images/IMG_9412.WEBP";
+      document.head.appendChild(openingFrame);
+    })();
+  </script>
+  <link rel="stylesheet" href="auth-sync.css?v=4.7">
+  <style>
+    :root {
+      --gold: #d4af6a;
+      --gold-soft: #e4c489;
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.78);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background: #000;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ── Header ── */
+    :root {
+      --nav-h: 84px;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.25rem, 3.5vw, 3.25rem);
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.2) 80%, transparent);
+      border-bottom: 1px solid transparent;
+      transition: transform 0.3s ease, background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      box-sizing: border-box;
+    }
+
+    .site-header.is-hidden {
+      transform: translateY(-100%);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.3s ease, visibility 0s linear 0.3s;
+    }
+
+    .site-header.scrolled {
+      background: rgba(22, 14, 11, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: rgba(212, 175, 106, 0.24);
+      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 50px;
+      width: auto;
+      max-width: min(240px, 42vw);
+      display: block;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.9rem, 1.8vw, 1.65rem);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.84);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 550;
+      letter-spacing: 0.02em;
+      position: relative;
+      padding: 0.3rem 0;
+      transition: color 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #FFFFFF;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      background: linear-gradient(90deg, #E0B96A, #C4924B);
+      border-radius: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, #E0B96A, #C4924B);
+      color: #2A1A12;
+      border: none;
+      padding: 0.6rem 1.35rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      color: #1A100A;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      width: 40px;
+      height: 40px;
+      z-index: 1001;
+    }
+
+    .nav-toggle span {
+      width: 22px;
+      height: 2px;
+      background: #FFFFFF;
+      border-radius: 2px;
+      transition: all 0.28s ease;
+    }
+
+    /* ── Sequence ── */
+    .scroll-sequence {
+      position: relative;
+      height: 800vh;
+      background: #000;
+    }
+
+    .sticky-stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: #000;
+    }
+
+    #hero-canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      object-fit: cover;
+      object-position: center center;
+      background: #000;
+      image-rendering: high-quality;
+      will-change: contents;
+    }
+
+    .scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.42) 42%, rgba(0, 0, 0, 0.12) 72%, transparent 100%),
+        linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 34%);
+    }
+
+    /* ── Landing ── */
+    .landing {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      align-items: flex-start;
+      padding: clamp(9rem, 23vh, 15rem) clamp(1.1rem, 6.7vw, 8.5rem) 2.4rem;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .landing.is-leaving {
+      opacity: 0;
+      transform: translateY(-18px);
+      pointer-events: none;
+    }
+
+    .landing-copy {
+      width: min(850px, 100%);
+      color: #fff;
+    }
+
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.15rem;
+      margin-bottom: 1rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .pillars a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .pillars span {
+      color: rgba(212, 175, 106, 0.45);
+      padding: 0 0.2rem;
+    }
+
+    .landing h1 {
+      font-family: "Bodoni 72", Didot, "Baskerville", Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 5vw, 6rem);
+      font-weight: 400;
+      letter-spacing: 0.015em;
+      line-height: 0.99;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+      color: #f7ecd9;
+      text-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .landing h1 span {
+      display: block;
+    }
+
+    .landing h1 em {
+      color: #d99a43;
+      font-style: italic;
+    }
+
+    .lead {
+      max-width: 34rem;
+      margin-bottom: 1.5rem;
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      line-height: 1.55;
+      color: rgba(248, 236, 217, 0.9);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      width: min(850px, 100%);
+      margin: 0.25rem 0 1.4rem;
+      padding: 1rem 0 0;
+      border-top: 1px solid rgba(212, 175, 106, 0.4);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Baskerville", Georgia, serif;
+      font-size: clamp(1.2rem, 2vw, 1.65rem);
+      font-weight: 400;
+      color: #d99a43;
+      margin-bottom: 0.15rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat span {
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(248, 236, 217, 0.78);
+    }
+
+    .stat + .stat {
+      border-left: 1px solid rgba(212, 175, 106, 0.35);
+      padding-left: 1rem;
+    }
+
+    .stat:not(:last-child) {
+      padding-right: 0.8rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.7rem 1.25rem;
+      border-radius: 980px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #dfa34f, #bd792c);
+      color: #1b1208;
+      box-shadow: 0 8px 24px rgba(163, 99, 32, 0.28);
+    }
+
+    .btn-ghost {
+      background: rgba(0, 0, 0, 0.35);
+      color: #f7ecd9;
+      border: 1px solid rgba(217, 154, 67, 0.85);
+    }
+
+    .view-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-size: 0.66rem;
+      font-weight: 650;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    /* ── Scroll-sequence text ── */
+    .text-box {
+      position: absolute;
+      width: min(540px, calc(100vw - 2.4rem));
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      z-index: 2;
+    }
+
+    .text-box.box-right {
+      left: auto;
+      right: clamp(1.1rem, 4vw, 4rem);
+    }
+
+    .text-box.box-left {
+      left: clamp(1.1rem, 4vw, 4rem);
+      right: auto;
+    }
+
+    .text-box.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .text-box.is-above {
+      opacity: 0;
+      transform: translateY(-18px);
+    }
+
+    #box-1 { top: clamp(96px, 18vh, 20%); }
+    #box-2 { top: clamp(230px, 36vh, 38%); }
+    #box-3 { bottom: clamp(48px, 9vh, 10%); top: auto; }
+
+    .sequence-copy {
+      position: relative;
+      padding-left: 1.35rem;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.82);
+    }
+
+    .sequence-copy::before {
+      content: "";
+      position: absolute;
+      top: 0.2rem;
+      bottom: 0.2rem;
+      left: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, #d4af6a 18%, rgba(212, 175, 106, 0.5) 82%, transparent);
+      box-shadow: 0 0 14px rgba(212, 175, 106, 0.42);
+    }
+
+    .sequence-copy > * {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .text-box.is-visible .sequence-copy > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .text-box.is-visible .sequence-copy > :nth-child(1) { transition-delay: 0.06s; }
+    .text-box.is-visible .sequence-copy > :nth-child(2) { transition-delay: 0.14s; }
+    .text-box.is-visible .sequence-copy > :nth-child(3) { transition-delay: 0.22s; }
+    .text-box.is-visible .sequence-copy > :nth-child(4) { transition-delay: 0.3s; }
+
+    .sequence-kicker { margin-bottom: 0.8rem; }
+
+    .eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #e2b765;
+    }
+
+    .sequence-copy h2 {
+      max-width: 18ch;
+      margin-bottom: 0.7rem;
+      color: #f7ecd9;
+      font-family: "Bodoni 72", Didot, "Baskerville", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3.55rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: 0.01em;
+    }
+
+    .sequence-copy > p:not(.eyebrow) {
+      max-width: 38rem;
+      color: rgba(255, 249, 238, 0.94);
+      font-size: clamp(0.98rem, 1.4vw, 1.15rem);
+      line-height: 1.65;
+    }
+
+    .text-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.15rem;
+      margin-top: 1.1rem;
+      list-style: none;
+    }
+
+    .text-points li {
+      color: #e2b765;
+      font-size: 0.76rem;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .text-points li::before {
+      content: "•";
+      margin-right: 0.45rem;
+      color: rgba(247, 236, 217, 0.9);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .text-box,
+      .sequence-copy > * {
+        transition: none;
+      }
+
+      .sequence-copy > * {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ── Shared section shell ── */
+    .page-section {
+      position: relative;
+      background: #050505;
+      padding: clamp(3.5rem, 7vw, 6rem) clamp(1.1rem, 4vw, 2.4rem);
+    }
+
+    .section-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: Georgia, "Times New Roman", Palatino, serif;
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.12;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .section-title em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 0.61, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    /* The photo and the quote cards settle in rather than only sliding up. */
+    .about-visual.reveal { transform: translateY(28px) scale(0.965); }
+    .testimonial.reveal { transform: translateY(34px) scale(0.97); }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-header {
+        transition: none;
+      }
+
+      .reveal,
+      .about-visual.reveal,
+      .testimonial.reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .about-visual::before,
+      .about-image-layer img,
+      .about-plate {
+        transform: none !important;
+      }
+    }
+
+    /* ── About ── */
+    .about {
+      border-top: 1px solid rgba(212, 175, 106, 0.16);
+      background:
+        radial-gradient(ellipse 60% 70% at 8% 0%, rgba(212, 175, 106, 0.09), transparent 62%),
+        #050505;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(1.8rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+
+    .about-copy p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.96rem;
+      line-height: 1.75;
+      max-width: 36rem;
+    }
+
+    .about-copy p + p {
+      margin-top: 0.9rem;
+    }
+
+    .about-list {
+      list-style: none;
+      margin-top: 1.6rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .about-list li {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .about-list li::before {
+      content: "";
+      flex-shrink: 0;
+      width: 7px;
+      height: 7px;
+      margin-top: 0.5rem;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(212, 175, 106, 0.7);
+    }
+
+    .about-list strong {
+      color: #fff;
+      font-weight: 650;
+    }
+
+    .about-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+      perspective: 1000px;
+    }
+
+    .about-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0.7rem -0.65rem -0.65rem 0.7rem;
+      z-index: -1;
+      border: 1px solid rgba(212, 175, 106, 0.34);
+      border-radius: 23px;
+      background: linear-gradient(145deg, #5a402c, #241711 72%);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+      transform: translate3d(0, var(--about-back-offset, 0px), -24px);
+      pointer-events: none;
+    }
+
+    .about-image-layer {
+      position: relative;
+      z-index: 1;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 106, 0.28);
+      border-radius: 22px 22px 0 0;
+      background: #3a2a20;
+    }
+
+    .about-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: translate3d(0, var(--about-image-offset, 0px), 0) scale(1.025);
+    }
+
+    .about-plate {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-around;
+      gap: 0.6rem;
+      padding: 0.85rem 0.75rem;
+      border: 1px solid rgba(212, 175, 106, 0.24);
+      border-top: 0;
+      border-radius: 0 0 22px 22px;
+      background: #1c100c;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.3);
+      transform: translate3d(0, var(--about-plate-offset, 0px), 0);
+    }
+
+    .about-plate div {
+      text-align: center;
+    }
+
+    .about-plate strong {
+      display: block;
+      color: var(--gold);
+      font-size: 1.02rem;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .about-plate span {
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    /* ── Achievements Timeline ── */
+    .achievements {
+      border-top: 1px solid rgba(212, 175, 106, 0.16);
+      background:
+        radial-gradient(ellipse 50% 40% at 50% 0%, rgba(212, 175, 106, 0.1), transparent 58%),
+        #040404;
+      overflow: hidden;
+    }
+
+    .achievements .section-inner {
+      text-align: center;
+    }
+
+    .achievements .section-title {
+      margin-inline: auto;
+      max-width: 22ch;
+    }
+
+    .ach-lead {
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 0.94rem;
+      line-height: 1.7;
+      max-width: 52ch;
+      margin: 0 auto 3.2rem;
+    }
+
+    .ach-track {
+      position: relative;
+      text-align: left;
+      padding: 0.5rem 0 1.5rem;
+    }
+
+    .ach-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: rgba(212, 175, 106, 0.18);
+      pointer-events: none;
+    }
+
+    .ach-line-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      background: linear-gradient(180deg, #d4af6a, #f0d59a);
+      box-shadow: 0 0 16px rgba(212, 175, 106, 0.55);
+    }
+
+    .ach-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 72px 1fr;
+      align-items: center;
+      gap: 0;
+      min-height: 320px;
+      margin-bottom: clamp(2.4rem, 5vw, 4.2rem);
+    }
+
+    .ach-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .ach-copy,
+    .ach-photo {
+      opacity: 0.28;
+      transform: translateY(36px);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
+        filter 0.65s ease;
+      filter: grayscale(0.35);
+    }
+
+    .ach-item.is-active .ach-copy,
+    .ach-item.is-active .ach-photo,
+    .ach-item.is-passed .ach-copy,
+    .ach-item.is-passed .ach-photo {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+
+    .ach-item.is-active .ach-copy,
+    .ach-item.is-active .ach-photo {
+      transform: translateY(0) scale(1);
+    }
+
+    .ach-item.odd .ach-copy {
+      grid-column: 1;
+      padding-right: 1.4rem;
+      text-align: right;
+    }
+
+    .ach-item.odd .ach-photo {
+      grid-column: 3;
+    }
+
+    .ach-item.even .ach-photo {
+      grid-column: 1;
+    }
+
+    .ach-item.even .ach-copy {
+      grid-column: 3;
+      padding-left: 1.4rem;
+      text-align: left;
+    }
+
+    .ach-item.odd.is-active .ach-copy {
+      transform: translateX(0);
+    }
+
+    .ach-item.odd:not(.is-active):not(.is-passed) .ach-copy {
+      transform: translateX(-28px);
+    }
+
+    .ach-item.odd:not(.is-active):not(.is-passed) .ach-photo {
+      transform: translateX(28px);
+    }
+
+    .ach-item.even:not(.is-active):not(.is-passed) .ach-copy {
+      transform: translateX(28px);
+    }
+
+    .ach-item.even:not(.is-active):not(.is-passed) .ach-photo {
+      transform: translateX(-28px);
+    }
+
+    .ach-kicker {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.55rem;
+    }
+
+    .ach-copy h3 {
+      font-family: Georgia, "Times New Roman", Palatino, serif;
+      font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+      font-weight: 500;
+      line-height: 1.25;
+      color: #fff;
+      margin-bottom: 0.7rem;
+    }
+
+    .ach-copy p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .ach-photo {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 106, 0.22);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      background: #0c0a08;
+      aspect-ratio: 16 / 11;
+    }
+
+    .ach-item.is-active .ach-photo {
+      border-color: rgba(212, 175, 106, 0.5);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 28px rgba(212, 175, 106, 0.12);
+    }
+
+    .ach-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ach-pin-wrap {
+      grid-column: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .ach-pin {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #14110c;
+      border: 2px solid rgba(212, 175, 106, 0.45);
+      box-shadow: 0 0 0 6px rgba(4, 4, 4, 0.92);
+      transition: background 0.35s ease, border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .ach-item.is-passed .ach-pin,
+    .ach-item.is-active .ach-pin {
+      background: #d4af6a;
+      border-color: #f0d59a;
+      transform: scale(1.18);
+      box-shadow:
+        0 0 0 6px rgba(4, 4, 4, 0.92),
+        0 0 18px rgba(212, 175, 106, 0.7);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ach-copy,
+      .ach-photo {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+      }
+    }
+
+    /* ── Testimonials ── */
+    .testimonials {
+      border-top: 1px solid rgba(212, 175, 106, 0.16);
+      background:
+        radial-gradient(ellipse 55% 60% at 92% 0%, rgba(212, 175, 106, 0.08), transparent 60%),
+        #030303;
+    }
+
+    .testimonials .section-inner {
+      text-align: center;
+    }
+
+    .testimonials .section-title {
+      margin-inline: auto;
+      max-width: 24ch;
+    }
+
+    .testimonials-lead {
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 0.94rem;
+      line-height: 1.7;
+      max-width: 46ch;
+      margin: 0 auto;
+    }
+
+    .review-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-top: 1.6rem;
+    }
+    .review-tab {
+      border: 1px solid rgba(232, 212, 176, 0.22);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.78);
+      border-radius: 999px;
+      padding: 0.42rem 0.9rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .review-tab:hover,
+    .review-tab.is-on {
+      background: linear-gradient(135deg, #E0B96A, #C4924B);
+      color: #2A1A12;
+      border-color: transparent;
+    }
+    .review-cat {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #E8D4B0;
+      margin-bottom: 0.45rem;
+    }
+    .stars .star-on { color: var(--gold); }
+    .stars .star-off { color: rgba(255, 255, 255, 0.22); }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.8rem;
+      text-align: left;
+    }
+    .review-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.9rem;
+      padding: 1.4rem 0.5rem;
+    }
+
+    .testimonial {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 1.45rem 1.35rem;
+      border-radius: 20px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.09) 0%, rgba(10, 9, 7, 0.5) 46%, rgba(0, 0, 0, 0.6) 100%);
+      backdrop-filter: blur(26px) saturate(170%);
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .testimonial::after {
+      content: "”";
+      position: absolute;
+      top: 0.35rem;
+      right: 1.1rem;
+      font-family: Georgia, serif;
+      font-size: 3.6rem;
+      line-height: 1;
+      color: rgba(212, 175, 106, 0.26);
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.75rem;
+    }
+
+    .testimonial blockquote {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .testimonial figcaption {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #111;
+      background: linear-gradient(145deg, var(--gold-soft), var(--gold));
+    }
+
+    .who strong {
+      display: block;
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 650;
+    }
+
+    .who span {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      background:
+        radial-gradient(ellipse at top, rgba(212, 175, 106, 0.08), transparent 46%),
+        #070707;
+      border-top: 1px solid rgba(212, 175, 106, 0.2);
+      padding: 0 0 1.2rem;
+    }
+
+    .footer-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2rem clamp(1.1rem, 4vw, 2.4rem) 1.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-cta h3 {
+      font-family: Georgia, "Times New Roman", Palatino, serif;
+      font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .footer-cta p {
+      margin-top: 0.3rem;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.88rem;
+    }
+
+    .footer-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2.4rem clamp(1.1rem, 4vw, 2.4rem) 1.6rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.2fr;
+      gap: 2.2rem;
+    }
+
+    .footer-logo {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-about {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.84rem;
+      line-height: 1.7;
+      max-width: 18rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .footer-social a {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-social a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .footer-col h4 {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-col a,
+    .footer-col p {
+      display: block;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      font-size: 0.86rem;
+      line-height: 1.8;
+    }
+
+    .footer-col a:hover { color: var(--gold); }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      margin-bottom: 0.55rem;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .footer-contact-item a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem clamp(1.1rem, 4vw, 2.4rem) 0.4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .policy-notice-overlay[hidden],
+    .policy-notice-card[hidden] {
+      display: none !important;
+    }
+
+    .policy-notice-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .policy-notice-card {
+      width: min(100%, 520px);
+      padding: clamp(1.35rem, 4vw, 2rem);
+      border: 1px solid rgba(212, 175, 106, 0.35);
+      border-radius: 20px;
+      background: linear-gradient(155deg, #21190f, #090908 78%);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.62);
+      color: #fff;
+    }
+
+    .policy-notice-kicker {
+      display: block;
+      margin-bottom: 0.55rem;
+      color: var(--gold-soft);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .policy-notice-card h2 {
+      margin: 0 0 0.7rem;
+      font-family: Georgia, "Times New Roman", Palatino, serif;
+      font-size: clamp(1.35rem, 4vw, 1.75rem);
+      font-weight: 500;
+    }
+
+    .policy-notice-card p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .policy-notice-card a {
+      color: var(--gold-soft);
+      text-underline-offset: 3px;
+    }
+
+    .policy-notice-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      margin-top: 1.35rem;
+    }
+
+    .policy-notice-actions a,
+    .policy-notice-actions button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      background: transparent;
+      color: #fff;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .policy-notice-actions .policy-notice-primary {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, #e0b96a, #c4924b);
+      color: #1a100a;
+    }
+
+    .policy-notice-actions a:hover,
+    .policy-notice-actions button:hover {
+      border-color: var(--gold-soft);
+    }
+
+    .policy-notice-actions .policy-notice-primary:hover {
+      background: #e8c77f;
+    }
+
+    .policy-notice-actions a:focus-visible,
+    .policy-notice-actions button:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    /* ── Modal ── */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(16px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-bg.is-open { display: flex; }
+
+    .modal-box {
+      background: linear-gradient(180deg, rgba(28, 22, 16, 0.96), rgba(8, 8, 8, 0.98));
+      border: 1px solid rgba(212, 175, 106, 0.32);
+      border-radius: 22px;
+      padding: 0;
+      max-width: 480px;
+      width: 100%;
+      max-height: min(90vh, 90dvh);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 40px rgba(212, 175, 106, 0.08);
+    }
+
+    .modal-hero {
+      padding: 1.5rem 1.6rem 1.2rem;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at top, rgba(212, 175, 106, 0.18), transparent 62%),
+        #0d0b09;
+      border-bottom: 1px solid rgba(212, 175, 106, 0.16);
+    }
+
+    .modal-hero img {
+      height: 36px;
+      width: auto;
+      margin: 0 auto 0.7rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .modal-box h3 {
+      color: #fff;
+      font-family: Georgia, "Times New Roman", Palatino, serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-sub {
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 0.82rem;
+    }
+
+    .modal-form {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+
+    .modal-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .modal-chip-btn {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(212, 175, 106, 0.08);
+      border: 1px solid rgba(212, 175, 106, 0.3);
+      border-radius: 980px;
+      padding: 0.35rem 0.75rem;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .modal-chip-btn:hover {
+      background: rgba(212, 175, 106, 0.2);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+
+    .modal-chip-btn.active {
+      background: linear-gradient(135deg, #E0B96A, #C4924B);
+      color: #1A100A;
+      font-weight: 750;
+      border-color: #E0B96A;
+      box-shadow: 0 2px 10px rgba(212, 175, 106, 0.35);
+    }
+
+    .mg { margin-bottom: 0.75rem; }
+
+    .mg label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .mg input,
+    .mg textarea {
+      width: 100%;
+      padding: 0.72rem 0.8rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 106, 0.22);
+      border-radius: 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    .mg textarea { min-height: 76px; resize: vertical; }
+
+    .modal-submit {
+      width: 100%;
+      min-height: 46px;
+      background: var(--gold);
+      color: #111;
+      border: none;
+      border-radius: 980px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* ── Tablet & Laptop ── */
+    @media (max-width: 1024px) {
+      .logo img { height: 38px; }
+
+      .landing {
+        align-items: flex-end;
+        padding-bottom: 2.6rem;
+      }
+
+      .scrim {
+        background:
+          linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.5) 42%, rgba(0, 0, 0, 0.22) 100%);
+      }
+
+      .landing-copy {
+        width: min(640px, 100%);
+      }
+
+      .stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-grid > div:first-child {
+        grid-column: 1 / -1;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .about-visual { order: -1; }
+
+      .ach-item {
+        grid-template-columns: 56px 1fr;
+        min-height: 0;
+      }
+
+      .ach-line {
+        left: 28px;
+      }
+
+      .ach-pin-wrap {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+      }
+
+      .ach-item.odd .ach-copy,
+      .ach-item.even .ach-copy,
+      .ach-item.odd .ach-photo,
+      .ach-item.even .ach-photo {
+        grid-column: 2;
+        padding: 0;
+        text-align: left;
+      }
+
+      .ach-item .ach-photo { grid-row: 1; margin-bottom: 1rem; }
+      .ach-item .ach-copy { grid-row: 2; }
+      .ach-item:not(.is-active):not(.is-passed) .ach-copy,
+      .ach-item:not(.is-active):not(.is-passed) .ach-photo {
+        transform: translateY(24px);
+      }
+
+      .testimonial-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      #box-1, #box-2, #box-3 {
+        top: auto;
+        bottom: 8%;
+        width: min(420px, calc(50vw - 1.4rem));
+      }
+    }
+
+    /* ── Tablet Portrait & Small Tablet ── */
+    @media (max-width: 900px) {
+      .site-header {
+        min-height: 80px;
+        padding: 0.5rem 1.4rem 0.6rem;
+      }
+
+      .logo img { height: 36px; }
+
+      .menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        right: 1.1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 42px;
+        height: 42px;
+      }
+
+      .header-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: rgba(14, 10, 8, 0.96);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+        padding: 0.8rem 1.4rem 1.2rem;
+        border-bottom: 1px solid rgba(212, 175, 106, 0.24);
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+      }
+
+      .header-nav.is-open { display: flex; }
+
+      .header-nav a {
+        padding: 0.85rem 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 0.82rem;
+      }
+
+      #box-1, #box-2, #box-3 {
+        left: 50%;
+        right: auto;
+        width: min(540px, calc(100vw - 2.8rem));
+        transform: translateX(-50%) translateY(18px);
+        top: auto;
+        bottom: 6.5%;
+      }
+
+      #box-1.is-visible,
+      #box-2.is-visible,
+      #box-3.is-visible {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      #box-1.is-above,
+      #box-2.is-above,
+      #box-3.is-above {
+        transform: translateX(-50%) translateY(-18px);
+      }
+    }
+
+    /* ── Mobile Phone ── */
+    @media (max-width: 640px) {
+      .site-header {
+        min-height: 68px;
+        padding: 0.45rem 1rem 0.5rem;
+      }
+
+      .logo img { height: 32px; }
+
+      .menu-btn {
+        right: 0.85rem;
+        width: 40px;
+        height: 40px;
+      }
+
+      .landing {
+        padding: 5.6rem 1rem 1.4rem;
+        align-items: flex-end;
+      }
+
+      #box-1, #box-2, #box-3 {
+        width: min(540px, calc(100vw - 2rem));
+        bottom: 6%;
+      }
+
+      .landing h1 {
+        font-size: clamp(1.7rem, 8.5vw, 2.2rem);
+        margin-bottom: 0.55rem;
+      }
+
+      .lead {
+        font-size: 0.88rem;
+        margin-bottom: 0.9rem;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.7rem 0.6rem;
+        margin-bottom: 0.95rem;
+        padding: 0.7rem 0;
+      }
+
+      .cta-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+        gap: 0.6rem;
+      }
+
+      .btn {
+        width: 100%;
+        min-height: 44px;
+      }
+
+      .sequence-copy {
+        padding-left: 1rem;
+      }
+
+      .sequence-copy h2 {
+        font-size: clamp(1.7rem, 8vw, 2.4rem);
+      }
+
+      .sequence-copy > p:not(.eyebrow) {
+        font-size: 0.9rem;
+      }
+
+      .text-points {
+        gap: 0.45rem 0.8rem;
+        margin-top: 0.8rem;
+      }
+
+      .text-points li {
+        font-size: 0.68rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.4rem;
+      }
+
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+        margin-top: 1.8rem;
+      }
+
+      .testimonial:last-child { grid-column: auto; }
+
+      .ach-item { margin-bottom: 2.4rem; }
+      .ach-copy h3 { font-size: 1.15rem; }
+      .ach-copy p { font-size: 0.86rem; }
+
+      .about-plate {
+        padding: 0.65rem 0.4rem;
+      }
+
+      .footer-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .footer-cta .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .stat strong { font-size: 1.05rem; }
+      .stat span { font-size: 0.56rem; }
+      .pillars { font-size: 0.58rem; letter-spacing: 0.1em; }
+      .about-plate strong { font-size: 0.88rem; }
+      .about-plate span { font-size: 0.52rem; }
+      .modal-hero { padding: 1.25rem 1.1rem 1rem; }
+      .modal-form { padding: 1rem 1.1rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav site-header" id="nav" aria-label="Primary navigation">
+    <a class="logo" href="index.html" aria-label="FinProp Management Pvt. Ltd.">
+      <img src="images/finprop-logo-light.png" alt="FinProp Management Pvt. Ltd." width="605" height="293">
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+      <li><a href="finance-page.html">Finance</a></li>
+      <li><a href="real-estate.html">Real Estate</a></li>
+      <li><a href="architecture.html">Architecture</a></li>
+      <li><a href="interior-design.html">Interior Design</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li class="nav-cta-item"><button class="nav-cta-mobile" type="button" onclick="openModal()">Get In Touch</button></li>
+    </ul>
+
+    <div class="nav-actions" id="navActions">
+      <button type="button" class="nav-cta" id="navContactBtn" onclick="openModal()">Get In Touch</button>
+    </div>
+
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <section class="scroll-sequence" id="scroll-sequence">
+    <div class="sticky-stage">
+      <canvas id="hero-canvas"></canvas>
+      <div class="scrim"></div>
+
+      <div class="landing" id="landing">
+        <div class="landing-copy">
+          <nav class="pillars" aria-label="Services">
+            <a href="finance-page.html">Finance</a><span>•</span>
+            <a href="real-estate.html">Real Estate</a><span>•</span>
+            <a href="architecture.html">Architecture</a><span>•</span>
+            <a href="interior-design.html">Interiors</a>
+          </nav>
+
+          <h1>
+            <span>Where Vision</span>
+            <span>Meets <em>Value.</em></span>
+          </h1>
+
+          <p class="lead">We transform wealth into exceptional spaces, investments into opportunities, and visions into timeless experiences.</p>
+
+          <div class="cta-row">
+            <a class="btn btn-gold" href="#scroll-sequence" id="explore-btn">Explore Our World →</a>
+            <button class="btn btn-ghost" type="button" id="consult-btn">Book a Consultation</button>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><strong class="roll-num" data-target="4300" data-suffix=" Cr+">4300 Cr+</strong><span>Assets Managed</span></div>
+            <div class="stat"><strong class="roll-num" data-target="15000" data-suffix="+">15000+</strong><span>Clients Served</span></div>
+            <div class="stat"><strong class="roll-num" data-target="98" data-suffix="%">98%</strong><span>Client Satisfaction</span></div>
+            <div class="stat"><strong class="roll-num" data-target="22" data-suffix="+">22+</strong><span>Years of Excellence</span></div>
+          </div>
+
+          <a class="view-more" href="#scroll-sequence" id="view-more">View More ↓</a>
+        </div>
+      </div>
+
+      <article class="text-box box-right" id="box-1">
+        <div class="sequence-copy">
+          <div class="sequence-kicker">
+            <p class="eyebrow">Financial Planning</p>
+          </div>
+          <h2>Expert Financial Planning</h2>
+          <p>Personalized financial strategies to help you achieve your short-term and long-term goals with confidence.</p>
+          <ul class="text-points">
+            <li>Goal-Based Planning</li>
+            <li>Trusted Advisors</li>
+            <li>15000+ Clients</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="text-box box-left" id="box-2">
+        <div class="sequence-copy">
+          <div class="sequence-kicker">
+            <p class="eyebrow">Wealth Growth</p>
+          </div>
+          <h2>Smart Investment Solutions</h2>
+          <p>Grow your wealth through diversified investment opportunities tailored to your risk profile and objectives.</p>
+          <ul class="text-points">
+            <li>Mutual Funds &amp; SIP</li>
+            <li>Portfolio Diversification</li>
+            <li>4300 Cr+ Managed</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="text-box box-right" id="box-3">
+        <div class="sequence-copy">
+          <div class="sequence-kicker">
+            <p class="eyebrow">Integrated Expertise</p>
+          </div>
+          <h2>Expertise That Moves You Forward.</h2>
+          <p>We simplify complex financial and property decisions through integrated advisory, market insights, and personalized solutions.</p>
+          <ul class="text-points">
+            <li>Finance &amp; Loan Advisory</li>
+            <li>Real Estate Investments</li>
+            <li>Architecture &amp; Interior Solutions</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="page-section about" id="about" aria-labelledby="about-title">
+    <div class="section-inner about-grid">
+      <div class="about-copy reveal">
+        <p class="section-eyebrow">About Us</p>
+        <h2 class="section-title" id="about-title">Two decades of <em>vision meeting value</em></h2>
+        <p>FinProp Management Pvt. Ltd. began in Pune with a simple conviction: money, land, and design are one conversation, not three. For 22 years we have guided families and businesses through every stage of that conversation — from the first savings plan to the final coat of paint.</p>
+        <p>Today our advisors, architects, and interior teams work under one roof, so a client never has to translate between a lender, a builder, and a designer. One relationship carries the whole journey.</p>
+        <ul class="about-list">
+          <li><span><strong>Integrated by design.</strong> Finance, real estate, architecture, and interiors coordinated by a single Organisation.</span></li>
+          <li><span><strong>Pune-rooted expertise.</strong> Two decades of local market knowledge across the city's fastest-growing corridors.</span></li>
+          <li><span><strong>Transparent counsel.</strong> Clear numbers, documented decisions, and no surprises at handover.</span></li>
+        </ul>
+      </div>
+
+      <div class="about-visual reveal">
+          <div class="about-image-layer">
+            <img src="images/about-finprop-brand.png" alt="FinProp Management brand mark and real estate tagline">
+          </div>
+        <div class="about-plate">
+          <div><strong class="roll-num" data-target="4300" data-suffix=" Cr+">4300 Cr+</strong><span>Managed</span></div>
+          <div><strong class="roll-num" data-target="15000" data-suffix="+">15000+</strong><span>Clients</span></div>
+          <div><strong class="roll-num" data-target="22" data-suffix="+">22+</strong><span>Years</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section achievements" id="achievements" aria-labelledby="achievements-title">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal">Milestones</p>
+      <h2 class="section-title reveal" id="achievements-title">Our <em>achievements</em></h2>
+      <p class="ach-lead reveal">A point-to-point journey of recognition, training, and professional excellence — scroll the timeline to move from one milestone to the next.</p>
+
+      <div class="ach-track" id="achTrack">
+        <div class="ach-line" aria-hidden="true"><span class="ach-line-fill" id="achLineFill"></span></div>
+
+        <article class="ach-item odd" data-ach="1">
+          <div class="ach-copy">
+            <span class="ach-kicker">Milestone 01</span>
+            <h3>Best Performance Award from Bank of Baroda</h3>
+            <p>Honoured by Bank of Baroda with a Best Performance Award in recognition of outstanding performance, dedication, and contribution.</p>
+          </div>
+          <div class="ach-pin-wrap"><span class="ach-pin" aria-hidden="true"></span></div>
+          <figure class="ach-photo">
+            <img src="images/achieve1.jpeg" alt="Best Performance Award from Bank of Baroda">
+          </figure>
+        </article>
+
+        <article class="ach-item even" data-ach="2">
+          <figure class="ach-photo">
+            <img src="images/achieve2.jpeg" alt="Training sessions around the conference table">
+          </figure>
+          <div class="ach-pin-wrap"><span class="ach-pin" aria-hidden="true"></span></div>
+          <div class="ach-copy">
+            <span class="ach-kicker">Milestone 02</span>
+            <h3>Training Sessions</h3>
+            <p>Professional training sessions and knowledge-sharing meetings focused on industry expertise, new skills, and evolving business practice.</p>
+          </div>
+        </article>
+
+        <article class="ach-item odd" data-ach="3">
+          <div class="ach-copy">
+            <span class="ach-kicker">Milestone 03</span>
+            <h3>APF Handover</h3>
+            <p>A formal APF handover ceremony marking successful presentation of the document and certificate, reflecting professional achievement and organizational contribution.</p>
+          </div>
+          <div class="ach-pin-wrap"><span class="ach-pin" aria-hidden="true"></span></div>
+          <figure class="ach-photo">
+            <img src="images/achieve3.jpeg" alt="APF handover ceremony">
+          </figure>
+        </article>
+
+        <article class="ach-item even" data-ach="4">
+          <figure class="ach-photo">
+            <img src="images/achieve4.jpeg" alt="APF handover and recognition">
+          </figure>
+          <div class="ach-pin-wrap"><span class="ach-pin" aria-hidden="true"></span></div>
+          <div class="ach-copy">
+            <span class="ach-kicker">Milestone 04</span>
+            <h3>APF Handover</h3>
+            <p>Official APF handover recognising completed documentation, professional trust, and a successful partnership milestone.</p>
+          </div>
+        </article>
+
+        <article class="ach-item odd" data-ach="5">
+          <div class="ach-copy">
+            <span class="ach-kicker">Milestone 05</span>
+            <h3>Bank of Baroda Recognition Ceremony</h3>
+            <p><strong style="color:#e4c489;font-weight:650;">Excellence in Performance &amp; Professional Achievement</strong><br>A proud moment of recognition at a Bank of Baroda event, celebrating professional achievement and outstanding contribution.</p>
+          </div>
+          <div class="ach-pin-wrap"><span class="ach-pin" aria-hidden="true"></span></div>
+          <figure class="ach-photo">
+            <img src="images/achieve5.jpeg" alt="Bank of Baroda Recognition Ceremony">
+          </figure>
+        </article>
+
+        <article class="ach-item even" data-ach="6">
+          <figure class="ach-photo">
+            <img src="images/achieve6.jpeg" alt="APF handover ceremony">
+          </figure>
+          <div class="ach-pin-wrap"><span class="ach-pin" aria-hidden="true"></span></div>
+          <div class="ach-copy">
+            <span class="ach-kicker">Milestone 06</span>
+            <h3>APF Handover</h3>
+            <p>APF handover celebrating completed credentials, professional standing, and continued association with Bank of Baroda.</p>
+          </div>
+        </article>
+
+        <article class="ach-item odd" data-ach="7">
+          <div class="ach-copy">
+            <span class="ach-kicker">Milestone 07</span>
+            <h3>APF Handover</h3>
+            <p>A formal APF handover ceremony honouring completed documentation and professional contribution.</p>
+          </div>
+          <div class="ach-pin-wrap"><span class="ach-pin" aria-hidden="true"></span></div>
+          <figure class="ach-photo">
+            <img src="images/achieve7.jpeg" alt="APF handover at Bank of Baroda">
+          </figure>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section testimonials" id="testimonials" aria-labelledby="testimonials-title">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal">Testimonials</p>
+      <h2 class="section-title reveal" id="testimonials-title">What our clients <em>say</em></h2>
+      <p class="testimonials-lead reveal">Reviews from Finance, Real Estate, Architecture, and Interior Design clients across Pune.</p>
+
+      <div class="review-toolbar reveal" id="reviewToolbar">
+        <button type="button" class="review-tab is-on" data-filter="all">All</button>
+        <button type="button" class="review-tab" data-filter="finance">Finance</button>
+        <button type="button" class="review-tab" data-filter="real-estate">Real Estate</button>
+        <button type="button" class="review-tab" data-filter="architecture">Architecture</button>
+        <button type="button" class="review-tab" data-filter="interior">Interior Design</button>
+      </div>
+
+      <div class="testimonial-grid" id="reviewGrid"></div>
+    </div>
+  </section>
+
+  <!-- DYNAMIC ADMIN LIVE UPDATES ON MAIN PAGE -->
+  <footer class="site-footer">
+    <div class="footer-cta">
+      <div>
+        <h3>Ready to turn vision into value?</h3>
+        <p>Private consultations in Pune for finance, property, architecture, and interiors.</p>
+      </div>
+      <button class="btn btn-gold" type="button" id="footer-consult">Book a Consultation</button>
+    </div>
+
+    <div class="footer-grid">
+      <div>
+        <img class="footer-logo" src="images/finprop-logo.png" alt="FinProp Management Pvt. Ltd." width="605" height="293">
+        <p class="footer-about">We transform wealth into exceptional spaces, investments into opportunities, and visions into timeless experiences.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/finprop_management/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @finprop_management"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor"/></svg>@finprop_management</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="finance-page.html">Finance</a>
+        <a href="real-estate.html">Real Estate</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="interior-design.html">Interior Design</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#about">About Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <a href="mailto:Finprop.support@gmail.com">Finprop.support@gmail.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <a href="https://www.instagram.com/finprop_management/" target="_blank" rel="noopener noreferrer"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor"/></svg>@finprop_management</a>
+        </div>
+        <div class="footer-contact-item">Pune, Maharashtra</div>
+        <div class="footer-contact-item">Mon–Sat · 10:00 AM – 6:30 PM</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 FinProp Management Pvt. Ltd. All rights reserved.</span>
+      <nav class="legal-footer-links" aria-label="Legal policies">
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="refund-cancellation-policy.html">Refund &amp; Cancellation</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="cookie-policy.html">Cookie Policy</a>
+        <a href="#cookie-settings" id="manageCookiePreferences">Cookie Settings</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="policy-notice-overlay" id="policyNoticeOverlay" hidden>
+    <section class="policy-notice-card" id="disclaimerNotice" role="dialog" aria-modal="true" aria-labelledby="disclaimerNoticeTitle" aria-describedby="disclaimerNoticeText" hidden>
+      <span class="policy-notice-kicker">Important information</span>
+      <h2 id="disclaimerNoticeTitle">Please note</h2>
+      <p id="disclaimerNoticeText">Property prices and availability, images and renders, loan approval, EMI calculators, and investment returns are not guaranteed. Please verify details before making a decision.</p>
+      <div class="policy-notice-actions">
+        <a href="disclaimer.html" target="_blank" rel="noopener noreferrer">Read Disclaimer</a>
+        <button type="button" class="policy-notice-primary" id="disclaimerNoticeContinue">I Understand</button>
+      </div>
+    </section>
+
+    <section class="policy-notice-card" id="cookieNotice" role="dialog" aria-modal="true" aria-labelledby="cookieNoticeTitle" aria-describedby="cookieNoticeText" hidden>
+      <span class="policy-notice-kicker">Privacy choices</span>
+      <h2 id="cookieNoticeTitle">Cookie Policy</h2>
+      <p id="cookieNoticeText">Essential cookies support sign-in and security. No optional analytics or advertising trackers are currently active on the reviewed pages. Choose whether optional cookies may be used if introduced; this choice does not activate trackers now.</p>
+      <div class="policy-notice-actions">
+        <a href="cookie-policy.html" target="_blank" rel="noopener noreferrer">Read Cookie Policy</a>
+        <button type="button" id="cookieNoticeReject">Reject Optional</button>
+        <button type="button" class="policy-notice-primary" id="cookieNoticeAccept">Accept All</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-bg" id="modal-bg">
+    <div class="modal-box" role="dialog" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" id="modal-close" aria-label="Close">✕</button>
+      <div class="modal-hero">
+        <img src="images/finprop-logo.png" alt="" width="605" height="293">
+        <h3 id="modal-title">Book a Consultation</h3>
+        <p class="modal-sub">Private advisory in Pune · reply within 24 hours</p>
+      </div>
+      <form class="modal-form" id="consult-form">
+        <input type="hidden" id="c-service" name="service" value="Finance Advisory">
+        <div class="modal-chips" id="homeServiceChips">
+          <button type="button" class="modal-chip-btn active" data-service="Finance Advisory">Finance</button>
+          <button type="button" class="modal-chip-btn" data-service="Real Estate Acquisition">Real Estate</button>
+          <button type="button" class="modal-chip-btn" data-service="Architectural Design">Architecture</button>
+          <button type="button" class="modal-chip-btn" data-service="Interior Design &amp; Styling">Interiors</button>
+        </div>
+        <div class="mg">
+          <label for="c-name">Full Name *</label>
+          <input id="c-name" name="name" type="text" required placeholder="Your full name">
+        </div>
+        <div class="mg">
+          <label for="c-phone">Phone *</label>
+          <input id="c-phone" name="phone" type="tel" required placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="mg">
+          <label for="c-email">Email *</label>
+          <input id="c-email" name="email" type="email" required placeholder="you@example.com">
+        </div>
+        <div class="mg">
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" name="message" placeholder="Tell us about your goals or requirements..."></textarea>
+        </div>
+        <button class="modal-submit" type="submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var IS_MOBILE = window.innerWidth < 700;
+      var TOTAL_FRAMES = IS_MOBILE ? 169 : 165;
+      var CHUNK_SIZE = 10;
+      var FRAME_PATH = IS_MOBILE ? "mobile/frame_" : "images/frame_";
+      var FRAME_EXT = ".jpg";
+
+      /* Small screens use the portrait set and sample it to reduce decoded image memory. */
+      var STEP = IS_MOBILE ? 3 : (window.innerWidth < 1100 ? 2 : 1);
+      var SEQ = [0];
+      for (var s = 1; s < TOTAL_FRAMES; s += STEP) SEQ.push(s);
+      if (SEQ[SEQ.length - 1] !== TOTAL_FRAMES - 1) SEQ.push(TOTAL_FRAMES - 1);
+      var COUNT = SEQ.length;
+
+      var TEXT_WINDOWS = [
+        { id: "box-1", show: 0.16, hide: 0.38 },
+        { id: "box-2", show: 0.44, hide: 0.64 },
+        { id: "box-3", show: 0.70, hide: 0.92 }
+      ];
+
+      var canvas = document.getElementById("hero-canvas");
+      var context = canvas.getContext("2d", { alpha: false });
+      var sequence = document.getElementById("scroll-sequence");
+      var landing = document.getElementById("landing");
+      var siteHeader = document.querySelector(".site-header");
+      var frames = new Array(COUNT);
+      var currentFrame = -1;
+      var smoothedProgress = scrollProgress();
+      var ticking = false;
+      var CANVAS_W = IS_MOBILE ? 720 : 1920;
+      var CANVAS_H = IS_MOBILE ? 1280 : 1080;
+
+      function prepCanvas() {
+        canvas.width = CANVAS_W;
+        canvas.height = CANVAS_H;
+        context.imageSmoothingEnabled = true;
+        if ("imageSmoothingQuality" in context) context.imageSmoothingQuality = "high";
+      }
+
+      prepCanvas();
+
+      var boxes = {};
+      TEXT_WINDOWS.forEach(function (w) {
+        boxes[w.id] = document.getElementById(w.id);
+      });
+
+      var menuBtn = document.getElementById("menu-btn");
+      var headerNav = document.getElementById("header-nav");
+      if (menuBtn && headerNav) {
+        menuBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var open = headerNav.classList.toggle("is-open");
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        headerNav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            headerNav.classList.remove("is-open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+        document.addEventListener("click", function (e) {
+          if (!e.target.closest(".site-header")) {
+            headerNav.classList.remove("is-open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      function pad(n) { return String(n).padStart(3, "0"); }
+      function frameSrc(i) {
+        var sequenceFrame = SEQ[i];
+        if (sequenceFrame === 0) {
+          return IS_MOBILE ? "mobile/IMG_9414.WEBP" : "images/IMG_9412.WEBP";
+        }
+        var frameNumber = IS_MOBILE ? sequenceFrame : sequenceFrame + 2;
+        return FRAME_PATH + pad(frameNumber) + FRAME_EXT;
+      }
+      function isReady(img) { return img && img.complete && img.naturalWidth > 0; }
+
+      function drawCover(img, alpha) {
+        if (!isReady(img)) return false;
+        var iw = img.naturalWidth, ih = img.naturalHeight;
+        var s = Math.max(CANVAS_W / iw, CANVAS_H / ih);
+        var dw = iw * s, dh = ih * s;
+        context.globalAlpha = alpha == null ? 1 : alpha;
+        context.drawImage(img, (CANVAS_W - dw) / 2, (CANVAS_H - dh) / 2, dw, dh);
+        context.globalAlpha = 1;
+        return true;
+      }
+
+      function nearestLoaded(target) {
+        if (isReady(frames[target])) return target;
+        for (var d = 1; d < COUNT; d++) {
+          if (target - d >= 0 && isReady(frames[target - d])) return target - d;
+          if (target + d < COUNT && isReady(frames[target + d])) return target + d;
+        }
+        return Math.max(currentFrame, 0);
+      }
+
+      function loadFrame(index, onDone, priority) {
+        if (frames[index]) { if (onDone) onDone(); return; }
+        var img = new Image();
+        img.decoding = "async";
+        img.fetchPriority = priority || "auto";
+        img.onload = img.onerror = function () {
+          frames[index] = img;
+          if (onDone) onDone();
+        };
+        img.src = frameSrc(index);
+      }
+
+      function scheduleIdle(cb) {
+        if ("requestIdleCallback" in window) requestIdleCallback(cb, { timeout: 1800 });
+        else setTimeout(cb, 16);
+      }
+
+      /* Coarse-to-fine order: every 16th frame first, then halve the gap each pass.
+         The whole sequence is watchable long before the last chunk lands. */
+      function loadOrder() {
+        var picked = new Array(COUNT);
+        var order = [];
+        [16, 8, 4, 2, 1].forEach(function (step) {
+          for (var i = 0; i < COUNT; i += step) {
+            if (!picked[i]) { picked[i] = true; order.push(i); }
+          }
+        });
+        return order;
+      }
+
+      function loadRemainingInChunks() {
+        var queue = loadOrder().filter(function (i) { return !frames[i]; });
+        function loadChunk(start) {
+          if (start >= queue.length) return;
+          scheduleIdle(function () {
+            var end = Math.min(start + CHUNK_SIZE, queue.length);
+            var pending = end - start;
+            for (var i = start; i < end; i++) {
+              loadFrame(queue[i], function () {
+                if (--pending === 0) loadChunk(end);
+              }, "low");
+            }
+          });
+        }
+        loadChunk(0);
+      }
+
+      function scrollProgress() {
+        var maxScroll = sequence.offsetHeight - window.innerHeight;
+        if (maxScroll <= 0) return 0;
+        return Math.min(1, Math.max(0, (window.scrollY - sequence.offsetTop) / maxScroll));
+      }
+
+      function updateHeaderVisibility() {
+        if (siteHeader) siteHeader.classList.toggle("is-hidden", window.scrollY > 24);
+      }
+
+      function updateTextBoxes(progress) {
+        TEXT_WINDOWS.forEach(function (w) {
+          var el = boxes[w.id];
+          var visible = progress >= w.show && progress <= w.hide;
+          var past = progress > w.hide;
+          el.classList.toggle("is-visible", visible);
+          el.classList.toggle("is-above", past && !visible);
+          if (!visible && !past) el.classList.remove("is-visible", "is-above");
+        });
+      }
+
+      function render() {
+        ticking = false;
+        var progress = scrollProgress();
+        var difference = progress - smoothedProgress;
+        smoothedProgress += difference * 0.22;
+        if (Math.abs(difference) < 0.0004) smoothedProgress = progress;
+
+        var targetPosition = smoothedProgress * (COUNT - 1);
+        var lowIndex = Math.floor(targetPosition);
+        var highIndex = Math.min(COUNT - 1, Math.ceil(targetPosition));
+        var blend = targetPosition - lowIndex;
+        if (!frames[lowIndex]) loadFrame(lowIndex, null, "high");
+        if (!frames[highIndex]) loadFrame(highIndex, null, "high");
+        var lowFrame = nearestLoaded(lowIndex);
+        var highFrame = highIndex === lowIndex
+          ? lowFrame
+          : nearestLoaded(highIndex);
+
+        context.clearRect(0, 0, CANVAS_W, CANVAS_H);
+        if (lowFrame !== highFrame) {
+          drawCover(frames[lowFrame], 1 - blend);
+          drawCover(frames[highFrame], blend);
+        } else {
+          drawCover(frames[lowFrame], 1);
+        }
+        if (lowFrame !== currentFrame) {
+          currentFrame = lowFrame;
+        }
+        if (Math.abs(progress - smoothedProgress) > 0.0008) {
+          ticking = true;
+          requestAnimationFrame(render);
+        }
+        landing.classList.toggle("is-leaving", progress > 0.08);
+        updateTextBoxes(progress);
+      }
+
+      function onScroll() {
+        updateHeaderVisibility();
+        if (!ticking) { ticking = true; requestAnimationFrame(render); }
+      }
+
+      function scrollToProgress(amount) {
+        var maxScroll = sequence.offsetHeight - window.innerHeight;
+        window.scrollTo({ top: sequence.offsetTop + maxScroll * amount, behavior: "smooth" });
+      }
+
+      document.getElementById("explore-btn").addEventListener("click", function (e) {
+        e.preventDefault();
+        scrollToProgress(0.18);
+      });
+      document.getElementById("view-more").addEventListener("click", function (e) {
+        e.preventDefault();
+        scrollToProgress(0.12);
+      });
+
+      var modal = document.getElementById("modal-bg");
+      function openModal() {
+        modal.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        var navLinks = document.getElementById("navLinks") || document.getElementById("header-nav");
+        if (navLinks) navLinks.classList.remove("open", "is-open");
+        var navBar = document.getElementById("nav") || document.querySelector(".site-header");
+        if (navBar) navBar.classList.remove("open");
+        var firstInput = document.getElementById("c-name");
+        if (firstInput) setTimeout(function () { firstInput.focus(); }, 120);
+      }
+      function closeModal() {
+        modal.classList.remove("is-open");
+        document.body.style.overflow = "";
+      }
+      window.openModal = openModal;
+      window.closeModal = closeModal;
+
+      var navContactBtn = document.getElementById("navContactBtn");
+      if (navContactBtn) navContactBtn.addEventListener("click", openModal);
+      document.querySelectorAll(".nav-cta-mobile").forEach(function(b) {
+        b.addEventListener("click", openModal);
+      });
+
+      document.getElementById("consult-btn").addEventListener("click", openModal);
+      document.getElementById("footer-consult").addEventListener("click", openModal);
+      document.getElementById("modal-close").addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+
+      var policyNoticeOverlay = document.getElementById("policyNoticeOverlay");
+      var disclaimerNotice = document.getElementById("disclaimerNotice");
+      var cookieNotice = document.getElementById("cookieNotice");
+      var disclaimerAcknowledged = false;
+      var cookiePreference = "";
+
+      function readPolicyPreference(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (error) {
+          if (error instanceof DOMException && error.name === "SecurityError") {
+            console.warn("Could not read the saved policy preference.", error);
+            return null;
+          }
+          throw error;
+        }
+      }
+
+      function savePolicyPreference(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (error) {
+          if (
+            error instanceof DOMException &&
+            (error.name === "SecurityError" || error.name === "QuotaExceededError")
+          ) {
+            console.warn("Could not save the policy preference in this browser.", error);
+            return;
+          }
+          throw error;
+        }
+      }
+
+      disclaimerAcknowledged = readPolicyPreference("fp_disclaimer_acknowledged_v1") === "true";
+      cookiePreference = readPolicyPreference("fp_cookie_preference_v1") || "";
+
+      function showPolicyNotice(notice) {
+        disclaimerNotice.hidden = notice !== "disclaimer";
+        cookieNotice.hidden = notice !== "cookies";
+        policyNoticeOverlay.hidden = false;
+        var firstButton = notice === "disclaimer"
+          ? document.getElementById("disclaimerNoticeContinue")
+          : document.getElementById("cookieNoticeReject");
+        firstButton.focus();
+      }
+
+      function showNextPolicyNotice() {
+        if (!disclaimerAcknowledged) {
+          showPolicyNotice("disclaimer");
+        } else if (!cookiePreference) {
+          showPolicyNotice("cookies");
+        } else {
+          policyNoticeOverlay.hidden = true;
+        }
+      }
+
+      function checkHomePageBottom() {
+        if (!policyNoticeOverlay.hidden || (disclaimerAcknowledged && cookiePreference)) return;
+        var distanceFromBottom = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+        if (distanceFromBottom <= 32) showNextPolicyNotice();
+      }
+
+      document.getElementById("disclaimerNoticeContinue").addEventListener("click", function () {
+        disclaimerAcknowledged = true;
+        savePolicyPreference("fp_disclaimer_acknowledged_v1", "true");
+        showNextPolicyNotice();
+      });
+
+      document.getElementById("cookieNoticeAccept").addEventListener("click", function () {
+        cookiePreference = "all";
+        savePolicyPreference("fp_cookie_preference_v1", cookiePreference);
+        policyNoticeOverlay.hidden = true;
+      });
+
+      document.getElementById("cookieNoticeReject").addEventListener("click", function () {
+        cookiePreference = "essential";
+        savePolicyPreference("fp_cookie_preference_v1", cookiePreference);
+        policyNoticeOverlay.hidden = true;
+      });
+
+      document.getElementById("manageCookiePreferences").addEventListener("click", function (event) {
+        event.preventDefault();
+        showPolicyNotice("cookies");
+      });
+
+      window.addEventListener("scroll", checkHomePageBottom, { passive: true });
+      window.addEventListener("resize", checkHomePageBottom, { passive: true });
+      checkHomePageBottom();
+
+      // Service chip selector logic
+      var chipButtons = document.querySelectorAll("#homeServiceChips .modal-chip-btn");
+      var serviceHiddenInput = document.getElementById("c-service");
+      chipButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          chipButtons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          if (serviceHiddenInput) serviceHiddenInput.value = btn.getAttribute("data-service");
+        });
+      });
+
+      document.getElementById("consult-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = document.getElementById("c-name").value;
+        var phone = document.getElementById("c-phone").value;
+        var email = document.getElementById("c-email").value;
+        var msg = document.getElementById("c-msg").value;
+        var service = (serviceHiddenInput && serviceHiddenInput.value) || "Finance Advisory";
+
+        // Determine destination hub based on selected service
+        var pageTarget = "home";
+        var lowerSvc = service.toLowerCase();
+        if (lowerSvc.indexOf("finance") !== -1) pageTarget = "finance";
+        else if (lowerSvc.indexOf("real estate") !== -1) pageTarget = "real-estate";
+        else if (lowerSvc.indexOf("arch") !== -1) pageTarget = "architecture";
+        else if (lowerSvc.indexOf("interior") !== -1) pageTarget = "interior-design";
+
+        if (window.FinPropAuth) {
+          window.FinPropAuth.showEmailNotification({
+            to: email,
+            name: name,
+            phone: phone,
+            subject: service + " Consultation — " + name,
+            service: service,
+            slot: "Confirmed (Reply within 24 Hours)",
+            message: msg || "Thank you for scheduling a consultation with FinProp. An advisory partner has been assigned to your request.",
+            type: 'contact',
+            page: pageTarget,
+            origin_page: "Main Page"
+          });
+        }
+
+        closeModal();
+        e.target.reset();
+        // Reset chips to default
+        chipButtons.forEach(function (b, idx) { b.classList.toggle("active", idx === 0); });
+        if (serviceHiddenInput) serviceHiddenInput.value = "Finance Advisory";
+      });
+
+      var CAT_LABEL = {
+        finance: "Finance",
+        "real-estate": "Real Estate",
+        architecture: "Architecture",
+        interior: "Interior Design"
+      };
+      var SEED_REVIEWS = [
+        { id: "seed-fin-1", category: "finance", name: "Rohan Deshpande", place: "Home Loan · Baner", stars: 5, quote: "They restructured our home loan and saved us nearly ₹18 lakh in interest over the term. Every option was explained until we genuinely understood it." },
+        { id: "seed-fin-2", category: "finance", name: "Priya Mehta", place: "Investment Planning · Kalyani Nagar", stars: 4, quote: "Clear loan comparison and honest advice. A couple of bank follow-ups took extra time, but the rate we locked was worth it." },
+        { id: "seed-fin-3", category: "finance", name: "Sneha Iyer", place: "Balance Transfer · Aundh", stars: 5, quote: "Moved our existing home loan in three weeks. Documentation was handled end to end and the new EMI dropped more than we expected." },
+        { id: "seed-fin-4", category: "finance", name: "Amit Kulkarni", place: "Loan Against Property · Hinjewadi", stars: 4, quote: "Practical LAP structure for our office expansion. Sanction took a little longer than quoted, yet the terms were clean and transparent." },
+        { id: "seed-re-1", category: "real-estate", name: "Meera Kulkarni", place: "Property Purchase · Hinjewadi", stars: 5, quote: "We bought in Hinjewadi entirely through FinProp — shortlisting, investment scoring, and the loan. One team handled all of it." },
+        { id: "seed-re-2", category: "real-estate", name: "Sameer Patil", place: "Site Visits · Wakad", stars: 4, quote: "Strong locality insight and a clean shortlist. Scheduling visits took a little longer than hoped, but the home we chose was right." },
+        { id: "seed-re-3", category: "real-estate", name: "Nisha Agarwal", place: "Apartment · Baner", stars: 5, quote: "Legal due diligence was thorough and the negotiation saved us a meaningful amount. We closed with confidence, not pressure." },
+        { id: "seed-re-4", category: "real-estate", name: "Rahul Joshi", place: "Plot Purchase · Moshi", stars: 4, quote: "Honest on title checks and future infrastructure. Paperwork needed one extra round, after which registration was straightforward." },
+        { id: "seed-ar-1", category: "architecture", name: "Aditya Shah", place: "Residence · Wakad", stars: 5, quote: "The architecture team delivered our 3 BHK ahead of schedule and within the estimate. Site reviews were thorough and the drawings held true." },
+        { id: "seed-ar-2", category: "architecture", name: "Kavita Rao", place: "Villa design · Baner", stars: 4, quote: "Beautiful planning and a calm process. We needed one extra revision on the facade, after which everything moved smoothly." },
+        { id: "seed-ar-3", category: "architecture", name: "Harshvardhan Desai", place: "Bungalow · Koregaon Park", stars: 5, quote: "Light, ventilation, and structure were thought through from day one. The working drawings were precise and contractors had no guesswork." },
+        { id: "seed-ar-4", category: "architecture", name: "Pooja Nair", place: "Commercial elevation · Magarpatta", stars: 4, quote: "A refined elevation and efficient floor plate. Municipal drawings took a week longer, but the built result matches the presentation." },
+        { id: "seed-in-1", category: "interior", name: "Ananya Joshi", place: "3 BHK interiors · Balewadi", stars: 5, quote: "Materials, lighting, and storage were thought through. The handover looked exactly like the 3D we signed off." },
+        { id: "seed-in-2", category: "interior", name: "Vikram Shah", place: "Remodel · Aundh", stars: 4, quote: "Warm, practical interiors and a patient designer. One vendor delay pushed the last room by a week, but the finish is excellent." },
+        { id: "seed-in-3", category: "interior", name: "Rhea Kapoor", place: "Villa interiors · Kalyani Nagar", stars: 5, quote: "Every room feels considered — joinery, fabrics, and lighting sit together without looking overdone. Site supervision was consistent." },
+        { id: "seed-in-4", category: "interior", name: "Manish Gokhale", place: "2 BHK styling · Wakad", stars: 4, quote: "Smart use of a compact plan and honest on budget. Two furniture pieces arrived late, yet the final home is comfortable and well finished." }
+      ];
+      var reviewFilter = "all";
+      var reviewGrid = document.getElementById("reviewGrid");
+
+      function initialsOf(name) {
+        return (name || "FP").split(" ").map(function (p) { return p.charAt(0); }).join("").slice(0, 2).toUpperCase();
+      }
+
+      function starHtml(n) {
+        var out = "";
+        var i;
+        for (i = 1; i <= 5; i++) {
+          out += '<span class="' + (i <= n ? "star-on" : "star-off") + '">★</span>';
+        }
+        return out;
+      }
+
+      function escapeHtml(str) {
+        return String(str || "").replace(/[&<>"']/g, function (ch) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+        });
+      }
+
+      function reviewsForFilter(filter) {
+        if (filter !== "all") {
+          return SEED_REVIEWS.filter(function (item) {
+            return item.category === filter;
+          });
+        }
+        var cats = ["finance", "real-estate", "architecture", "interior"];
+        var picked = [];
+        cats.forEach(function (cat) {
+          var ofCat = SEED_REVIEWS.filter(function (item) { return item.category === cat; });
+          picked = picked.concat(ofCat.slice(0, 2));
+        });
+        return picked;
+      }
+
+      function renderReviews() {
+        if (!reviewGrid) return;
+        var list = reviewsForFilter(reviewFilter);
+        if (!list.length) {
+          reviewGrid.innerHTML = '<p class="review-empty">No reviews in this category yet.</p>';
+          return;
+        }
+        reviewGrid.innerHTML = list.map(function (item) {
+          var label = CAT_LABEL[item.category] || item.category;
+          return (
+            '<figure class="testimonial" data-cat="' + item.category + '">' +
+              '<span class="review-cat">' + label + "</span>" +
+              '<div class="stars" aria-label="Rated ' + item.stars + ' out of 5">' + starHtml(item.stars) + "</div>" +
+              "<blockquote>" + escapeHtml(item.quote) + "</blockquote>" +
+              "<figcaption>" +
+                '<span class="avatar" aria-hidden="true">' + escapeHtml(initialsOf(item.name)) + "</span>" +
+                '<span class="who"><strong>' + escapeHtml(item.name) + "</strong><span>" + escapeHtml(item.place || label) + "</span></span>" +
+              "</figcaption>" +
+            "</figure>"
+          );
+        }).join("");
+      }
+
+      renderReviews();
+
+      document.querySelectorAll("#reviewToolbar .review-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          reviewFilter = tab.getAttribute("data-filter") || "all";
+          document.querySelectorAll("#reviewToolbar .review-tab").forEach(function (t) {
+            t.classList.toggle("is-on", t === tab);
+          });
+          renderReviews();
+        });
+      });
+
+      var revealables = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var revealer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-in");
+            revealer.unobserve(entry.target);
+          });
+        }, { rootMargin: "0px 0px -12% 0px" });
+
+        /* Stagger within each group, so the three testimonial cards cascade
+           instead of inheriting a delay from their position in the document. */
+        revealables.forEach(function (el) {
+          var group = Array.prototype.filter.call(el.parentNode.children, function (sibling) {
+            return sibling.classList.contains("reveal");
+          });
+          el.style.transitionDelay = group.indexOf(el) * 110 + "ms";
+          revealer.observe(el);
+        });
+      } else {
+        revealables.forEach(function (el) { el.classList.add("is-in"); });
+      }
+
+      /* ── Rolling numbers on home page ── */
+      function animateRollNumber(el, target, prefix, suffix, duration) {
+        var start = performance.now();
+        function frame(now) {
+          var t = Math.min(1, (now - start) / duration);
+          var eased = 1 - Math.pow(1 - t, 3);
+          var current = Math.round(target * eased);
+          var formatted = current >= 1000 ? current.toLocaleString('en-IN') : current;
+          el.textContent = prefix + formatted + suffix;
+          if (t < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            var finalFormatted = target >= 1000 ? target.toLocaleString('en-IN') : target;
+            el.textContent = prefix + finalFormatted + suffix;
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      function initRollNumbers(container) {
+        if (!container || container.getAttribute('data-rolled') === 'true') return;
+        container.setAttribute('data-rolled', 'true');
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var elements = container.querySelectorAll('.roll-num');
+        elements.forEach(function (el, i) {
+          var target = parseInt(el.getAttribute('data-target'), 10) || 0;
+          var prefix = el.getAttribute('data-prefix') || '';
+          var suffix = el.getAttribute('data-suffix') || '';
+          if (reduceMotion) {
+            var finalFormatted = target >= 1000 ? target.toLocaleString('en-IN') : target;
+            el.textContent = prefix + finalFormatted + suffix;
+            return;
+          }
+          el.textContent = prefix + '0' + suffix;
+          setTimeout(function () {
+            animateRollNumber(el, target, prefix, suffix, 1600);
+          }, i * 90);
+        });
+      }
+
+      var heroStats = document.querySelector('.landing .stats');
+      if (heroStats) {
+        setTimeout(function () {
+          initRollNumbers(heroStats);
+        }, 350);
+      }
+
+      function updateAchievements() {
+        var track = document.getElementById('achTrack');
+        var fill = document.getElementById('achLineFill');
+        if (!track || !fill) return;
+
+        var items = track.querySelectorAll('.ach-item');
+        var trackRect = track.getBoundingClientRect();
+        var mid = window.innerHeight * 0.52;
+        var raw = (mid - trackRect.top) / Math.max(1, trackRect.height);
+        var progress = Math.max(0, Math.min(1, raw));
+        fill.style.height = (progress * 100) + '%';
+
+        var closest = null;
+        var closestDist = Infinity;
+        items.forEach(function (item) {
+          var pin = item.querySelector('.ach-pin');
+          if (!pin) return;
+          var pinMid = pin.getBoundingClientRect().top + pin.offsetHeight / 2;
+          var dist = Math.abs(pinMid - mid);
+          item.classList.toggle('is-passed', pinMid <= mid + 8);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closest = item;
+          }
+        });
+
+        items.forEach(function (item) {
+          item.classList.toggle('is-active', item === closest && closestDist < window.innerHeight * 0.42);
+        });
+      }
+
+      updateAchievements();
+      window.addEventListener('scroll', updateAchievements, { passive: true });
+      window.addEventListener('resize', updateAchievements);
+
+      var aboutPlate = document.querySelector('.about-plate');
+      if (aboutPlate && 'IntersectionObserver' in window) {
+        var plateObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              initRollNumbers(aboutPlate);
+              plateObserver.disconnect();
+            }
+          });
+        }, { threshold: 0.25 });
+        plateObserver.observe(aboutPlate);
+      } else if (aboutPlate) {
+        initRollNumbers(aboutPlate);
+      }
+
+      var aboutVisual = document.querySelector('.about-visual');
+      var aboutReduceMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function updateAboutParallax() {
+        if (!aboutVisual || aboutReduceMotion) return;
+        var rect = aboutVisual.getBoundingClientRect();
+        if (rect.bottom < -100 || rect.top > window.innerHeight + 100) return;
+        var centerOffset = (window.innerHeight / 2 - (rect.top + rect.height / 2)) / window.innerHeight;
+        var progress = Math.max(-1, Math.min(1, centerOffset));
+        aboutVisual.style.setProperty('--about-back-offset', (progress * -12) + 'px');
+        aboutVisual.style.setProperty('--about-image-offset', (progress * -5) + 'px');
+        aboutVisual.style.setProperty('--about-plate-offset', (progress * 8) + 'px');
+      }
+      function onAboutParallaxScroll() {
+        updateAboutParallax();
+      }
+
+      loadFrame(0, function () {
+        drawCover(frames[0]);
+        currentFrame = 0;
+        updateTextBoxes(scrollProgress());
+        updateAboutParallax();
+        loadRemainingInChunks();
+      }, "high");
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("scroll", onAboutParallaxScroll, { passive: true });
+      window.addEventListener("resize", updateAboutParallax, { passive: true });
+      updateHeaderVisibility();
+
+    })();
+  </script>
+  <script src="auth-sync.js?v=4.14"></script>
+</body>
+</html>

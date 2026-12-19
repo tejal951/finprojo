@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Load Test</title>
+    <style>
+        body { margin: 20px; font-family: Arial; }
+        .result { margin: 10px 0; padding: 10px; background: #f0f0f0; }
+        .success { background: #c8e6c9; }
+        .error { background: #ffcdd2; }
+    </style>
+</head>
+<body>
+    <h1>Image Loading Test</h1>
+    <div id="results"></div>
+
+    <script>
+        const resultsDiv = document.getElementById('results');
+
+        // Test loading a few frames
+        const framesToTest = [1, 13, 26];
+
+        framesToTest.forEach(frameNum => {
+            const img = new Image();
+            const fileName = `HS-${String(frameNum).padStart(3, '0')}.png`;
+            
+            img.onload = () => {
+                const div = document.createElement('div');
+                div.className = 'result success';
+                div.textContent = `✓ ${fileName} loaded successfully (${img.width}x${img.height})`;
+                resultsDiv.appendChild(div);
+            };
+            
+            img.onerror = () => {
+                const div = document.createElement('div');
+                div.className = 'result error';
+                div.textContent = `✗ Failed to load ${fileName}`;
+                resultsDiv.appendChild(div);
+            };
+            
+            img.src = fileName;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Dashboard &bull; FinProp Management Pvt. Ltd.</title>
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('fp_admin_theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="../images/finprop-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css?v=4.0">
+  <script src="session.js?v=7"></script>
+  <script>
+    (function () {
+      var api = window.FinPropAdminSession;
+      var session = api && api.load && api.load();
+      if (!session) window.location.replace('/admin-portal/');
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Top Header Bar -->
+  <header class="admin-header">
+    <div class="brand-wrapper">
+      <a href="dashboard.html?stay=1" style="display:flex; align-items:center; text-decoration:none;">
+        <img src="../images/finprop-logo-light.png" alt="FinProp Executive Console" class="brand-logo-img logo-on-dark" width="605" height="293">
+        <img src="../images/finprop-logo.png" alt="FinProp Executive Console" class="brand-logo-img logo-on-light" width="605" height="293">
+      </a>
+      <div class="brand-badge" title="Real-time Server Active">
+        <span>Executive Console</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="theme-switch" role="group" aria-label="Admin background theme">
+        <button type="button" class="theme-switch-btn" id="themeDarkBtn" data-theme-choice="dark" title="Dark theme">
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Dark</span>
+        </button>
+        <button type="button" class="theme-switch-btn" id="themeLightBtn" data-theme-choice="light" title="Light theme">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <span>Light</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn-secondary" id="refreshDataBtn" title="Fetch latest submissions & live items">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+        <span>Sync Live Data</span>
+      </button>
+
+      <a href="../index.html?preview=1" target="_blank" rel="noopener" class="btn-secondary" title="Preview live website in a new tab">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <span>View Live Website</span>
+      </a>
+
+      <div class="admin-user-pill">
+        <div class="admin-avatar" id="adminAvatarInitial">A</div>
+        <div class="admin-meta">
+          <span class="admin-name" id="adminDisplayEmail">Info@hgassociates.in</span>
+          <span class="admin-role">Master Administrator</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-secondary" id="adminLogoutBtn" title="Log out from admin session" style="padding:0.5rem 0.75rem;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Dashboard Layout -->
+  <div class="admin-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <div>
+        <div class="nav-section-title">Main Navigation</div>
+        <ul class="sidebar-nav-list">
+          <li class="sidebar-nav-item active">
+            <button type="button" data-tab="overview">
+              <span class="nav-btn-left">
+                <svg viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                <span>Dashboard Overview</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="nav-section-title">Website Content &amp; Gallery</div>
+        <ul class="sidebar-nav-list">
+          <li class="sidebar-nav-item">
+            <button type="button" data-tab="finance">
+              <span class="nav-btn-left">
+                <svg viewBox="0 0 24 24"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <span>Finance Control</span>
+              </span>
+              <span class="nav-count-badge" id="badge-count-finance">0</span>
+            </button>
+          </li>
+          <li class="sidebar-nav-item">
+            <button type="button" data-tab="real-estate">
+              <span class="nav-btn-left">
+                <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span>Real Estate Control</span>
+              </span>
+              <span class="nav-count-badge" id="badge-count-real-estate">0</span>
+            </button>
+          </li>
+          <li class="sidebar-nav-item">
+            <button type="button" data-tab="architecture">
+              <span class="nav-btn-left">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                <span>Architecture Control</span>
+              </span>
+              <span class="nav-count-badge" id="badge-count-architecture">0</span>
+            </button>
+          </li>
+          <li class="sidebar-nav-item">
+            <button type="button" data-tab="interior-design">
+              <span class="nav-btn-left">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+                <span>Interior Design Control</span>
+              </span>
+              <span class="nav-count-badge" id="badge-count-interior">0</span>
+            </button>
+          </li>
+          <li class="sidebar-nav-item">
+            <button type="button" data-tab="home">
+              <span class="nav-btn-left">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>Main Page Control</span>
+              </span>
+              <span class="nav-count-badge" id="badge-count-home">0</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="nav-section-title">Inquiries &amp; Schedules</div>
+        <ul class="sidebar-nav-list">
+          <li class="sidebar-nav-item">
+            <button type="button" data-tab="clients">
+              <span class="nav-btn-left">
+                <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Client Directory</span>
+              </span>
+              <span class="nav-count-badge" id="badge-count-clients">0</span>
+            </button>
+          </li>
+          <li class="sidebar-nav-item">
+            <button type="button" data-tab="all">
+              <span class="nav-btn-left">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                <span>All Customer Enquiries</span>
+              </span>
+              <span class="nav-count-badge" id="badge-count-all">0</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="nav-section-title">Administration &amp; Insights</div>
+        <ul class="sidebar-nav-list">
+          <li class="sidebar-nav-item">
+            <button type="button" data-tab="employees">
+              <span class="nav-btn-left">
+                <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M17 11h6"/></svg>
+                <span>Employee &amp; Admin Management</span>
+              </span>
+            </button>
+          </li>
+          <li class="sidebar-nav-item">
+            <button type="button" data-tab="reports">
+              <span class="nav-btn-left">
+                <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span>Reports &amp; Analytics</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="logout-btn" onclick="document.getElementById('adminLogoutBtn').click()">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sign Out Admin</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Viewport -->
+    <main class="admin-main">
+      <div id="noDepartmentAccessNotice" class="employee-no-access" hidden>
+        <h2>No department access assigned</h2>
+        <p>Your account is active, but no department has been assigned. Contact the Super Admin to request access.</p>
+      </div>
+      
+      <!-- ═══════════════════════════════════════════
+           1. VIEW: OVERVIEW
+           ═══════════════════════════════════════════ -->
+      <section class="view-section active" id="view-overview">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h2>Executive Dashboard Overview</h2>
+            <p>Published website content, client directory, and a single inbox for every form submitted on the site.</p>
+          </div>
+          <div class="view-actions">
+            <button type="button" class="btn-primary" onclick="window.FinPropAdmin.openAddItemModal('finance')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Publish New Item to Website</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Metric Stat Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="metric-total-leads">0</div>
+              <div class="stat-label">Total Client Inquiries</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="metric-finance-leads">0</div>
+              <div class="stat-label">Finance &amp; Loan Leads</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="metric-re-leads">0</div>
+              <div class="stat-label">Property &amp; Site Visits</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="metric-arch-leads">0</div>
+              <div class="stat-label">Architecture Quotes</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="metric-int-leads">0</div>
+              <div class="stat-label">Interior Consultations</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div>
+              <div class="stat-value" id="metric-published-items">0</div>
+              <div class="stat-label">Live Published Items</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ledger-redirect-card" id="overviewLedgerCard">
+          <div>
+            <h3>Master Inquiries &amp; Schedules Ledger</h3>
+            <p>Get in touch, quotation requests, scheduled visits, and consultation bookings are received only in this ledger — not on public pages and not in Page Control.</p>
+            <p class="ledger-redirect-count"><strong id="overviewLedgerCount">0</strong> form records in the admin inbox</p>
+          </div>
+          <button type="button" class="btn-primary" onclick="window.FinPropAdmin.openMasterLedger()">
+            <span>Open Master Ledger</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════
+           2. VIEW: FINANCE CONTROL
+           ═══════════════════════════════════════════ -->
+      <section class="view-section" id="view-finance">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h2>Finance Page Control</h2>
+            <p>Publish live loan schemes and updates to the finance page. Client forms are received only in Master Inquiries &amp; Schedules Ledger.</p>
+          </div>
+          <div class="view-actions">
+            <a href="../finance-page.html" target="_blank" class="btn-secondary">View Finance Page</a>
+            <button type="button" class="btn-primary header-add-item" onclick="window.FinPropAdmin.openAddItemModal('finance')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Add Finance Scheme</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub Tabs -->
+        <div class="sub-tabs-bar" id="subtabs-finance">
+          <div class="sub-tabs">
+            <button type="button" class="sub-tab-btn active" data-page="finance" data-view="submissions">
+              <span>Submitted Inquiries &amp; Loan Leads</span>
+              <span class="sub-tab-count" id="sub-count-finance-subs">0</span>
+            </button>
+            <button type="button" class="sub-tab-btn" data-page="finance" data-view="items">
+              <span>Published Content &amp; Schemes on Finance Page</span>
+              <span class="sub-tab-count" id="sub-count-finance-items">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Submissions Panel -->
+        <div id="finance-submissions-panel" class="control-panel">
+          <div class="table-card">
+            <div class="section-toolbar">
+              <div class="toolbar-left">
+                <div class="search-wrap">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" class="search-input section-search" data-page="finance" placeholder="Search finance form submissions...">
+                </div>
+              </div>
+              <div class="toolbar-right">
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteSelected('finance')">Delete Selected</button>
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteAllInSection('finance')">Delete All Finance Forms</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" class="row-check select-all" data-page="finance" aria-label="Select all finance forms"></th>
+                    <th>Client</th>
+                    <th>Loan Service</th>
+                    <th>Preferred Slot</th>
+                    <th>Date Received</th>
+                    <th>Status</th>
+                    <th>Edit / Delete</th>
+                  </tr>
+                </thead>
+                <tbody id="financeSubmissionsTableBody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="finance-items-panel" class="control-panel published-manage-block">
+          <div class="table-card">
+            <div class="section-toolbar">
+              <div class="toolbar-left">
+                <strong class="published-block-title">Finance Schemes on Live Website</strong>
+              </div>
+              <div class="toolbar-right">
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteSelectedItems('finance')">Delete Selected</button>
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteAllItemsInSection('finance')">Delete All Schemes</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" class="row-check select-all-items" data-page="finance" aria-label="Select all finance schemes"></th>
+                    <th>Scheme / Update</th>
+                    <th>Type</th>
+                    <th>Live Status</th>
+                    <th>Published</th>
+                    <th>Edit / Delete</th>
+                  </tr>
+                </thead>
+                <tbody id="financeItemsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="items-grid" id="financeItemsGrid" style="margin-top:1.25rem;"></div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════
+           3. VIEW: REAL ESTATE CONTROL
+           ═══════════════════════════════════════════ -->
+      <section class="view-section" id="view-real-estate">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h2>Real Estate Page Control</h2>
+            <p>Publish live luxury listings to the real estate page. Property inquiries and site-visit schedules are received only in Master Inquiries &amp; Schedules Ledger.</p>
+          </div>
+          <div class="view-actions">
+            <a href="../real-estate.html" target="_blank" class="btn-secondary">View Real Estate Page</a>
+            <button type="button" class="btn-primary header-add-item" onclick="window.FinPropAdmin.openAddItemModal('real-estate')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>+ Add Live Availability</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sub-tabs-bar" id="subtabs-realEstate">
+          <div class="sub-tabs">
+            <button type="button" class="sub-tab-btn active" data-page="realEstate" data-view="submissions">
+              <span>Property Leads &amp; Site Visit Bookings</span>
+              <span class="sub-tab-count" id="sub-count-re-subs">0</span>
+            </button>
+            <button type="button" class="sub-tab-btn" data-page="realEstate" data-view="items">
+              <span>Published Live Availability</span>
+              <span class="sub-tab-count" id="sub-count-re-items">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="realEstate-submissions-panel" class="control-panel">
+          <div class="table-card">
+            <div class="section-toolbar">
+              <div class="toolbar-left">
+                <div class="search-wrap">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" class="search-input section-search" data-page="real-estate" placeholder="Search real estate form submissions...">
+                </div>
+              </div>
+              <div class="toolbar-right">
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteSelected('real-estate')">Delete Selected</button>
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteAllInSection('real-estate')">Delete All Property Forms</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" class="row-check select-all" data-page="real-estate" aria-label="Select all real estate forms"></th>
+                    <th>Client</th>
+                    <th>Property / Requirement</th>
+                    <th>Tour Slot</th>
+                    <th>Date Received</th>
+                    <th>Status</th>
+                    <th>Edit / Delete</th>
+                  </tr>
+                </thead>
+                <tbody id="real-estateSubmissionsTableBody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="realEstate-items-panel" class="control-panel published-manage-block">
+          <div class="table-card">
+            <div class="section-toolbar">
+              <div class="toolbar-left">
+                <strong class="published-block-title">Live Availability on Website</strong>
+              </div>
+              <div class="toolbar-right">
+                <button type="button" class="btn-primary" onclick="window.FinPropAdmin.openAddItemModal('real-estate')">+ Add Live Availability</button>
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteSelectedItems('real-estate')">Delete Selected</button>
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteAllItemsInSection('real-estate')">Delete All Live Availability</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" class="row-check select-all-items" data-page="real-estate" aria-label="Select all live availability"></th>
+                    <th>Live Availability</th>
+                    <th>Type</th>
+                    <th>Available Flats</th>
+                    <th>Live Status</th>
+                    <th>Published</th>
+                    <th>Edit / Delete</th>
+                  </tr>
+                </thead>
+                <tbody id="real-estateItemsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="items-grid" id="real-estateItemsGrid" style="margin-top:1.25rem;"></div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════
+           4. VIEW: ARCHITECTURE CONTROL
+           ═══════════════════════════════════════════ -->
+      <section class="view-section" id="view-architecture">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h2>Architecture Page Control</h2>
+            <p>Publish featured projects and blueprints. Contact and quotation forms are received only in Master Inquiries &amp; Schedules Ledger.</p>
+          </div>
+          <div class="view-actions">
+            <a href="../architecture.html" target="_blank" class="btn-secondary">View Architecture Page</a>
+            <button type="button" class="btn-primary header-add-item" onclick="window.FinPropArchitectureAdmin.openAdd('project-showcase')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Add Architecture Project Showcase</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sub-tabs-bar" id="subtabs-architecture">
+          <div class="sub-tabs">
+            <button type="button" class="sub-tab-btn active" data-page="architecture" data-view="submissions">
+              <span>Architectural Quotes &amp; Plans Inquiries</span>
+              <span class="sub-tab-count" id="sub-count-arch-subs">0</span>
+            </button>
+            <button type="button" class="sub-tab-btn" data-page="architecture" data-view="items">
+              <span>Architecture Content Management</span>
+              <span class="sub-tab-count" id="sub-count-arch-items">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="architecture-submissions-panel" class="control-panel">
+          <div class="table-card">
+            <div class="section-toolbar">
+              <div class="toolbar-left">
+                <div class="search-wrap">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" class="search-input section-search" data-page="architecture" placeholder="Search architecture form submissions...">
+                </div>
+              </div>
+              <div class="toolbar-right">
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteSelected('architecture')">Delete Selected</button>
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteAllInSection('architecture')">Delete All Architecture Forms</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" class="row-check select-all" data-page="architecture" aria-label="Select all architecture forms"></th>
+                    <th>Client</th>
+                    <th>Architecture Scope</th>
+                    <th>Preferred Slot</th>
+                    <th>Date Received</th>
+                    <th>Status</th>
+                    <th>Edit / Delete</th>
+                  </tr>
+                </thead>
+                <tbody id="architectureSubmissionsTableBody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="architecture-items-panel" class="control-panel published-manage-block">
+          <div class="arch-cms-grid" id="architectureDashboardCards"></div>
+          <div class="table-card arch-cms-manager" id="architectureSectionManager" hidden>
+            <div class="section-toolbar">
+              <div class="toolbar-left">
+                <strong class="published-block-title" id="architectureSectionTitle">Architecture Content</strong>
+                <span class="arch-cms-counts" id="architectureSectionCounts"></span>
+              </div>
+              <div class="toolbar-right">
+                <input type="search" class="search-input arch-cms-search" id="architectureEntrySearch" placeholder="Search entries">
+                <button type="button" class="btn-secondary" id="architectureBackBtn">All sections</button>
+                <button type="button" class="btn-primary" id="architectureAddEntryBtn">Add New</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Title</th><th>Status</th><th>Active</th><th>Order</th><th>Updated</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="architectureEntriesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════
+           5. VIEW: INTERIOR DESIGN CONTROL
+           ═══════════════════════════════════════════ -->
+      <section class="view-section" id="view-interior-design">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h2>Interior Design Page Control</h2>
+            <p>Publish custom design packages. Interior consultations are received only in Master Inquiries &amp; Schedules Ledger.</p>
+          </div>
+          <div class="view-actions">
+            <a href="../interior-design.html" target="_blank" class="btn-secondary">View Interior Page</a>
+            <button type="button" class="btn-primary header-add-item" onclick="window.FinPropAdmin.openAddItemModal('interior-design')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>+ Add Interior Concept Package</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-overlay" id="architectureContentModal" role="dialog" aria-modal="true" aria-labelledby="architectureContentTitle">
+          <div class="modal-box arch-content-modal">
+            <div class="modal-header">
+              <h3 class="modal-title" id="architectureContentTitle">Architecture Content</h3>
+              <button type="button" class="modal-close-btn" data-architecture-close aria-label="Close">&times;</button>
+            </div>
+            <form id="architectureContentForm">
+              <input type="hidden" id="architectureContentId">
+              <input type="hidden" id="architectureContentSection">
+              <div class="modal-body">
+                <div class="form-group">
+                  <label class="form-label" for="architecturePublicationStatus">Publication status</label>
+                  <select class="form-control" id="architecturePublicationStatus">
+                    <option value="draft">Draft</option>
+                    <option value="published">Published</option>
+                    <option value="archived">Archived</option>
+                  </select>
+                </div>
+                <div id="architectureContentFields" class="arch-content-fields"></div>
+                <p class="form-help" id="architectureDocumentApprovalHint" hidden>Documents are public only when marked Public, approved, published, and downloadable. Private files are available only to Architecture staff.</p>
+              </div>
+              <div class="modal-footer arch-content-footer">
+                <button type="button" class="btn-secondary" data-architecture-close>Cancel</button>
+                <div class="arch-content-save-actions">
+                  <button type="button" class="btn-secondary" id="architectureSaveDraftBtn">Save Draft</button>
+                  <button type="submit" class="btn-primary" id="architecturePublishBtn">Save &amp; Publish</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="modal-overlay" id="architecturePreviewModal" role="dialog" aria-modal="true" aria-labelledby="architecturePreviewTitle">
+          <div class="modal-box">
+            <div class="modal-header">
+              <h3 class="modal-title" id="architecturePreviewTitle">Preview Architecture Entry</h3>
+              <button type="button" class="modal-close-btn" data-architecture-preview-close aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body" id="architecturePreviewBody"></div>
+            <div class="modal-footer">
+              <button type="button" class="btn-secondary" data-architecture-preview-close>Close Preview</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-tabs-bar" id="subtabs-interior">
+          <div class="sub-tabs">
+            <button type="button" class="sub-tab-btn active" data-page="interior" data-view="submissions">
+              <span>Interior Design Consultations</span>
+              <span class="sub-tab-count" id="sub-count-int-subs">0</span>
+            </button>
+            <button type="button" class="sub-tab-btn" data-page="interior" data-view="items">
+              <span>Published Collections on Interior Page</span>
+              <span class="sub-tab-count" id="sub-count-int-items">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="interior-submissions-panel" class="control-panel">
+          <div class="table-card">
+            <div class="section-toolbar">
+              <div class="toolbar-left">
+                <div class="search-wrap">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" class="search-input section-search" data-page="interior-design" placeholder="Search interior form submissions...">
+                </div>
+              </div>
+              <div class="toolbar-right">
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteSelected('interior-design')">Delete Selected</button>
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteAllInSection('interior-design')">Delete All Interior Forms</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" class="row-check select-all" data-page="interior-design" aria-label="Select all interior forms"></th>
+                    <th>Client</th>
+                    <th>Design Service</th>
+                    <th>Consultation Slot</th>
+                    <th>Date Received</th>
+                    <th>Status</th>
+                    <th>Edit / Delete</th>
+                  </tr>
+                </thead>
+                <tbody id="interior-designSubmissionsTableBody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="interior-items-panel" class="control-panel published-manage-block">
+          <div class="table-card">
+            <div class="section-toolbar">
+              <div class="toolbar-left">
+                <strong class="published-block-title">Interior Concepts &amp; Updates on Live Website</strong>
+              </div>
+              <div class="toolbar-right">
+                <button type="button" class="btn-primary" onclick="window.FinPropAdmin.openAddItemModal('interior-design')">+ Add Concept / Update</button>
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteSelectedItems('interior-design')">Delete Selected</button>
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteAllItemsInSection('interior-design')">Delete All Concepts</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" class="row-check select-all-items" data-page="interior-design" aria-label="Select all concepts"></th>
+                    <th>Concept / Update</th>
+                    <th>Type</th>
+                    <th>Live Status</th>
+                    <th>Published</th>
+                    <th>Edit / Delete</th>
+                  </tr>
+                </thead>
+                <tbody id="interior-designItemsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="items-grid" id="interior-designItemsGrid" style="margin-top:1.25rem;"></div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════
+           6. VIEW: MAIN PAGE CONTROL
+           ═══════════════════════════════════════════ -->
+      <section class="view-section" id="view-home">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h2>Main Page Control</h2>
+            <p>Publish executive portfolio highlights. Homepage consultation forms are received only in Master Inquiries &amp; Schedules Ledger.</p>
+          </div>
+          <div class="view-actions">
+            <a href="../index.html?preview=1" target="_blank" class="btn-secondary">View Live Main Page</a>
+            <button type="button" class="btn-primary header-add-item" onclick="window.FinPropAdmin.openAddItemModal('home')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>+ Add Main Page Highlight</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sub-tabs-bar" id="subtabs-home">
+          <div class="sub-tabs">
+            <button type="button" class="sub-tab-btn active" data-page="home" data-view="submissions">
+              <span>Main Page Client Bookings</span>
+              <span class="sub-tab-count" id="sub-count-home-subs">0</span>
+            </button>
+            <button type="button" class="sub-tab-btn" data-page="home" data-view="items">
+              <span>Published Highlights on Main Page</span>
+              <span class="sub-tab-count" id="sub-count-home-items">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="home-submissions-panel" class="control-panel">
+          <div class="table-card">
+            <div class="section-toolbar">
+              <div class="toolbar-left">
+                <div class="search-wrap">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" class="search-input section-search" data-page="home" placeholder="Search main page form submissions...">
+                </div>
+              </div>
+              <div class="toolbar-right">
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteSelected('home')">Delete Selected</button>
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteAllInSection('home')">Delete All Main Page Forms</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" class="row-check select-all" data-page="home" aria-label="Select all main page forms"></th>
+                    <th>Client</th>
+                    <th>Consultation Service</th>
+                    <th>Preferred Slot</th>
+                    <th>Date Received</th>
+                    <th>Status</th>
+                    <th>Edit / Delete</th>
+                  </tr>
+                </thead>
+                <tbody id="homeSubmissionsTableBody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-items-panel" class="control-panel published-manage-block">
+          <div class="table-card">
+            <div class="section-toolbar">
+              <div class="toolbar-left">
+                <strong class="published-block-title">Main Page Highlights &amp; Updates on Live Website</strong>
+              </div>
+              <div class="toolbar-right">
+                <button type="button" class="btn-primary" onclick="window.FinPropAdmin.openAddItemModal('home')">+ Add Highlight / Update</button>
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteSelectedItems('home')">Delete Selected</button>
+                <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteAllItemsInSection('home')">Delete All Highlights</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" class="row-check select-all-items" data-page="home" aria-label="Select all highlights"></th>
+                    <th>Highlight / Update</th>
+                    <th>Type</th>
+                    <th>Live Status</th>
+                    <th>Published</th>
+                    <th>Edit / Delete</th>
+                  </tr>
+                </thead>
+                <tbody id="homeItemsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="items-grid" id="homeItemsGrid" style="margin-top:1.25rem;"></div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════
+           6b. VIEW: CLIENT DIRECTORY
+           ═══════════════════════════════════════════ -->
+      <section class="view-section" id="view-clients">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h2>Client Directory</h2>
+            <p>Every client has a unique ID. Click <strong>Submitted Forms</strong> to view every Get in Touch, quotation, and scheduled visit from that client.</p>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="search-input" id="clientSearchInput" placeholder="Search by Client ID, name, email, or phone...">
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Client ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Submitted Forms</th>
+                  <th>Last Activity</th>
+                  <th>Contact</th>
+                </tr>
+              </thead>
+              <tbody id="clientsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-card client-forms-desk" id="clientFormsDesk" hidden>
+          <div class="table-toolbar">
+            <div>
+              <div class="published-block-title" id="clientFormsDeskTitle">Submitted forms</div>
+              <p style="margin:0.3rem 0 0; color:var(--text-muted); font-size:0.82rem;" id="clientFormsDeskMeta">Select a client to view all of their forms.</p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Form Type</th>
+                  <th>Service / Page</th>
+                  <th>Scheduled Date / Time</th>
+                  <th>Status</th>
+                  <th>Received</th>
+                  <th>Message</th>
+                  <th>Form ID</th>
+                  <th>View</th>
+                </tr>
+              </thead>
+              <tbody id="clientFormsDeskBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════
+           7. VIEW: MASTER INQUIRIES & SCHEDULES LEDGER
+           ═══════════════════════════════════════════ -->
+      <section class="view-section" id="view-all">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h2>Master Inquiries &amp; Schedules Ledger</h2>
+            <p>The only admin inbox for Get in Touch, quotations, scheduled date &amp; time, and every other website form.</p>
+          </div>
+          <div class="view-actions">
+            <button type="button" class="btn-secondary" id="exportCsvBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export All to CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="search-input" id="allSearchInput" placeholder="Search by Client ID, name, email, phone, form type, or service...">
+            </div>
+
+            <div style="display:flex; gap:0.65rem; align-items:center; flex-wrap:wrap;">
+              <label for="allFormTypeFilter" style="font-size:0.76rem; color:var(--text-muted); font-weight:600; text-transform:uppercase;">Form:</label>
+              <select id="allFormTypeFilter" class="form-control" style="padding:0.45rem 0.8rem; width:auto;">
+                <option value="all">All Forms</option>
+                <option value="Contact">Get in Touch / Contact</option>
+                <option value="Quote">Quotations</option>
+                <option value="Schedule">Scheduled Date &amp; Time</option>
+                <option value="Inquiry">Other Inquiries</option>
+              </select>
+
+              <label for="allPageFilter" style="font-size:0.76rem; color:var(--text-muted); font-weight:600; text-transform:uppercase; margin-left:0.5rem;">Page Section:</label>
+              <select id="allPageFilter" class="form-control" style="padding:0.45rem 0.8rem; width:auto;">
+                <option value="all">All Pages</option>
+                <option value="finance">Finance</option>
+                <option value="real-estate">Real Estate</option>
+                <option value="architecture">Architecture</option>
+                <option value="interior-design">Interior Design</option>
+                <option value="home">Main / Home</option>
+              </select>
+
+              <label for="allStatusFilter" style="font-size:0.76rem; color:var(--text-muted); font-weight:600; text-transform:uppercase; margin-left:0.5rem;">Status:</label>
+              <select id="allStatusFilter" class="form-control" style="padding:0.45rem 0.8rem; width:auto;">
+                <option value="all">All Statuses</option>
+                <option value="New">New</option>
+                <option value="In Review">In Review</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Completed">Completed</option>
+              </select>
+
+              <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteSelected('all')">Delete Selected</button>
+              <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteAllInSection('all')">Delete All Ledger Records</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th><input type="checkbox" class="row-check select-all" data-page="all" aria-label="Select all ledger records"></th>
+                  <th>Origin Page</th>
+                  <th>Form Type</th>
+                  <th>Client</th>
+                  <th>Service Requested</th>
+                  <th>Scheduled Date / Time</th>
+                  <th>Received</th>
+                  <th>Status</th>
+                  <th>Edit / Delete</th>
+                </tr>
+              </thead>
+              <tbody id="allSubmissionsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view-section" id="view-employees">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h2>Employee &amp; Admin Management</h2>
+            <p>Create department accounts and change roles or access. Only the Super Admin can manage staff accounts.</p>
+          </div>
+        </div>
+        <div class="table-card employee-form-card">
+          <form id="employeeForm" onsubmit="window.FinPropAdmin.saveStaff(event)">
+            <input type="hidden" id="employeeEditId">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="employeeName">Employee name</label>
+                <input class="form-control" id="employeeName" maxlength="150" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="employeeEmail">Email address</label>
+                <input class="form-control" id="employeeEmail" type="email" required>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="employeeDepartmentChoice">Department access</label>
+                <div class="form-row-2">
+                  <select class="form-control" id="employeeDepartmentChoice">
+                    <option value="finance">Finance</option>
+                    <option value="real_estate">Real Estate</option>
+                    <option value="architecture">Architecture</option>
+                    <option value="interior">Interior</option>
+                    <option value="support">Support (all enquiries)</option>
+                  </select>
+                  <button class="btn-secondary" type="button" id="addEmployeeDepartmentBtn">Add Department</button>
+                </div>
+                <div id="employeeSelectedDepartments" class="employee-selected-departments" aria-live="polite"></div>
+                <small class="form-help">Add multiple departments as needed. Remove all selections to give no department access. Support access is exclusive.</small>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="employeePassword">Initial / new password</label>
+                <input class="form-control" id="employeePassword" type="password" minlength="8" autocomplete="new-password">
+                <small class="form-help">Required for a new account. Leave blank when editing unless resetting the password.</small>
+              </div>
+            </div>
+            <div class="employee-form-actions">
+              <button type="button" class="btn-secondary" onclick="window.FinPropAdmin.resetStaffForm()">Clear</button>
+              <button type="submit" class="btn-primary" id="employeeSaveBtn">Create Employee Account</button>
+            </div>
+          </form>
+        </div>
+        <div class="table-card">
+          <div class="table-toolbar">
+            <div class="published-block-title">Staff accounts</div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr><th>Name</th><th>Email</th><th>Department access</th><th>Access</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="staffTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view-section" id="view-reports">
+        <div class="view-header">
+          <div class="view-title-group">
+            <h2>Reports &amp; Analytics</h2>
+            <p>Enquiry volume, status, and completion summaries. Department staff only see their own section.</p>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div><div class="stat-value" id="reportTotal">0</div><div class="stat-label">Total Enquiries</div></div></div>
+          <div class="stat-card"><div><div class="stat-value" id="reportCompleted">0</div><div class="stat-label">Completed</div></div></div>
+          <div class="stat-card"><div><div class="stat-value" id="reportConversion">0%</div><div class="stat-label">Completion Rate</div></div></div>
+          <div class="stat-card"><div><div class="stat-value" id="reportNew">0</div><div class="stat-label">New Enquiries</div></div></div>
+        </div>
+        <div class="table-card">
+          <div class="table-toolbar"><div class="published-block-title">Monthly enquiry summary</div></div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Month</th><th>Enquiries</th><th>Completed</th></tr></thead>
+              <tbody id="monthlyReportsBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-toolbar"><div class="published-block-title">Enquiries by department</div></div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Department</th><th>Enquiries</th></tr></thead>
+              <tbody id="departmentReportsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       MODAL 1: ADD / EDIT DYNAMIC ITEM
+       ═══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="itemModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="itemModalTitle">Publish Dynamic Item to Website</h3>
+        <button type="button" class="modal-close-btn" onclick="window.FinPropAdmin.closeModal('itemModal')">&times;</button>
+      </div>
+      <form id="itemForm" onsubmit="window.FinPropAdmin.handleSaveItem(event)">
+        <input type="hidden" id="itemEditId" value="">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="itemPageSelect">Target Page Section *</label>
+            <select class="form-control" id="itemPageSelect" required onchange="window.FinPropAdmin.onItemPageChange()">
+              <option value="finance">Finance Page (Loan Schemes &amp; Advisory Updates)</option>
+              <option value="real-estate">Real Estate Page (Live Availability)</option>
+              <option value="architecture">Architecture Page (Design Showcases &amp; Packages)</option>
+              <option value="interior-design">Interior Design Page (Concepts &amp; Collections)</option>
+              <option value="home">Main Page (Signature Wealth &amp; Estate Highlights)</option>
+            </select>
+            <p class="form-help" id="itemPageScopeHint" hidden>Finance entries publish as cards in the Finance page's Schemes &amp; Updates section only.</p>
+          </div>
+
+          <div id="genericItemFields">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label" id="itemTypeLabel" for="itemTypeInput">Category / Type Tag</label>
+              <input type="text" class="form-control" id="itemTypeInput" placeholder="e.g. Loan Scheme / Penthouse">
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="itemBadgeLabel" for="itemBadgeInput">Badge Highlight</label>
+              <input type="text" class="form-control" id="itemBadgeInput" placeholder="e.g. Special 2026 Rate">
+            </div>
+          </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" id="itemTitleLabel" for="itemTitleInput">Property / item title *</label>
+            <input type="text" class="form-control" id="itemTitleInput" required placeholder="e.g. 3 BHK Premium Apartment, Baner">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" id="itemSubtitleLabel" for="itemSubtitleInput">Subtitle / Key Tagline</label>
+            <input type="text" class="form-control" id="itemSubtitleInput" placeholder="e.g. Fixed ROI for up to 30 years · Nil processing charge">
+          </div>
+
+          <div id="genericItemExtra">
+          <div class="form-group" id="itemLocationGroup">
+            <label class="form-label" for="itemLocationInput">Map Location / Address</label>
+            <input type="text" class="form-control" id="itemLocationInput" placeholder="e.g. Hinjewadi Phase 1, Pune">
+            <p style="margin:0.4rem 0 0;font-size:0.75rem;color:var(--text-dim);line-height:1.45;">Shown on the Real Estate Live Availability card. Visitors can open this as a live map.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" id="itemDescLabel" for="itemDescInput">Detailed Description</label>
+            <textarea class="form-control" id="itemDescInput" placeholder="Provide full details, client benefits, or property overview..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" id="itemSpecsLabel" for="itemSpecsInput">Key Specifications (Bullet points or pipe-separated)</label>
+            <input type="text" class="form-control" id="itemSpecsInput" placeholder="e.g. Max Loan: ₹15 Cr | LTV: Up to 80% | Pre-payment: Zero Penalty">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="itemImageInput">Image URL or Asset Path</label>
+            <input type="text" class="form-control" id="itemImageInput" placeholder="e.g. images/real estate.jpeg or https://...">
+          </div>
+          </div>
+
+          <div id="reListingBlock" hidden>
+            <div class="ai-assist-card">
+              <div class="ai-assist-head">
+                <strong>AI Recommendation</strong>
+                <span>Describe the property in one line. AI fills the listing for you to review, then save.</span>
+              </div>
+              <textarea class="form-control" id="reAiNotes" rows="3" placeholder="e.g. 3 BHK ready-to-move in Wakad, ₹1.05 Cr, garden view, clubhouse, near Xion Mall"></textarea>
+              <div class="ai-assist-chips">
+                <button type="button" class="ai-chip" data-ai-chip="2 BHK under construction in Hinjewadi Phase 1 around ₹78 Lakh, IT commute, clubhouse">2 BHK Hinjewadi</button>
+                <button type="button" class="ai-chip" data-ai-chip="3 BHK ready to move in Wakad ₹1.05 Cr, east facing, gym pool clubhouse">3 BHK Wakad ready</button>
+                <button type="button" class="ai-chip" data-ai-chip="2 BHK Baner ₹92 Lakh near metro, semi-furnished, rental demand">2 BHK Baner metro</button>
+                <button type="button" class="ai-chip" data-ai-chip="Plot in Balewadi 2400 sq.ft for villa, near High Street">Plot Balewadi</button>
+              </div>
+              <div class="ai-assist-actions">
+                <button type="button" class="btn-primary" id="reAiFillBtn">Fill with AI Recommendation</button>
+                <span class="ai-assist-status" id="reAiStatus"></span>
+              </div>
+            </div>
+
+            <p class="re-section-title">Property description</p>
+            <div class="form-group">
+              <label class="form-label" for="reWhyBuy">Why should someone buy this property? *</label>
+              <textarea class="form-control" id="reWhyBuy" placeholder="Key reasons to buy — location, value, lifestyle, rental demand..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reNearby">Nearby facilities</label>
+              <textarea class="form-control" id="reNearby" placeholder="Schools: 1 km away; hospitals: 2 km away; metro: 1.5 km away"></textarea>
+              <small class="form-help">Shown in Locality Insights for this property. Separate entries with semicolons or new lines.</small>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reFeatures">Special features</label>
+              <textarea class="form-control" id="reFeatures" placeholder="Corner unit, private terrace, clubhouse view..."></textarea>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="reFacing">View / facing</label>
+                <input type="text" class="form-control" id="reFacing" placeholder="e.g. East facing, garden view">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="itemBadgeInputRe">Badge highlight</label>
+                <input type="text" class="form-control" id="itemBadgeInputRe" placeholder="e.g. Ready to Move">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reInvestment">Investment potential</label>
+              <textarea class="form-control" id="reInvestment" placeholder="Appreciation outlook, rental yield, growth corridor..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reInvestmentScore">Investment score (0–100)</label>
+              <input class="form-control" id="reInvestmentScore" type="number" min="0" max="100" step="1" placeholder="Optional; enter an admin-reviewed score">
+              <small class="form-help">Shown for this listing only. Leave blank if it has not been rated.</small>
+            </div>
+
+            <p class="re-section-title">Property type &amp; purpose</p>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="rePropertyType">Property type *</label>
+                <select class="form-control" id="rePropertyType">
+                  <option value="Apartment / Flat">Apartment / Flat</option>
+                  <option value="Villa">Villa</option>
+                  <option value="Independent House">Independent House</option>
+                  <option value="Plot / Land">Plot / Land</option>
+                  <option value="Commercial Property">Commercial Property</option>
+                  <option value="Office">Office</option>
+                  <option value="Shop">Shop</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rePurpose">Property purpose *</label>
+                <select class="form-control" id="rePurpose">
+                  <option value="Buy">Buy</option>
+                  <option value="Sell">Sell</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="re-section-title">Location details</p>
+            <div class="form-group">
+              <label class="form-label" for="reProject">Project / building name</label>
+              <input type="text" class="form-control" id="reProject" placeholder="e.g. The Pavilion">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reAvailableFlats">Available flats *</label>
+              <input class="form-control" id="reAvailableFlats" type="number" min="0" max="2147483647" step="1" required placeholder="e.g. 25">
+              <small class="form-help">One property-level count shown on the Live Availability card and property details. No tower-wise breakdown is displayed.</small>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reAddress">Address</label>
+              <input type="text" class="form-control" id="reAddress" placeholder="Street / plot / building address">
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="reLocality">Area / locality</label>
+                <input type="text" class="form-control" id="reLocality" placeholder="e.g. Hinjewadi Phase 1">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reCity">City</label>
+                <input type="text" class="form-control" id="reCity" placeholder="Pune" value="Pune">
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="reState">State</label>
+                <input type="text" class="form-control" id="reState" placeholder="Maharashtra" value="Maharashtra">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rePincode">Pincode</label>
+                <input type="text" class="form-control" id="rePincode" placeholder="411057">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reMaps">Google Maps location / coordinates</label>
+              <input type="text" class="form-control" id="reMaps" placeholder="Maps URL or 18.5912, 73.7389">
+              <button type="button" class="btn-secondary" id="reLocateBtn" style="margin-top:0.55rem;">Show this area on map</button>
+              <p class="file-hint-lead">Paste a Google Maps link or coordinates, or fill Area / locality and address. The published location drives the public map and updates when this listing is saved.</p>
+              <div class="admin-map-preview" id="reMapPreviewWrap" hidden>
+                <iframe id="reMapPreview" title="Listing location preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <p id="reMapPreviewLabel"></p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reLandmark">Landmark</label>
+              <input type="text" class="form-control" id="reLandmark" placeholder="Near Infotech Park / Xion Mall">
+            </div>
+
+            <p class="re-section-title">Property specification</p>
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="reCarpet">Carpet area</label>
+                <input type="text" class="form-control" id="reCarpet" placeholder="e.g. 980 sq.ft">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reBuiltup">Built-up area</label>
+                <input type="text" class="form-control" id="reBuiltup" placeholder="e.g. 1180 sq.ft">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rePlot">Plot area</label>
+                <input type="text" class="form-control" id="rePlot" placeholder="e.g. 2400 sq.ft">
+              </div>
+            </div>
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="reBhk">Number of BHKs</label>
+                <input type="text" class="form-control" id="reBhk" placeholder="e.g. 3 BHK">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reFloor">Floor number</label>
+                <input type="text" class="form-control" id="reFloor" placeholder="e.g. 12 of 18">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reAge">Property age</label>
+                <input type="text" class="form-control" id="reAge" placeholder="e.g. New / 5 years">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reFurnishing">Furnishing status</label>
+              <select class="form-control" id="reFurnishing">
+                <option value="Unfurnished">Unfurnished</option>
+                <option value="Semi-furnished">Semi-furnished</option>
+                <option value="Fully furnished">Fully furnished</option>
+              </select>
+            </div>
+
+            <p class="re-section-title">Pricing details</p>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="rePrice">Price *</label>
+                <input type="text" class="form-control" id="rePrice" placeholder="e.g. ₹1.05 Cr">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rePriceNote">Price notes</label>
+                <input type="text" class="form-control" id="rePriceNote" placeholder="Negotiable / all-inclusive / excl. stamp">
+              </div>
+            </div>
+
+            <p class="re-section-title">Amenities</p>
+            <div class="amenity-grid" id="reAmenityGrid">
+              <label><input type="checkbox" value="Parking"> Parking</label>
+              <label><input type="checkbox" value="Lift"> Lift</label>
+              <label><input type="checkbox" value="Swimming Pool"> Swimming pool</label>
+              <label><input type="checkbox" value="Gym"> Gym</label>
+              <label><input type="checkbox" value="Security"> Security</label>
+              <label><input type="checkbox" value="Power Backup"> Power backup</label>
+              <label><input type="checkbox" value="Garden"> Garden</label>
+              <label><input type="checkbox" value="Clubhouse"> Clubhouse</label>
+              <label><input type="checkbox" value="Children's Play Area"> Children's play area</label>
+              <label><input type="checkbox" value="CCTV"> CCTV</label>
+              <label><input type="checkbox" value="Water Supply"> Water supply</label>
+            </div>
+
+            <p class="re-section-title">Media upload</p>
+            <p class="file-hint-lead">Type a URL or choose files from your computer. Uploads save to the listing automatically.</p>
+            <div class="form-group">
+              <label class="form-label" for="reCover">Cover image</label>
+              <input type="text" class="form-control" id="reCover" placeholder="Image URL or uploaded path">
+              <input type="file" class="form-file" id="reCoverFile" accept="image/*">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reGallery">Property images</label>
+              <textarea class="form-control" id="reGallery" placeholder="One image URL per line"></textarea>
+              <input type="file" class="form-file" id="reGalleryFile" accept="image/*" multiple>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reVideo">Video</label>
+              <input type="text" class="form-control" id="reVideo" placeholder="YouTube / MP4 URL or uploaded path">
+              <input type="file" class="form-file" id="reVideoFile" accept="video/*">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reVirtual">Virtual tour / virtual video</label>
+              <input type="text" class="form-control" id="reVirtual" placeholder="Matterport, YouTube, or virtual tour URL">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reFloorPlan">Floor plan</label>
+              <input type="text" class="form-control" id="reFloorPlan" placeholder="Floor plan image URL or uploaded path">
+              <input type="file" class="form-file" id="reFloorPlanFile" accept="image/*,.pdf">
+            </div>
+          </div>
+
+          <div class="form-group" style="display:flex; align-items:center; gap:0.65rem; margin-top:0.5rem;">
+            <input type="checkbox" id="itemVisibility" checked style="width:18px; height:18px; accent-color:var(--gold);">
+            <label for="itemVisibility" class="visibility-toggle-label">
+              Make visible immediately on the live main page
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer" style="justify-content:space-between;">
+          <button type="button" class="btn-danger" id="itemDeleteBtn" onclick="window.FinPropAdmin.deleteFromItemModal()" style="display:none;">Delete This Upload</button>
+          <div style="display:flex; gap:0.75rem;">
+            <button type="button" class="btn-secondary" onclick="window.FinPropAdmin.closeModal('itemModal')">Cancel</button>
+            <button type="submit" class="btn-primary">
+              <span>Save &amp; Publish to Website</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="buildingInventoryModal" role="dialog" aria-modal="true">
+    <div class="modal-box inventory-manager-modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="buildingInventoryTitle">Building Inventory</h3>
+        <button type="button" class="modal-close-btn" onclick="window.FinPropAdmin.closeModal('buildingInventoryModal')" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="form-help" id="buildingInventoryProperty"></p>
+        <p class="form-help">Legacy tower-level records are retained for compatibility and history. Customer-facing availability is controlled by the Available flats field on the property listing.</p>
+        <div class="inventory-admin-layout">
+          <section>
+            <h4 class="inventory-admin-heading">Buildings in this project</h4>
+            <div id="buildingInventoryList" class="inventory-admin-list" aria-live="polite"></div>
+            <details class="inventory-history">
+              <summary>Inventory history</summary>
+              <div id="buildingInventoryHistory" class="inventory-history-list"></div>
+            </details>
+          </section>
+          <form id="buildingInventoryForm">
+            <input type="hidden" id="inventoryBuildingId">
+            <h4 class="inventory-admin-heading" id="inventoryFormHeading">Add a building</h4>
+            <div class="form-group">
+              <label class="form-label" for="inventoryBuildingName">Building / tower name</label>
+              <input class="form-control" id="inventoryBuildingName" maxlength="150" required placeholder="e.g. Tower A">
+            </div>
+            <div class="table-responsive">
+              <table class="data-table inventory-count-table">
+                <thead><tr><th>Flat type</th><th>Total</th><th>Available</th><th>Booked</th><th>Under discussion</th></tr></thead>
+                <tbody>
+                  <tr data-flat-type="1 BHK"><th scope="row">1 BHK</th><td><input type="number" min="0" max="2147483647" step="1" value="0" data-inventory-status="total" aria-label="1 BHK total flats"></td><td><output data-inventory-available>0</output></td><td><input type="number" min="0" max="2147483647" step="1" value="0" data-inventory-status="booked" aria-label="1 BHK booked"></td><td><input type="number" min="0" max="2147483647" step="1" value="0" data-inventory-status="underDiscussion" aria-label="1 BHK under discussion"></td></tr>
+                  <tr data-flat-type="2 BHK"><th scope="row">2 BHK</th><td><input type="number" min="0" max="2147483647" step="1" value="0" data-inventory-status="total" aria-label="2 BHK total flats"></td><td><output data-inventory-available>0</output></td><td><input type="number" min="0" max="2147483647" step="1" value="0" data-inventory-status="booked" aria-label="2 BHK booked"></td><td><input type="number" min="0" max="2147483647" step="1" value="0" data-inventory-status="underDiscussion" aria-label="2 BHK under discussion"></td></tr>
+                  <tr data-flat-type="3 BHK"><th scope="row">3 BHK</th><td><input type="number" min="0" max="2147483647" step="1" value="0" data-inventory-status="total" aria-label="3 BHK total flats"></td><td><output data-inventory-available>0</output></td><td><input type="number" min="0" max="2147483647" step="1" value="0" data-inventory-status="booked" aria-label="3 BHK booked"></td><td><input type="number" min="0" max="2147483647" step="1" value="0" data-inventory-status="underDiscussion" aria-label="3 BHK under discussion"></td></tr>
+                  <tr data-flat-type="4 BHK"><th scope="row">4 BHK</th><td><input type="number" min="0" max="2147483647" step="1" value="0" data-inventory-status="total" aria-label="4 BHK total flats"></td><td><output data-inventory-available>0</output></td><td><input type="number" min="0" max="2147483647" step="1" value="0" data-inventory-status="booked" aria-label="4 BHK booked"></td><td><input type="number" min="0" max="2147483647" step="1" value="0" data-inventory-status="underDiscussion" aria-label="4 BHK under discussion"></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="inventory-count-summary" id="inventoryCountSummary" aria-live="polite">Total: 0 · Available: 0 · Booked: 0 · Under discussion: 0</div>
+            <p class="form-help">Enter each flat-type total, booked, and under-discussion counts. Available flats are calculated automatically and cannot fall below zero.</p>
+            <div class="inventory-form-actions">
+              <button type="button" class="btn-secondary" id="inventoryResetBtn">Clear</button>
+              <button type="submit" class="btn-primary">Save building inventory</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="clientProfileModal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:1100px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Client Profile</h3>
+        <button type="button" class="modal-close-btn" onclick="window.FinPropAdmin.closeModal('clientProfileModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="clientProfileContent"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="window.FinPropAdmin.closeModal('clientProfileModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       MODAL 2: SUBMISSION DETAIL REVIEW
+       ═══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="submissionDetailModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Client Inquiry &amp; Schedule Details</h3>
+        <button type="button" class="modal-close-btn" onclick="window.FinPropAdmin.closeModal('submissionDetailModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="submissionDetailContent">
+        <!-- Dynamically rendered -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="window.FinPropAdmin.closeModal('submissionDetailModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       MODAL 3: EDIT SUBMISSION MODAL
+       ═══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="submissionEditModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Client Inquiry / Schedule</h3>
+        <button type="button" class="modal-close-btn" onclick="window.FinPropAdmin.closeModal('submissionEditModal')">&times;</button>
+      </div>
+      <form id="submissionEditForm" onsubmit="window.FinPropAdmin.handleSaveSubmissionEdit(event)">
+        <input type="hidden" id="editSubId" value="">
+        <div class="modal-body">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="editSubName">Client Name *</label>
+              <input type="text" class="form-control" id="editSubName" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editSubEmail">Email Address *</label>
+              <input type="email" class="form-control" id="editSubEmail" required>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="editSubPhone">Phone Number</label>
+              <input type="text" class="form-control" id="editSubPhone">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editSubPage">Assigned Control Section *</label>
+              <select class="form-control" id="editSubPage" required>
+                <option value="finance">Finance Section</option>
+                <option value="real-estate">Real Estate Section</option>
+                <option value="architecture">Architecture Section</option>
+                <option value="interior-design">Interior Design Section</option>
+                <option value="home">Main / General Section</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="editSubService">Service / Requirement *</label>
+              <input type="text" class="form-control" id="editSubService" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editSubSlot">Scheduled Slot / Timing</label>
+              <input type="text" class="form-control" id="editSubSlot">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editSubStatus">Inquiry Status</label>
+            <select class="form-control" id="editSubStatus">
+              <option value="New">New</option>
+              <option value="In Review">In Review</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editSubAssignedTo">Assign employee</label>
+            <select class="form-control" id="editSubAssignedTo">
+              <option value="">Unassigned</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editSubMessage">Client Notes &amp; Message</label>
+            <textarea class="form-control" id="editSubMessage" style="min-height:85px;"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editSubAdminNotes">Internal Admin Private Notes</label>
+            <textarea class="form-control" id="editSubAdminNotes" placeholder="Add private notes, callback log, or loan sanction remarks..." style="min-height:75px;"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer" style="justify-content:space-between;">
+          <button type="button" class="btn-danger" onclick="window.FinPropAdmin.deleteFromEditModal()">Delete This Record</button>
+          <div style="display:flex; gap:0.75rem;">
+            <button type="button" class="btn-secondary" onclick="window.FinPropAdmin.closeModal('submissionEditModal')">Cancel</button>
+            <button type="submit" class="btn-primary">
+              <span>Save Changes</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="admin-toast" id="adminToast" role="alert">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="adminToastMsg">Changes saved successfully.</span>
+  </div>
+
+  <button type="button" class="admin-chat-fab" id="adminChatFab" aria-expanded="false" title="Admin desk chat">
+    <span class="admin-chat-fab-label">Desk</span>
+  </button>
+
+  <aside class="admin-chat" id="adminChatPanel" hidden>
+    <div class="admin-chat-head">
+      <div>
+        <strong>Admin Desk Chat</strong>
+        <p>Mail, next client, reminders, form summaries</p>
+      </div>
+      <button type="button" class="modal-close-btn" id="adminChatClose" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="admin-chat-quick">
+      <button type="button" data-chat="next">Next client</button>
+      <button type="button" data-chat="reminders">Reminders</button>
+      <button type="button" data-chat="help portal">Portal guide</button>
+      <button type="button" data-chat="send mail">Send mail</button>
+    </div>
+    <div class="admin-chat-log" id="adminChatLog"></div>
+    <form class="admin-chat-form" id="adminChatForm">
+      <input type="text" id="adminChatInput" autocomplete="off" placeholder="Try: next · reminders · summary FP-XXXX · send mail to FP-XXXX: message">
+      <button type="submit" class="btn-primary">Send</button>
+    </form>
+  </aside>
+
+  <script src="admin.js?v=3.22"></script>
+  <script src="architecture.js?v=1"></script>
+</body>
+</html>

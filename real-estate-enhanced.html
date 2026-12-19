@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Estate – FinProp Management Pvt. Ltd.</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;overflow-x:hidden;}
+body{background:#f5f0ea;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a1a;}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:#fff;height:64px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;
+  border-bottom:1px solid #e8e0d5;box-shadow:0 2px 10px rgba(0,0,0,0.07);}
+.logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;}
+.logo img{height:44px;width:auto;}
+.logo-name{font-size:.98rem;font-weight:800;color:#1a5490;letter-spacing:.3px;}
+.logo-tag{font-size:.56rem;color:rgba(26,84,144,.65);letter-spacing:1.2px;text-transform:uppercase;}
+.nav-ul{display:flex;gap:2rem;list-style:none;}
+.nav-ul a{color:#333;text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;}
+.nav-ul a:hover{color:#1a5490;}
+.nav-ul a.active{color:#1a5490;font-weight:700;}
+.nav-cta{background:#1a5490;color:#fff;border:none;padding:.55rem 1.5rem;border-radius:5px;
+  font-size:.85rem;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;letter-spacing:.3px;}
+.nav-cta:hover{background:#0f3a60;}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hbg span{width:22px;height:2px;background:#444;border-radius:2px;transition:.3s;}
+
+/* ── HERO ── */
+.hero{margin-top:64px;min-height:500px;display:flex;align-items:center;
+  background:#f5f0ea;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,#f5f0ea 0%,#f5f0ea 45%,rgba(245,240,234,.6) 65%,transparent 85%),
+             url('real estate.png') right center/55% no-repeat;
+  background-color:#f5f0ea;pointer-events:none;background-size:55%;}
+.hero-inner{max-width:1240px;margin:0 auto;width:100%;padding:3rem 2.5rem;position:relative;z-index:1;}
+.hero-content{max-width:540px;}
+.hero h1{font-size:clamp(2.1rem,3.8vw,3.1rem);font-weight:900;color:#111;line-height:1.1;
+  margin-bottom:.35rem;letter-spacing:-.4px;}
+.hero h1 span{color:#1a5490;}
+.hero-sub{font-size:1.1rem;font-weight:600;color:#222;margin-bottom:.85rem;}
+.hero-sub span{color:#ff6b35;}
+.hero-desc{font-size:.88rem;color:#666;line-height:1.75;margin-bottom:1.8rem;}
+.chips{display:flex;flex-wrap:wrap;gap:.7rem;}
+.chip{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid #ddd2be;
+  border-radius:8px;padding:.4rem .9rem;font-size:.78rem;color:#1a4a7a;font-weight:600;
+  box-shadow:0 2px 5px rgba(0,0,0,0.04);}
+.chip-icon{width:20px;height:20px;flex-shrink:0;}
+
+/* ── MODULES GRID ── */
+.modules{background:#fff;padding:3.5rem 2.5rem;border-top:3px solid #ecdfd0;}
+.modules-inner{max-width:1240px;margin:0 auto;}
+.section-label{text-align:center;font-size:.7rem;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:#1a5490;margin-bottom:.25rem;}
+.section-title{text-align:center;font-size:2rem;font-weight:800;color:#111;margin-bottom:1rem;}
+.modules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.2rem;margin-bottom:3rem;}
+.module-card{background:#f9f7f4;border:1px solid #e8dfd0;border-radius:12px;padding:1.4rem;
+  transition:all .3s;cursor:pointer;position:relative;}
+.module-card:hover{border-color:#1a5490;box-shadow:0 8px 24px rgba(26,84,144,0.12);
+  transform:translateY(-4px);}
+.module-icon{width:48px;height:48px;background:linear-gradient(135deg,#1a5490,#0f3a60);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+.module-icon svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;}
+.module-name{font-size:.95rem;font-weight:700;color:#111;margin-bottom:.5rem;}
+.module-desc{font-size:.8rem;color:#777;line-height:1.6;margin-bottom:1rem;}
+.module-features{font-size:.75rem;color:#999;list-style:none;margin-bottom:1rem;}
+.module-features li{margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem;}
+.module-features li::before{content:'';width:4px;height:4px;background:#1a5490;
+  border-radius:50%;flex-shrink:0;}
+.module-cta{display:inline-flex;align-items:center;gap:.4rem;color:#1a5490;
+  font-size:.8rem;font-weight:700;text-decoration:none;transition:all .2s;}
+.module-cta:hover{gap:.6rem;color:#0f3a60;}
+
+/* ── INFO SECTIONS ── */
+.info-sections{background:#f5f0ea;padding:3.5rem 2.5rem;}
+.info-sections-inner{max-width:1240px;margin:0 auto;}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:2rem;}
+.info-box{background:#fff;border-radius:12px;overflow:hidden;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);transition:all .3s;}
+.info-box:hover{box-shadow:0 8px 24px rgba(0,0,0,0.12);transform:translateY(-2px);}
+.info-header{background:linear-gradient(135deg,#1a5490,#0f3a60);padding:1.8rem;
+  color:#fff;text-align:center;}
+.info-header h3{font-size:1.2rem;font-weight:800;margin-bottom:.5rem;}
+.info-header p{font-size:.85rem;opacity:.9;line-height:1.5;}
+.info-content{padding:1.6rem;}
+.info-list{list-style:none;}
+.info-list li{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;
+  font-size:.9rem;color:#555;}
+.info-list li:last-child{margin-bottom:0;}
+.info-list li::before{content:'✓';font-weight:800;color:#1a5490;font-size:1.1rem;
+  width:24px;height:24px;display:flex;align-items:center;justify-content:center;
+  background:#e8f0f9;border-radius:50%;flex-shrink:0;}
+.info-cta{display:block;text-align:center;background:#1a5490;color:#fff;
+  padding:.75rem 1.5rem;border-radius:6px;font-size:.85rem;font-weight:700;
+  text-decoration:none;margin-top:1.2rem;transition:all .2s;}
+.info-cta:hover{background:#0f3a60;transform:translateY(-2px);}
+
+/* ── STATS BAR ── */
+.stats{background:#1a5490;padding:2.8rem 2.5rem;}
+.stats-grid{max-width:1240px;margin:0 auto;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;text-align:center;}
+.st-icon{width:32px;height:32px;margin:0 auto .4rem;opacity:.85;}
+.st-icon svg{width:100%;height:100%;fill:none;stroke:#d4a06a;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;}
+.st-num{font-size:1.9rem;font-weight:900;color:#d4a06a;margin-bottom:.1rem;
+  transition:all .1s;will-change:contents;}
+.st-lbl{font-size:.76rem;color:rgba(255,255,255,.8);}
+
+/* ── FOOTER ── */
+.footer{background:#fff;border-top:1px solid #e8e0d5;padding:3rem 2.5rem 1.5rem;}
+.ft-grid{max-width:1240px;margin:0 auto;display:grid;
+  grid-template-columns:2fr 1fr 1fr 1.1fr;gap:2.5rem;margin-bottom:1.8rem;}
+.ft-logo{display:flex;align-items:center;gap:.55rem;margin-bottom:.75rem;}
+.ft-logo img{height:36px;}
+.ft-about{font-size:.8rem;color:#888;line-height:1.65;max-width:255px;margin-bottom:.9rem;}
+.soc-row{display:flex;gap:.5rem;}
+.soc-a{width:30px;height:30px;border-radius:50%;border:1px solid #ddd5c5;
+  display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;
+  color:#888;text-decoration:none;transition:all .2s;}
+.soc-a:hover{background:#1a5490;border-color:#1a5490;color:#fff;}
+.fc h4{font-size:.84rem;font-weight:700;color:#222;margin-bottom:.8rem;}
+.fc a,.fc p{display:block;color:#888;font-size:.79rem;text-decoration:none;
+  margin-bottom:.4rem;line-height:1.5;transition:color .2s;}
+.fc a:hover{color:#1a5490;}
+.fc-contact-item{display:flex;align-items:flex-start;gap:.5rem;margin-bottom:.55rem;}
+.fc-contact-item svg{width:14px;height:14px;flex-shrink:0;margin-top:2px;
+  fill:none;stroke:#1a5490;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.ft-bottom{max-width:1240px;margin:0 auto;border-top:1px solid #ede5d8;padding-top:1.1rem;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.74rem;color:#bbb;flex-wrap:wrap;gap:.4rem;}
+
+/* ── MODAL ── */
+.mbg{display:none;position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1rem;}
+.mbg.show{display:flex;}
+.mbox{background:#fff;border-radius:14px;padding:2.3rem;max-width:470px;width:100%;
+  position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.15);animation:mpop .28s ease;}
+@keyframes mpop{from{transform:scale(.93);opacity:0}to{transform:scale(1);opacity:1}}
+.mx{position:absolute;top:.9rem;right:.9rem;background:#f5ede2;border:none;width:28px;height:28px;
+  border-radius:50%;font-size:.95rem;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;color:#666;transition:all .2s;}
+.mx:hover{background:#1a5490;color:#fff;}
+.mt{font-size:1.35rem;font-weight:800;color:#1a5490;margin-bottom:.2rem;}
+.ms{font-size:.78rem;color:#aaa;margin-bottom:1.2rem;}
+.mfg{margin-bottom:.85rem;}
+.mfg label{display:block;font-size:.74rem;color:#1a5490;font-weight:600;margin-bottom:.22rem;}
+.mfg input,.mfg textarea,.mfg select{width:100%;padding:.65rem;border:1px solid #ddd2be;
+  border-radius:6px;font-size:.85rem;background:#faf8f5;font-family:inherit;transition:border-color .2s;}
+.mfg input:focus,.mfg textarea:focus,.mfg select:focus{outline:none;border-color:#1a5490;background:#fff;}
+.mfg textarea{resize:vertical;min-height:78px;}
+.msub{width:100%;padding:.72rem;background:linear-gradient(135deg,#1a5490,#0f3a60);
+  color:#fff;border:none;border-radius:6px;font-size:.88rem;font-weight:700;cursor:pointer;transition:transform .2s;}
+.msub:hover{transform:translateY(-2px);}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:1.8rem;left:50%;transform:translateX(-50%) translateY(60px);
+  background:#1a5490;color:#fff;padding:.7rem 1.8rem;border-radius:30px;
+  font-size:.83rem;font-weight:600;z-index:9999;opacity:0;transition:all .4s;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){.modules-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:768px){
+  .nav-ul{display:none;}
+  .hbg{display:flex;}
+  .nav-ul.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;
+    background:#fff;padding:1rem 2rem;gap:.9rem;border-bottom:1px solid #e8e0d5;z-index:999;}
+  .hero::after{background:linear-gradient(#f5f0ea,#f5f0ea) !important;background-color:#f5f0ea !important;}
+  .hero-inner{padding:2rem 1.5rem;}
+  .modules-grid{grid-template-columns:1fr;}
+  .info-grid{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .ft-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr;}
+  .ft-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index-apple-style.html" class="logo">
+    <img src="Aryan logo.png" alt="FinProp Logo">
+    <div><div class="logo-name">FinProp</div><div class="logo-tag">Real Estate</div></div>
+  </a>
+  <div class="hbg" onclick="toggleNav()"><span></span><span></span><span></span></div>
+  <ul class="nav-ul" id="navUl">
+    <li><a href="index-apple-style.html">Home</a></li>
+    <li><a href="#">About Us</a></li>
+    <li><a href="finance-page.html">Finance</a></li>
+    <li><a href="real-estate-enhanced.html" class="active">Real Estate</a></li>
+    <li><a href="#">Projects</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">Contact Us</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openM()">Find Property &rarr;</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <h1>Find Your <span>Perfect Property</span></h1>
+      <p class="hero-sub"><span>AI-Powered.</span> Smart Choices. Better Investments.</p>
+      <p class="hero-desc">Discover premium properties with intelligent recommendations powered by advanced AI technology. Make smarter real estate decisions today.</p>
+      <div class="chips">
+        <div class="chip">
+          <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          AI-Powered
+        </div>
+        <div class="chip">
+          <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m7 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Smart Comparison
+        </div>
+        <div class="chip">
+          <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Live Listings
+        </div>
+        <div class="chip">
+          <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l9-10h-18l9 10zm0-2l-9 -9h18l-9 9z"/></svg>
+          Market Insights
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE MODULES -->
+<section class="modules">
+  <div class="modules-inner">
+    <p class="section-label">— Premium Features —</p>
+    <h2 class="section-title">Smart Real Estate Solutions</h2>
+    
+    <div class="modules-grid">
+      <!-- AI Property Recommendation -->
+      <div class="module-card" onclick="openM('AI Recommendation')">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 19c-4.286 1.35-4.286-2.55-6-3m12 5v-3.5a3.5 3.5 0 0 0-7 0V16a3.5 3.5 0 0 1-7-3V9.5a3.5 3.5 0 0 1 7-3V5a3.5 3.5 0 0 1 7 3v1.5a4.582 4.582 0 0 1-3 4.5"/></svg>
+        </div>
+        <div class="module-name">AI Property Recommendation</div>
+        <p class="module-desc">Get personalized property suggestions based on your preferences and budget</p>
+        <ul class="module-features">
+          <li>AI-powered matching algorithm</li>
+          <li>Budget-based filtering</li>
+          <li>Location preferences</li>
+        </ul>
+        <a href="#" class="module-cta">Learn More →</a>
+      </div>
+
+      <!-- Smart Property Comparison -->
+      <div class="module-card" onclick="openM('Property Comparison')">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h4m0-18v18m0-18h4c1.1 0 2 .9 2 2v14c0 1.1-.9 2-2 2h-4m6-18v6h6V5h-6zm0 8v6h6v-6h-6z"/></svg>
+        </div>
+        <div class="module-name">Smart Property Comparison</div>
+        <p class="module-desc">Compare multiple properties side-by-side with detailed analysis</p>
+        <ul class="module-features">
+          <li>Price comparison</li>
+          <li>Feature analysis</li>
+          <li>ROI calculations</li>
+        </ul>
+        <a href="#" class="module-cta">Learn More →</a>
+      </div>
+
+      <!-- Investment Score -->
+      <div class="module-card" onclick="openM('Investment Score')">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+        </div>
+        <div class="module-name">Investment Score</div>
+        <p class="module-desc">Get a comprehensive investment score for each property</p>
+        <ul class="module-features">
+          <li>Appreciation potential</li>
+          <li>Rental yield analysis</li>
+          <li>Risk assessment</li>
+        </ul>
+        <a href="#" class="module-cta">Learn More →</a>
+      </div>
+
+      <!-- AI Chat Assistant -->
+      <div class="module-card" onclick="openM('AI Chat')">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="module-name">AI Chat Assistant</div>
+        <p class="module-desc">Get instant answers to your real estate questions 24/7</p>
+        <ul class="module-features">
+          <li>24/7 availability</li>
+          <li>Instant responses</li>
+          <li>Expert guidance</li>
+        </ul>
+        <a href="#" class="module-cta">Learn More →</a>
+      </div>
+
+      <!-- Live Availability -->
+      <div class="module-card" onclick="openM('Live Availability')">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m6.08 0l4.24-4.24M1 12h6m6 0h6m-1.78 7.78l-4.24-4.24m-6.08 0l-4.24 4.24"/></svg>
+        </div>
+        <div class="module-name">Live Availability</div>
+        <p class="module-desc">Check real-time property availability and booking status</p>
+        <ul class="module-features">
+          <li>Real-time updates</li>
+          <li>Instant notifications</li>
+          <li>Quick booking</li>
+        </ul>
+        <a href="#" class="module-cta">Learn More →</a>
+      </div>
+
+      <!-- Visit Scheduler -->
+      <div class="module-card" onclick="openM('Visit Scheduler')">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="module-name">Visit in Card Scheduler</div>
+        <p class="module-desc">Schedule property visits with ease and get instant confirmations</p>
+        <ul class="module-features">
+          <li>Easy scheduling</li>
+          <li>Calendar integration</li>
+          <li>Reminders & alerts</li>
+        </ul>
+        <a href="#" class="module-cta">Learn More →</a>
+      </div>
+
+      <!-- Locality Insights -->
+      <div class="module-card" onclick="openM('Locality Insights')">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="module-name">Locality Insights</div>
+        <p class="module-desc">Explore neighborhood details, amenities, and community information</p>
+        <ul class="module-features">
+          <li>School ratings</li>
+          <li>Amenity mapping</li>
+          <li>Community scores</li>
+        </ul>
+        <a href="#" class="module-cta">Learn More →</a>
+      </div>
+
+      <!-- Virtual Interior Designer -->
+      <div class="module-card" onclick="openM('Virtual Designer')">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><line x1="17" y1="2" x2="17" y2="7"/><line x1="7" y1="2" x2="7" y2="7"/><line x1="2" y1="11" x2="22" y2="11"/></svg>
+        </div>
+        <div class="module-name">Virtual Interior Designer</div>
+        <p class="module-desc">Visualize how your interior could look with AI-powered design tool</p>
+        <ul class="module-features">
+          <li>3D visualization</li>
+          <li>Design templates</li>
+          <li>Furniture suggestions</li>
+        </ul>
+        <a href="#" class="module-cta">Learn More →</a>
+      </div>
+
+      <!-- AI Price Predictor -->
+      <div class="module-card" onclick="openM('Price Predictor')">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="module-name">AI Price Predictor</div>
+        <p class="module-desc">Predict future property prices using advanced ML algorithms</p>
+        <ul class="module-features">
+          <li>Price forecasting</li>
+          <li>Market trends</li>
+          <li>Valuation reports</li>
+        </ul>
+        <a href="#" class="module-cta">Learn More →</a>
+      </div>
+
+      <!-- Interactive Area Map -->
+      <div class="module-card" onclick="openM('Area Map')">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="module-name">Interactive Area Map</div>
+        <p class="module-desc">Explore detailed interactive maps of available properties</p>
+        <ul class="module-features">
+          <li>Property clusters</li>
+          <li>Transit routes</li>
+          <li>Heatmaps</li>
+        </ul>
+        <a href="#" class="module-cta">Learn More →</a>
+      </div>
+
+      <!-- Real-Time Market Dashboard -->
+      <div class="module-card" onclick="openM('Market Dashboard')">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="module-name">Real-Time Market Dashboard</div>
+        <p class="module-desc">Get live market trends, analytics, and investment opportunities</p>
+        <ul class="module-features">
+          <li>Market analytics</li>
+          <li>Trend reports</li>
+          <li>Investment alerts</li>
+        </ul>
+        <a href="#" class="module-cta">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO SECTIONS -->
+<section class="info-sections">
+  <div class="info-sections-inner">
+    <h2 class="section-title" style="margin-bottom:2rem;">Why Choose FinProp Real Estate?</h2>
+    <div class="info-grid">
+      <!-- Transparency -->
+      <div class="info-box">
+        <div class="info-header">
+          <h3>100% Transparency</h3>
+          <p>No hidden charges, complete clarity</p>
+        </div>
+        <div class="info-content">
+          <ul class="info-list">
+            <li>Clear pricing structure</li>
+            <li>Detailed property reports</li>
+            <li>Legal document verification</li>
+            <li>Third-party valuations</li>
+            <li>Complete transaction history</li>
+          </ul>
+          <a href="#" class="info-cta">Learn More</a>
+        </div>
+      </div>
+
+      <!-- Verified Properties -->
+      <div class="info-box">
+        <div class="info-header">
+          <h3>Verified Properties</h3>
+          <p>Every listing is carefully vetted</p>
+        </div>
+        <div class="info-content">
+          <ul class="info-list">
+            <li>Legal title verification</li>
+            <li>Property documentation check</li>
+            <li>Physical site inspection</li>
+            <li>Market value assessment</li>
+            <li>Owner credential verification</li>
+          </ul>
+          <a href="#" class="info-cta">Browse Listings</a>
+        </div>
+      </div>
+
+      <!-- Expert Support -->
+      <div class="info-box">
+        <div class="info-header">
+          <h3>Expert Support</h3>
+          <p>Guidance from experienced professionals</p>
+        </div>
+        <div class="info-content">
+          <ul class="info-list">
+            <li>24/7 customer support</li>
+            <li>Real estate consultants</li>
+            <li>Legal guidance included</li>
+            <li>Financial advisory</li>
+            <li>Post-purchase support</li>
+          </ul>
+          <a href="#" class="info-cta">Contact Support</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section class="stats">
+  <div class="stats-grid">
+    <div>
+      <div class="st-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="st-num">10K+</div>
+      <div class="st-lbl">Happy Clients</div>
+    </div>
+    <div>
+      <div class="st-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="st-num">50K+</div>
+      <div class="st-lbl">Properties Listed</div>
+    </div>
+    <div>
+      <div class="st-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+      <div class="st-num">&#8377;5000 Cr+</div>
+      <div class="st-lbl">Market Value</div>
+    </div>
+    <div>
+      <div class="st-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+      <div class="st-num">95%</div>
+      <div class="st-lbl">Client Satisfaction</div>
+    </div>
+    <div>
+      <div class="st-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <div class="st-num">500+</div>
+      <div class="st-lbl">Cities Covered</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="ft-grid">
+    <div>
+      <div class="ft-logo">
+        <img src="Aryan logo.png" alt="FinProp">
+        <div><div class="logo-name">FinProp</div><div class="logo-tag">Real Estate</div></div>
+      </div>
+      <p class="ft-about">Premium real estate solutions with AI-powered technology and expert guidance for your property investment needs.</p>
+      <div class="soc-row">
+        <a class="soc-a" href="#" aria-label="Facebook">f</a>
+        <a class="soc-a" href="#" aria-label="LinkedIn">in</a>
+        <a class="soc-a" href="#" aria-label="Twitter/X">X</a>
+        <a class="soc-a" href="#" aria-label="Links">Li</a>
+      </div>
+    </div>
+    <div class="fc">
+      <h4>Services</h4>
+      <a href="#">Buy Property</a>
+      <a href="#">Sell Property</a>
+      <a href="#">Property Rental</a>
+      <a href="#">Investment Guidance</a>
+      <a href="#">Legal Support</a>
+    </div>
+    <div class="fc">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Projects</a>
+      <a href="#">Blog</a>
+      <a href="#">Finance</a>
+      <a href="#">Architecture</a>
+    </div>
+    <div class="fc">
+      <h4>Contact</h4>
+      <div class="fc-contact-item">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <a href="mailto:realestate@finprop.com">realestate@finprop.com</a>
+      </div>
+      <div class="fc-contact-item">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <p>Pan India Operations</p>
+      </div>
+      <div class="fc-contact-item">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.09a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16l.19.92z"/></svg>
+        <p>+91 98765 43210</p>
+      </div>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span>&copy; 2026 FinProp Management Pvt. Ltd. All rights reserved.</span>
+    <span><a href="terms-and-conditions.html">Terms &amp; Conditions</a> &nbsp;|&nbsp; <a href="privacy-policy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="refund-cancellation-policy.html">Refund &amp; Cancellation</a> &nbsp;|&nbsp; <a href="disclaimer.html">Disclaimer</a> &nbsp;|&nbsp; <a href="cookie-policy.html">Cookie Policy</a></span>
+  </div>
+</footer>
+
+<!-- CONTACT MODAL -->
+<div class="mbg" id="mBg">
+  <div class="mbox">
+    <button class="mx" onclick="closeM()" aria-label="Close">&#x2715;</button>
+    <div class="mt" id="modalTitle">Get In Touch</div>
+    <div class="ms" id="modalDesc">Our real estate experts will contact you within 24 hours.</div>
+    <form onsubmit="sendM(event)">
+      <div class="mfg"><label>Full Name *</label><input type="text" id="mN" required placeholder="Your full name"></div>
+      <div class="mfg"><label>Phone *</label><input type="tel" id="mP" required placeholder="+91 XXXXX XXXXX"></div>
+      <div class="mfg"><label>Email *</label><input type="email" id="mE" required placeholder="you@example.com"></div>
+      <div class="mfg">
+        <label>Interest In</label>
+        <select id="mS">
+          <option value="">Select an option</option>
+          <option>Buy Property</option>
+          <option>Sell Property</option>
+          <option>Investment Consultation</option>
+          <option>Property Rental</option>
+          <option>Virtual Tour</option>
+          <option>Area Insights</option>
+          <option>Free Consultation</option>
+        </select>
+      </div>
+      <div class="mfg"><label>Message</label><textarea id="mMsg" placeholder="Tell us more about your needs..."></textarea></div>
+      <button type="submit" class="msub">Send Message &rarr;</button>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+function toggleNav(){const e=document.getElementById('navUl');e.classList.toggle('open')}
+function openM(t){const e=document.getElementById('mBg');const m=document.getElementById('modalTitle');const d=document.getElementById('modalDesc');if(t){switch(t){case 'AI Recommendation':m.textContent='AI Property Recommendation';d.textContent='Get personalized suggestions based on your preferences.';break;case 'Property Comparison':m.textContent='Smart Property Comparison';d.textContent='Compare multiple properties and make informed decisions.';break;case 'Investment Score':m.textContent='Investment Score Analysis';d.textContent='Evaluate investment potential with detailed metrics.';break;case 'AI Chat':m.textContent='AI Chat Assistant';d.textContent='Ask any questions about real estate. We\'re here 24/7.';break;case 'Live Availability':m.textContent='Live Property Availability';d.textContent='Check real-time availability and book instantly.';break;case 'Visit Scheduler':m.textContent='Schedule Property Visit';d.textContent='Choose a time that works best for you.';break;case 'Locality Insights':m.textContent='Explore Neighborhood';d.textContent='Discover community details and local amenities.';break;case 'Virtual Designer':m.textContent='Virtual Interior Designer';d.textContent='Visualize your dream interior design.';break;case 'Price Predictor':m.textContent='AI Price Prediction';d.textContent='Get insights on future property valuations.';break;case 'Area Map':m.textContent='Interactive Area Map';d.textContent='Explore properties on an interactive map.';break;case 'Market Dashboard':m.textContent='Real-Time Market Dashboard';d.textContent='Access live market trends and analytics.';break;}}else{m.textContent='Get In Touch';d.textContent='Our real estate experts will contact you within 24 hours.';}e.classList.add('show')}
+function closeM(){document.getElementById('mBg').classList.remove('show')}
+function showToast(e){const t=document.getElementById('toast');t.textContent=e;t.classList.add('show');setTimeout(()=>{t.classList.remove('show')},3000)}
+function sendM(e){e.preventDefault();const t=document.getElementById('mN').value;const m=document.getElementById('mP').value;const a=document.getElementById('mE').value;const o=document.getElementById('mS').value;const s=document.getElementById('mMsg').value;const i=`Name: ${t}%0APhone: ${m}%0AEmail: ${a}%0AInterest: ${o}%0AMessage: ${s}`;window.location.href=`mailto:realestate@finprop.com?subject=Real Estate Inquiry from ${t}&body=${i}`;closeM();showToast('Thank you! Check your email to confirm.');document.querySelector('form').reset()}
+document.addEventListener('click',e=>{const t=document.getElementById('mBg');if(e.target===t)closeM()})
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+	"folders": [
+		{
+			"path": "../.cursor"
+		},
+		{
+			"path": "../.github"
+		},
+		{
+			"path": "../.vscode"
+		},
+		{
+			"path": "../__pycache__"
+		},
+		{
+			"path": "../_mobile_preview"
+		},
+		{
+			"path": "../admin"
+		},
+		{
+			"path": "../data"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../previews"
+		},
+		{
+			"path": "../uploads"
+		}
+	]
+}
