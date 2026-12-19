@@ -3799,6 +3799,8 @@ a { color: inherit; }
 
   /* ── Google Maps pinpoints ── */
   var areaMap = null;
+  var areaTileLayer = null;
+  var areaTileLayerTimer = null;
   var areaMarkers = [];
   var areaFilter = 'all';
   var geocodeQueueBusy = false;
@@ -3849,10 +3851,6 @@ a { color: inherit; }
     if (!canvas || !window.L) return null;
     if (areaMap) return areaMap;
     areaMap = window.L.map(canvas, { scrollWheelZoom: false, zoomControl: true }).setView([18.52, 73.85], 11);
-    window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap'
-    }).addTo(areaMap);
     return areaMap;
   }
   function clearAreaMarkers() {
@@ -3935,7 +3933,16 @@ a { color: inherit; }
     } else {
       map.setView([18.5204, 73.8567], 11);
     }
-    setTimeout(function () { map.invalidateSize(); }, 80);
+    if (!areaTileLayer && areaTileLayerTimer === null) {
+      areaTileLayerTimer = setTimeout(function () {
+        areaTileLayerTimer = null;
+        map.invalidateSize();
+        areaTileLayer = window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+      }, 80);
+    }
     renderLiveAvailability();
   }
   function geocodeMissingPins() {
