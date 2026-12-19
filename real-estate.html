@@ -56,8 +56,8 @@ a { color: inherit; }
 }
 .navbar.scrolled {
   background: rgba(28,16,12,0.9);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom-color: rgba(232,212,176,0.18);
   box-shadow: 0 6px 28px rgba(0,0,0,0.28);
 }
@@ -117,11 +117,7 @@ a { color: inherit; }
   position: absolute;
   inset: -6%;
   background: #2a1a12 url("real%20estate.jpeg") center/cover no-repeat;
-  animation: heroZoom 22s ease-in-out infinite alternate;
-}
-@keyframes heroZoom {
-  from { transform: scale(1); }
-  to { transform: scale(1.12); }
+  transform: scale(1.05);
 }
 .hero-overlay {
   position: absolute;
@@ -1149,18 +1145,21 @@ a { color: inherit; }
   box-shadow: 0 22px 45px rgba(50, 37, 19, 0.22), 0 0 0 9px rgba(205, 166, 100, 0.12);
 }
 .why-invest-visual img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
-  object-position: 70% center;
+  object-position: 72% center;
   transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .why-card-investment:hover .why-invest-visual img { transform: scale(1.06); }
 .why-invest-visual::after {
   content: "";
   position: absolute;
-  inset: 42% 0 0;
-  background: linear-gradient(transparent, rgba(17, 26, 21, 0.76));
+  inset: 62% 0 0;
+  background: linear-gradient(transparent, rgba(17, 26, 21, 0.58));
 }
 .why-invest-caption {
   position: absolute;
@@ -1285,7 +1284,8 @@ a { color: inherit; }
 }
 .why-card-types {
   display: grid;
-  grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1.65fr);
+  grid-template-columns: minmax(0, 1.65fr) minmax(240px, 0.72fr);
+  grid-template-areas: "content visual";
   align-items: stretch;
   gap: clamp(1.5rem, 4vw, 3.75rem);
   padding: clamp(1.5rem, 4vw, 3.5rem);
@@ -1299,6 +1299,7 @@ a { color: inherit; }
   box-shadow: 0 24px 60px rgba(49, 39, 25, 0.11);
 }
 .why-types-visual {
+  grid-area: visual;
   position: relative;
   min-height: 25rem;
   align-self: stretch;
@@ -1314,15 +1315,15 @@ a { color: inherit; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 67% center;
+  object-position: 78% center;
   transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .why-card-types:hover .why-types-visual img { transform: scale(1.05); }
 .why-types-visual::after {
   content: "";
   position: absolute;
-  inset: 48% 0 0;
-  background: linear-gradient(transparent, rgba(17, 26, 21, 0.8));
+  inset: 62% 0 0;
+  background: linear-gradient(transparent, rgba(17, 26, 21, 0.58));
 }
 .why-types-caption {
   position: absolute;
@@ -1346,6 +1347,7 @@ a { color: inherit; }
   text-transform: uppercase;
 }
 .why-card-types .why-card-intro { margin-bottom: 1.25rem; text-align: center; }
+.why-card-types .why-card-content { grid-area: content; }
 .why-card-types .why-card-kicker {
   display: flex;
   align-items: center;
@@ -1640,7 +1642,7 @@ a { color: inherit; }
   .live-map-split { grid-template-columns: 1fr; }
   .why-band-stack { grid-template-columns: 1fr; }
   .why-card-investment { grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.5fr); }
-  .why-card-types { grid-template-columns: minmax(210px, 0.68fr) minmax(0, 1.5fr); }
+  .why-card-types { grid-template-columns: minmax(0, 1.5fr) minmax(210px, 0.68fr); }
   :root { --nav-h: 84px; }
   .logo img { height: 44px; max-width: 200px; }
   .nav-cta { display: none; }
@@ -1674,7 +1676,12 @@ a { color: inherit; }
   .why-grid { grid-template-columns: 1fr; }
   .why-card-investment { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.3rem; }
   .why-invest-visual { min-height: 16rem; }
-  .why-card-types { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.3rem; }
+  .why-card-types {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "visual" "content";
+    gap: 1.5rem;
+    padding: 1.3rem;
+  }
   .why-types-visual { min-height: 16rem; }
   .why-type-item { grid-template-columns: 3rem minmax(0, 1fr) 1.6rem; min-height: 0; }
   .why-type-item .why-item-indicator { right: 1.25rem; }
@@ -1912,7 +1919,7 @@ a { color: inherit; }
 
   <article class="why-card why-card-types why-interactive-group" id="propertyTypes">
     <div class="why-types-visual">
-      <img src="images/frame_166.jpg" alt="Residential towers in a landscaped property development" loading="lazy">
+      <img src="images/listings/1788942103_156_BG.png" alt="Contemporary residential development with landscaped surroundings" loading="lazy">
       <div class="why-types-caption">
         <strong>A place for every plan</strong>
         <span>Homes · Business · Land</span>
@@ -2005,7 +2012,7 @@ a { color: inherit; }
             <button type="button" class="tag" data-filter="3bhk">3 BHK</button>
             <button type="button" class="tag" data-filter="ready">Ready</button>
           </div>
-          <a class="btn btn-outline btn-block btn-sm map-open-google" id="areaMapGoogleLink" href="https://www.google.com/maps/search/?api=1&query=Hinjewadi%2C%20Pune" target="_blank" rel="noopener noreferrer">Open area in Google Maps</a>
+          <a class="btn btn-outline btn-block btn-sm map-open-google" id="areaMapGoogleLink" href="https://www.google.com/maps/search/?api=1&amp;query=Hinjewadi%2C%20Pune" target="_blank" rel="noopener noreferrer" data-signup-bypass>Open area in Google Maps</a>
         </div>
         <div class="live-list-pane">
           <div id="livePlaceChips" class="live-place-chips"></div>
@@ -3270,23 +3277,7 @@ a { color: inherit; }
   var navToggle = $('#navToggle');
   var navLinks = $('#navLinks');
 
-  /* Stay merged with the hero, and only harden once the hero is behind us. */
-  var navBar = $('.navbar');
-  var heroEl = $('.hero');
-  function syncNav() {
-    var trigger = heroEl ? heroEl.offsetHeight - navBar.offsetHeight : 12;
-    navBar.classList.toggle('scrolled', window.scrollY > trigger);
-  }
-  syncNav();
-  window.addEventListener('scroll', syncNav, { passive: true });
-  window.addEventListener('resize', syncNav);
-
   if (navToggle && navLinks) {
-    navToggle.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
     navLinks.addEventListener('click', function (e) {
       if (e.target.tagName === 'A' || e.target.classList.contains('nav-cta-mobile')) {
         navLinks.classList.remove('open');

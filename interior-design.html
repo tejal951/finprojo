@@ -99,9 +99,8 @@ button,input,select,textarea{font-family:inherit;}
 .hero-bg{
   position:absolute;inset:-6%;
   background:#2a1a12 url('interior desgin.png') center/cover no-repeat;
-  animation:heroZoom 22s ease-in-out infinite alternate;
+  transform:scale(1.05);
 }
-@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.12)}}
 .hero-overlay{
   position:absolute;inset:0;
   background:linear-gradient(105deg,
@@ -582,7 +581,7 @@ button,input,select,textarea{font-family:inherit;}
     <button class="nav-cta" type="button" id="navContactBtn" onclick="openContact()">Get In Touch</button>
   </div>
 
-  <button class="nav-toggle hbg" id="navToggle" onclick="toggleNav()" aria-label="Toggle menu" aria-expanded="false" type="button">
+  <button class="nav-toggle hbg" id="navToggle" aria-label="Toggle menu" aria-expanded="false" type="button">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -1159,16 +1158,6 @@ let selectedBudget = 'standard';
 let selectedStyle = 'modern';
 
 /* ── Nav ── */
-function toggleNav(){
-  var nav = document.getElementById('navLinks') || document.getElementById('navUl');
-  var hbg = document.querySelector('.hbg, #navToggle');
-  if (nav) {
-    var open = nav.classList.toggle('open');
-    var navBar = document.getElementById('nav') || document.querySelector('.navbar');
-    if (navBar) navBar.classList.toggle('open', open);
-    if (hbg) hbg.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-}
 function closeNav(){
   var nav = document.getElementById('navLinks') || document.getElementById('navUl');
   var hbg = document.querySelector('.hbg, #navToggle');
@@ -1185,19 +1174,6 @@ document.addEventListener('click', function(e){
 document.querySelectorAll('#navLinks a, #navUl a').forEach(function(a){
   a.addEventListener('click', closeNav);
 });
-
-/* Stay merged with the hero, and only harden once the hero is behind us. */
-(function(){
-  var navBar=document.querySelector('.navbar');
-  var heroEl=document.querySelector('.hero');
-  function syncNav(){
-    var trigger=heroEl?heroEl.offsetHeight-navBar.offsetHeight:12;
-    navBar.classList.toggle('scrolled',window.scrollY>trigger);
-  }
-  syncNav();
-  window.addEventListener('scroll',syncNav,{passive:true});
-  window.addEventListener('resize',syncNav);
-})();
 
 /* ── Modals ── */
 function openModal(id){
@@ -1376,7 +1352,6 @@ window.openContact = openContact;
 window.openQuotation = openQuotation;
 window.openModal = openModal;
 window.closeModal = closeModal;
-window.toggleNav = toggleNav;
 window.closeNav = closeNav;
 
 var intNavContact = document.getElementById('navContactBtn');

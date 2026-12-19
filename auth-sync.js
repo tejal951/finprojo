@@ -130,11 +130,21 @@
 
       // Unified scroll glass effect across all pages
       if (navBar) {
+        const hero = document.querySelector('.hero');
+        let navScrollTrigger = hero ? hero.offsetHeight - navBar.offsetHeight : 12;
         const updateNavScroll = () => {
-          navBar.classList.toggle('scrolled', window.scrollY > 12);
+          const isScrolled = window.scrollY > navScrollTrigger;
+          if (navBar.classList.contains('scrolled') !== isScrolled) {
+            navBar.classList.toggle('scrolled', isScrolled);
+          }
+        };
+        const updateNavScrollTrigger = () => {
+          navScrollTrigger = hero ? hero.offsetHeight - navBar.offsetHeight : 12;
+          updateNavScroll();
         };
         updateNavScroll();
         window.addEventListener('scroll', updateNavScroll, { passive: true });
+        window.addEventListener('resize', updateNavScrollTrigger);
       }
 
       // Close dropdowns on outside click
@@ -631,6 +641,7 @@
         if (!gate) return;
         const action = e.target.closest('button, a, [data-open], .learn-more, .prop-card, .prop-loc-btn, .time-slot, .cal-date, .tag');
         if (!action) return;
+        if (action.hasAttribute('data-signup-bypass')) return;
         if (action.id === 'calPrev' || action.id === 'calNext') return;
         if (action.closest('input, select, textarea')) return;
         e.preventDefault();

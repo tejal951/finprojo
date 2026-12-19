@@ -196,7 +196,7 @@
     /* ── Sequence ── */
     .scroll-sequence {
       position: relative;
-      height: 800vh;
+      height: 360vh;
       background: #000;
     }
 
@@ -218,8 +218,6 @@
       object-fit: cover;
       object-position: center center;
       background: #000;
-      image-rendering: high-quality;
-      will-change: contents;
     }
 
     .scrim {
@@ -227,8 +225,8 @@
       inset: 0;
       pointer-events: none;
       background:
-        linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.42) 42%, rgba(0, 0, 0, 0.12) 72%, transparent 100%),
-        linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 34%);
+        linear-gradient(90deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.28) 42%, rgba(0, 0, 0, 0.06) 72%, transparent 100%),
+        linear-gradient(to top, rgba(0, 0, 0, 0.35) 0%, transparent 34%);
     }
 
     /* ── Landing ── */
@@ -1479,7 +1477,7 @@
 
       .scrim {
         background:
-          linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.5) 42%, rgba(0, 0, 0, 0.22) 100%);
+          linear-gradient(to top, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.34) 42%, rgba(0, 0, 0, 0.12) 100%);
       }
 
       .landing-copy {
@@ -1548,6 +1546,8 @@
 
     /* ── Tablet Portrait & Small Tablet ── */
     @media (max-width: 900px) {
+      .scroll-sequence { height: 300vh; }
+
       .site-header {
         min-height: 80px;
         padding: 0.5rem 1.4rem 0.6rem;
@@ -2109,7 +2109,7 @@
       var FRAME_EXT = ".jpg";
 
       /* Sample frames to limit decoded image memory; small screens use portrait assets. */
-      var STEP = IS_MOBILE ? 3 : 2;
+      var STEP = 2;
       var SEQ = [0];
       for (var s = 1; s < TOTAL_FRAMES; s += STEP) SEQ.push(s);
       if (SEQ[SEQ.length - 1] !== TOTAL_FRAMES - 1) SEQ.push(TOTAL_FRAMES - 1);
@@ -2220,6 +2220,7 @@
           var callbacks = frameLoadCallbacks[index];
           frameLoadCallbacks[index] = [];
           callbacks.forEach(function (callback) { callback(); });
+          requestRender();
         };
         img.src = frameSrc(index);
       }
@@ -2227,6 +2228,13 @@
       function scheduleIdle(cb) {
         if ("requestIdleCallback" in window) requestIdleCallback(cb, { timeout: 1800 });
         else setTimeout(cb, 16);
+      }
+
+      function requestRender() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(render);
+        }
       }
 
       /* Coarse-to-fine order: every 16th frame first, then halve the gap each pass.
@@ -2284,33 +2292,24 @@
         ticking = false;
         var progress = scrollProgress();
         var difference = progress - smoothedProgress;
-        smoothedProgress += difference * 0.22;
+        smoothedProgress += difference * 0.35;
         if (Math.abs(difference) < 0.0004) smoothedProgress = progress;
 
         var targetPosition = smoothedProgress * (COUNT - 1);
-        var lowIndex = Math.floor(targetPosition);
-        var highIndex = Math.min(COUNT - 1, Math.ceil(targetPosition));
-        var blend = targetPosition - lowIndex;
-        if (!frames[lowIndex]) loadFrame(lowIndex, null, "high");
-        if (!frames[highIndex]) loadFrame(highIndex, null, "high");
-
-        context.clearRect(0, 0, CANVAS_W, CANVAS_H);
-        var lowReady = isReady(frames[lowIndex]);
-        var highReady = isReady(frames[highIndex]);
-        if (lowIndex !== highIndex && lowReady && highReady) {
-          drawCover(frames[lowIndex], 1);
-          drawCover(frames[highIndex], blend);
-        } else {
-          var nearestFrame = nearestLoaded(Math.round(targetPosition));
-          drawCover(frames[nearestFrame], 1);
-        }
-        var drawnFrame = lowReady ? lowIndex : nearestLoaded(Math.round(targetPosition));
-        if (drawnFrame !== currentFrame) {
-          currentFrame = drawnFrame;
+        var targetFrame = Math.round(targetPosition);
+        if (!frames[targetFrame]) loadFrame(targetFrame, null, "high");
+        var nextFrame = nearestLoaded(targetFrame);
+        if (isReady(frames[nextFrame]) && nextFrame !== currentFrame) {
+          var currentDistance = currentFrame >= 0 && isReady(frames[currentFrame])
+            ? Math.abs(currentFrame - targetPosition)
+            : Infinity;
+          if (Math.abs(nextFrame - targetPosition) + 0.15 < currentDistance) {
+            drawCover(frames[nextFrame], 1);
+            currentFrame = nextFrame;
+          }
         }
         if (Math.abs(progress - smoothedProgress) > 0.0008) {
-          ticking = true;
-          requestAnimationFrame(render);
+          requestRender();
         }
         landing.classList.toggle("is-leaving", progress > 0.08);
         updateTextBoxes(progress);
@@ -2318,7 +2317,7 @@
 
       function onScroll() {
         updateHeaderVisibility();
-        if (!ticking) { ticking = true; requestAnimationFrame(render); }
+        requestRender();
       }
 
       function scrollToProgress(amount) {
@@ -2701,8 +2700,6 @@
       }
 
       updateAchievements();
-      window.addEventListener('scroll', updateAchievements, { passive: true });
-      window.addEventListener('resize', updateAchievements);
 
       var aboutPlate = document.querySelector('.about-plate');
       if (aboutPlate && 'IntersectionObserver' in window) {
@@ -2732,9 +2729,18 @@
         aboutVisual.style.setProperty('--about-image-offset', (progress * -5) + 'px');
         aboutVisual.style.setProperty('--about-plate-offset', (progress * 8) + 'px');
       }
-      function onAboutParallaxScroll() {
-        updateAboutParallax();
+      var scrollVisualsFrame = 0;
+      function scheduleScrollVisuals() {
+        if (scrollVisualsFrame) return;
+        scrollVisualsFrame = requestAnimationFrame(function () {
+          scrollVisualsFrame = 0;
+          updateAchievements();
+          updateAboutParallax();
+        });
       }
+
+      window.addEventListener('scroll', scheduleScrollVisuals, { passive: true });
+      window.addEventListener('resize', scheduleScrollVisuals, { passive: true });
 
       loadFrame(0, function () {
         drawCover(frames[0]);
@@ -2745,8 +2751,6 @@
       }, "high");
 
       window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("scroll", onAboutParallaxScroll, { passive: true });
-      window.addEventListener("resize", updateAboutParallax, { passive: true });
       updateHeaderVisibility();
 
     })();

@@ -33,8 +33,8 @@
 .navbar.scrolled,
 .site-header.scrolled {
   background: rgba(28, 16, 12, 0.92) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
   border-bottom-color: rgba(232, 212, 176, 0.18) !important;
   box-shadow: 0 6px 28px rgba(0, 0, 0, 0.28) !important;
 }
@@ -642,8 +642,8 @@ body.fp-signup-prompt-open { overflow: hidden; }
     left: 0 !important;
     right: 0 !important;
     background: rgba(22, 14, 11, 0.98) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
-    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    backdrop-filter: blur(10px) !important;
     flex-direction: column !important;
     align-items: stretch !important;
     padding: 1.25rem 1.5rem 1.75rem !important;

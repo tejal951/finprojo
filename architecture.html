@@ -190,12 +190,7 @@
       position: absolute;
       inset: -6%;
       background: #2a1a12 url("architecture.jpeg") center/cover no-repeat;
-      animation: heroZoom 22s ease-in-out infinite alternate;
-    }
-
-    @keyframes heroZoom {
-      from { transform: scale(1); }
-      to { transform: scale(1.12); }
+      transform: scale(1.05);
     }
 
     .hero-overlay {
@@ -1640,11 +1635,6 @@
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
     if (navToggle && navLinks) {
-      navToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const open = navLinks.classList.toggle('open');
-        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
       navLinks.addEventListener('click', (e) => {
         if (e.target.tagName === 'A' || e.target.classList.contains('nav-cta-mobile')) {
           navLinks.classList.remove('open');
@@ -1658,17 +1648,6 @@
         }
       });
     }
-
-    /* Stay merged with the hero, and only harden once the hero is behind us. */
-    const navBar = document.querySelector('.nav');
-    const heroEl = document.querySelector('.hero');
-    const syncNav = () => {
-      const trigger = heroEl ? heroEl.offsetHeight - navBar.offsetHeight : 12;
-      navBar.classList.toggle('scrolled', window.scrollY > trigger);
-    };
-    syncNav();
-    window.addEventListener('scroll', syncNav, { passive: true });
-    window.addEventListener('resize', syncNav);
 
     /* Modals */
     function openModal(name) {
