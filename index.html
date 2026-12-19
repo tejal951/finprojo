@@ -2108,8 +2108,8 @@
       var FRAME_PATH = IS_MOBILE ? "mobile/frame_" : "images/frame_";
       var FRAME_EXT = ".jpg";
 
-      /* Small screens use the portrait set and sample it to reduce decoded image memory. */
-      var STEP = IS_MOBILE ? 3 : (window.innerWidth < 1100 ? 2 : 1);
+      /* Sample frames to limit decoded image memory; small screens use portrait assets. */
+      var STEP = IS_MOBILE ? 3 : 2;
       var SEQ = [0];
       for (var s = 1; s < TOTAL_FRAMES; s += STEP) SEQ.push(s);
       if (SEQ[SEQ.length - 1] !== TOTAL_FRAMES - 1) SEQ.push(TOTAL_FRAMES - 1);
@@ -2127,6 +2127,8 @@
       var landing = document.getElementById("landing");
       var siteHeader = document.querySelector(".site-header");
       var frames = new Array(COUNT);
+      var frameLoads = new Array(COUNT);
+      var frameLoadCallbacks = new Array(COUNT);
       var currentFrame = -1;
       var smoothedProgress = scrollProgress();
       var ticking = false;
@@ -2202,12 +2204,22 @@
 
       function loadFrame(index, onDone, priority) {
         if (frames[index]) { if (onDone) onDone(); return; }
+        if (frameLoads[index]) {
+          if (priority === "high") frameLoads[index].fetchPriority = "high";
+          if (onDone) frameLoadCallbacks[index].push(onDone);
+          return;
+        }
         var img = new Image();
+        frameLoads[index] = img;
+        frameLoadCallbacks[index] = onDone ? [onDone] : [];
         img.decoding = "async";
         img.fetchPriority = priority || "auto";
         img.onload = img.onerror = function () {
           frames[index] = img;
-          if (onDone) onDone();
+          frameLoads[index] = null;
+          var callbacks = frameLoadCallbacks[index];
+          frameLoadCallbacks[index] = [];
+          callbacks.forEach(function (callback) { callback(); });
         };
         img.src = frameSrc(index);
       }
@@ -2281,20 +2293,20 @@
         var blend = targetPosition - lowIndex;
         if (!frames[lowIndex]) loadFrame(lowIndex, null, "high");
         if (!frames[highIndex]) loadFrame(highIndex, null, "high");
-        var lowFrame = nearestLoaded(lowIndex);
-        var highFrame = highIndex === lowIndex
-          ? lowFrame
-          : nearestLoaded(highIndex);
 
         context.clearRect(0, 0, CANVAS_W, CANVAS_H);
-        if (lowFrame !== highFrame) {
-          drawCover(frames[lowFrame], 1 - blend);
-          drawCover(frames[highFrame], blend);
+        var lowReady = isReady(frames[lowIndex]);
+        var highReady = isReady(frames[highIndex]);
+        if (lowIndex !== highIndex && lowReady && highReady) {
+          drawCover(frames[lowIndex], 1);
+          drawCover(frames[highIndex], blend);
         } else {
-          drawCover(frames[lowFrame], 1);
+          var nearestFrame = nearestLoaded(Math.round(targetPosition));
+          drawCover(frames[nearestFrame], 1);
         }
-        if (lowFrame !== currentFrame) {
-          currentFrame = lowFrame;
+        var drawnFrame = lowReady ? lowIndex : nearestLoaded(Math.round(targetPosition));
+        if (drawnFrame !== currentFrame) {
+          currentFrame = drawnFrame;
         }
         if (Math.abs(progress - smoothedProgress) > 0.0008) {
           ticking = true;
